@@ -589,6 +589,22 @@ function initGorMarketingInteractive() {
                 console.error('Storage error', err);
             }
 
+            // Send lead to GOR CRM (Supabase Edge Function submit-lead). WhatsApp flow below is unchanged.
+            try {
+                fetch('https://flddxrssxeuahcvmnnbx.supabase.co/functions/v1/submit-lead', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    keepalive: true,
+                    body: JSON.stringify({
+                        name: name,
+                        phone: phone,
+                        service: service,
+                        message: msg,
+                        website_hp: (document.getElementById('form-website-hp') || {}).value || ''
+                    })
+                }).catch(function (err) { console.warn('[GOR] lead->CRM failed', err); });
+            } catch (err) { console.warn('[GOR] lead->CRM failed', err); }
+
             // Visual feedback
             const submitBtn = leadForm.querySelector('button[type="submit"]');
             if (submitBtn) {
