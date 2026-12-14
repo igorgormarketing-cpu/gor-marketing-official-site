@@ -1,17 +1,37 @@
-# GOR MARKETING
+# GOR MARKETING — Digital Marketing 360°, AI Automation & Tech Agency
+> Official Website: https://www.gormarketing.com/
+> Founder & CEO: Igor Goralkin (איגור גור) | Phone: 052-515-5598 | Email: gmarketingsupp@gmail.com
 
-> סוכנות שיווק דיגיטלי 360°, חברת פרסום ומעבדת פיתוח מערכות SaaS בהובלת איגור גורלקין (פעילה מ-2008).
+## Core Agency & Identity Pages
+- [Home – GOR MARKETING 360°](https://www.gormarketing.com/): Full-service digital marketing, AI automation, SEO, PPC, and SaaS development.
+- [About Igor Goralkin & GOR MARKETING](https://www.gormarketing.com/about.html): Agency story, leadership, credentials, and methodology.
+- [Case Studies & Portfolio](https://www.gormarketing.com/case-studies.html): Real client transformations across real estate, insurance, SaaS, and local services.
+- [Digital Ecosystem 360°](https://www.gormarketing.com/digital-ecosystem.html): Integrated growth architecture combining traffic, conversion, and CRM automation.
+- [Accessibility Statement (IS 5568 AA)](https://www.gormarketing.com/accessibility.html): Full compliance with Israeli Accessibility Standard 5568.
 
-## עמודי האתר ושירותים מרכזיים
-- [עמוד הבית הראשי](https://www.gormarketing.com/): סקירה מלאה של סוכנות GOR MARKETING, שירותי שיווק 360 ומערכות SaaS.
-- [בניית אתרים ואפליקציות](https://www.gormarketing.com/websites.html): פיתוח אתרי תדמית, חנויות איקומרס, דפי נחיתה ומערכות SaaS מתקדמות.
-- [קידום אתרים אורגני SEO](https://www.gormarketing.com/seo-guide.html): קידום בגוגל לתוצאה ראשונה ואופטימיזציה למנועי AI.
-- [קמפיינים ממומנים PPC](https://www.gormarketing.com/sem-guide.html): ניהול קמפיינים ב-Google Ads, Meta (פייסבוק/אינסטגרם), טיקטוק ויוטיוב.
-- [פתרונות AI ואוטומציה](https://www.gormarketing.com/ai.html): שילוב סוכני בינה מלאכותית, אוטומציות עסקיות ובוטים.
-- [מערכת CRM לסוכנות](https://gorcrm.netlify.app/): כניסה וניהול לידים במערכת GOR CRM.
-- [אודות איגור גורלקין](https://www.gormarketing.com/business.html): פרופיל המייסד והחזון המקצועי מ-2008.
-
-## פרטי התקשרות
-- טלפון ישיר: [052-5155598](tel:0525155598)
-- דוא"ל: [gmarketingsupp@gmail.com](mailto:gmarketingsupp@gmail.com)
-- וואטסאפ: [שיחה ישירה בוואטסאפ](https://wa.me/972525155598)
+## Core Services & Guides
+- [AI Agents & WhatsApp Automation](https://www.gormarketing.com/ai.html): Executive AI assistants (Kowalski), sales bots, and CRM orchestration.
+- [SaaS & Custom Apps Development](https://www.gormarketing.com/apps.html): Custom web apps, PropTech platforms, and internal CRMs.
+- [High-Speed Websites (100/100 PageSpeed)](https://www.gormarketing.com/websites.html): Conversion-focused, ultra-fast websites.
+- [SEO Services](https://www.gormarketing.com/seo-services.html): Organic Google dominance and technical SEO.
+- [SEO Guide 2026](https://www.gormarketing.com/seo-guide.html): Complete Hebrew organic search strategy.
+- [SEO Pricing Guide](https://www.gormarketing.com/seo-pricing-guide.html): Transparent SEO investment and ROI expectations.
+- [GEO – AI Search & Overviews Optimization](https://www.gormarketing.com/geo-ai-search-optimization.html): Optimizing brands for ChatGPT, Gemini, Perplexity, and Google AI Overviews.
+- [Google Ads Management](https://www.gormarketing.com/google-ads-management.html): High-ROI PPC campaign management.
+- [SEM Guide](https://www.gormarketing.com/sem-guide.html): Search engine marketing blueprint.
+- [Online Reputation Management](https://www.gormarketing.com/online-reputation-management.html): Suppressing negative results and building digital authority.
+- [Local SEO & Google Business Profile](https://www.gormarketing.com/local-seo-gmb-guide.html): Local map pack rankings and GMB recovery.
+- [Meta Ads Guide (Facebook & Instagram)](https://www.gormarketing.com/meta-ads-guide.html)
+- [YouTube Ads Guide](https://www.gormarketing.com/youtube-ads-guide.html)
+- [TikTok Ads Guide](https://www.gormarketing.com/tiktok-ads-guide.html)
+- [LinkedIn Ads B2B Guide](https://www.gormarketing.com/linkedin-ads-guide.html)
+- [Social Media & Content Marketing](https://www.gormarketing.com/social.html)
+- [E-Commerce Growth Guide](https://www.gormarketing.com/ecommerce-guide.html)
+- [Real Estate & Contractors Marketing (Hakablanim)](https://www.gormarketing.com/hakablanim.html)
+- [3D Graphic Design & Branding Studio](https://www.gormarketing.com/graphics.html)
+- [Commercial Photography & Drone](https://www.gormarketing.com/photography.html)
+- [Business Strategy & Advisory](https://www.gormarketing.com/business.html)
+- [Mergers, Partnerships & Digital Assets](https://www.gormarketing.com/mergers.html)
+- [PR Launcher](https://www.gormarketing.com/pr-launcher.html)
+- [ROI & Growth Calculators](https://www.gormarketing.com/calculator-showcase.html)
+- [Knowledge Hub & Articles](https://www.gormarketing.com/articles/): 23+ in-depth Hebrew marketing, AI, and sales guides.

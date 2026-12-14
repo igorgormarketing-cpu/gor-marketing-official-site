@@ -36,3 +36,16 @@
     RewriteCond %{HTTPS} off
     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 </IfModule>
+
+# 301 Redirects for legacy Hostinger article URLs -> /articles/ hubs
+Redirect 301 /article-ai.html https://www.gormarketing.com/articles/ai-agents-crm-lead-automation/
+Redirect 301 /article-client.html https://www.gormarketing.com/articles/eich-livchor-chevrat-pirsum/
+Redirect 301 /article-digital-presence.html https://www.gormarketing.com/articles/nochchut-digitalit/
+Redirect 301 /article-digital.html https://www.gormarketing.com/articles/shivuk-digitalit-maqtzoi/
+Redirect 301 /article-frontal.html https://www.gormarketing.com/articles/mechirot-frontaliot/
+Redirect 301 /article-meta.html https://www.gormarketing.com/articles/meta-ads-facebook-instagram/
+Redirect 301 /article-prompt.html https://www.gormarketing.com/articles/prompt-engineering-handasat/
+Redirect 301 /article-psychology.html https://www.gormarketing.com/articles/psychologia-kabalat-hachlata/
+Redirect 301 /article-sales.html https://www.gormarketing.com/articles/omanut-hamechirot-2025/
+Redirect 301 /article-sem.html https://www.gormarketing.com/articles/sem-google-ads-prsoom-mamoon/
+Redirect 301 /article-youtube.html https://www.gormarketing.com/articles/youtube-ads-video-marketing/
