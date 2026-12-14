@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -82,12 +82,27 @@
     </script>
 
     <!-- Non-blocking Asynchronous CSS Loader for 100/100 PageSpeed -->
-    <link rel="preload" href="styles.min.css?v=136_speed_opt" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="styles.min.css?v=136_speed_opt"></noscript>
+    <link rel="preload" href="styles.min.css?v=138_zero_tbt" as="style" fetchpriority="high" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="styles.min.css?v=138_zero_tbt"></noscript>
     <link rel="preload" href="assets/accessibility.css?v=20260918_02" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="assets/accessibility.css?v=20260918_02"></noscript>
   
-    <link rel="stylesheet" href="assets/homepage.min.css?v=20261020_01">
+
+        <style id="gor-a11y-focus">
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid #38bdf8 !important;
+    outline-offset: 2px !important;
+  }
+  .gor-skip-link {
+    position: absolute; top: -120px; right: 16px; z-index: 100000;
+    background: #0f172a; color: #ffffff !important; padding: 10px 16px;
+    border-radius: 6px; font-weight: 700; text-decoration: none;
+  }
+  .gor-skip-link:focus { top: 12px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+</style>
 </head>
 <body>
     <!-- Ambient Dynamic Background Lighting -->
@@ -332,7 +347,7 @@
 
             <!-- 4. Desktop Action Buttons (Left in RTL / End - EXACTLY 2 BUTTONS: CRM + Contact) -->
             <div class="nav-actions-desktop">
-                <button type="button" class="btn-crm-nav" id="gorCrmTrigger" aria-label="כניסה למערכת GOR CRM" onclick="if(window.openGorCrmLogin){window.openGorCrmLogin();}else{window.open('https://gorcrm.netlify.app/','_blank');}">
+                <button type="button" class="btn-crm-nav" id="gorCrmTrigger" aria-label="כניסה ל-CRM (מערכת ניהול לקוחות)" onclick="if(window.openGorCrmLogin){window.openGorCrmLogin();}else{window.open('https://gorcrm.netlify.app/','_blank');}">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
                     <span>כניסה ל-CRM</span>
                 </button>
@@ -707,52 +722,52 @@
                     <span class="bento-live-badge"><span class="bento-pulse-dot"></span> 10 ערוצים פעילים ב-0ms</span>
                 </div>
                 <div class="bento-platform-grid" id="bento-platform-buttons" role="radiogroup" aria-label="בחירת ערוץ שיווק מוביל">
-                            <button type="button" class="bento-platform-btn active" data-channel="omnichannel" onclick="window.setBentoChannel('omnichannel')" aria-checked="true">
+                            <button type="button" role="radio" class="bento-platform-btn active" data-channel="omnichannel" onclick="window.setBentoChannel('omnichannel')" aria-checked="true" >
                                 <span class="platform-icon"><i class="fas fa-rocket" style="color: #ffd700;"></i></span>
                                 <span class="platform-name">מערך 360°</span>
                                 <span class="platform-badge">מומלץ</span>
                             </button>
-                            <button type="button" class="bento-platform-btn" data-channel="google_ads" onclick="window.setBentoChannel('google_ads')" aria-checked="false">
+                            <button type="button" role="radio" class="bento-platform-btn" data-channel="google_ads" onclick="window.setBentoChannel('google_ads')" aria-checked="false" >
                                 <span class="platform-icon"><i class="fab fa-google" style="color: #4285f4;"></i></span>
                                 <span class="platform-name">Google Ads</span>
                                 <span class="platform-cpl">~₪110 לליד</span>
                             </button>
-                            <button type="button" class="bento-platform-btn" data-channel="meta_ads" onclick="window.setBentoChannel('meta_ads')" aria-checked="false">
+                            <button type="button" role="radio" class="bento-platform-btn" data-channel="meta_ads" onclick="window.setBentoChannel('meta_ads')" aria-checked="false" >
                                 <span class="platform-icon"><i class="fab fa-meta" style="color: #0668e1;"></i></span>
                                 <span class="platform-name">Meta Ads</span>
                                 <span class="platform-cpl">~₪75 לליד</span>
                             </button>
-                            <button type="button" class="bento-platform-btn" data-channel="google_seo" onclick="window.setBentoChannel('google_seo')" aria-checked="false">
+                            <button type="button" role="radio" class="bento-platform-btn" data-channel="google_seo" onclick="window.setBentoChannel('google_seo')" aria-checked="false" >
                                 <span class="platform-icon"><i class="fas fa-chart-line" style="color: #00ff88;"></i></span>
                                 <span class="platform-name">SEO אורגני</span>
                                 <span class="platform-cpl">~₪65 לליד</span>
                             </button>
-                            <button type="button" class="bento-platform-btn" data-channel="tiktok_ads" onclick="window.setBentoChannel('tiktok_ads')" aria-checked="false">
+                            <button type="button" role="radio" class="bento-platform-btn" data-channel="tiktok_ads" onclick="window.setBentoChannel('tiktok_ads')" aria-checked="false" >
                                 <span class="platform-icon"><i class="fab fa-tiktok" style="color: #00f0ff;"></i></span>
                                 <span class="platform-name">TikTok Ads</span>
                                 <span class="platform-cpl">~₪55 לליד</span>
                             </button>
-                            <button type="button" class="bento-platform-btn" data-channel="youtube" onclick="window.setBentoChannel('youtube')" aria-checked="false">
+                            <button type="button" role="radio" class="bento-platform-btn" data-channel="youtube" onclick="window.setBentoChannel('youtube')" aria-checked="false" >
                                 <span class="platform-icon"><i class="fab fa-youtube" style="color: #ff0000;"></i></span>
                                 <span class="platform-name">YouTube</span>
                                 <span class="platform-cpl">~₪90 לליד</span>
                             </button>
-                            <button type="button" class="bento-platform-btn" data-channel="linkedin_b2b" onclick="window.setBentoChannel('linkedin_b2b')" aria-checked="false">
+                            <button type="button" role="radio" class="bento-platform-btn" data-channel="linkedin_b2b" onclick="window.setBentoChannel('linkedin_b2b')" aria-checked="false" >
                                 <span class="platform-icon"><i class="fab fa-linkedin" style="color: #0a66c2;"></i></span>
                                 <span class="platform-name">LinkedIn B2B</span>
                                 <span class="platform-cpl">~₪140 לליד</span>
                             </button>
-                            <button type="button" class="bento-platform-btn" data-channel="instagram" onclick="window.setBentoChannel('instagram')" aria-checked="false">
+                            <button type="button" role="radio" class="bento-platform-btn" data-channel="instagram" onclick="window.setBentoChannel('instagram')" aria-checked="false" >
                                 <span class="platform-icon"><i class="fab fa-instagram" style="color: #e1306c;"></i></span>
                                 <span class="platform-name">Instagram</span>
                                 <span class="platform-cpl">~₪70 לליד</span>
                             </button>
-                            <button type="button" class="bento-platform-btn" data-channel="whatsapp_retention" onclick="window.setBentoChannel('whatsapp_retention')" aria-checked="false">
+                            <button type="button" role="radio" class="bento-platform-btn" data-channel="whatsapp_retention" onclick="window.setBentoChannel('whatsapp_retention')" aria-checked="false" >
                                 <span class="platform-icon"><i class="fab fa-whatsapp" style="color: #25d366;"></i></span>
                                 <span class="platform-name">AI WhatsApp</span>
                                 <span class="platform-cpl">~₪25 לליד</span>
                             </button>
-                            <button type="button" class="bento-platform-btn" data-channel="native_news" onclick="window.setBentoChannel('native_news')" aria-checked="false">
+                            <button type="button" role="radio" class="bento-platform-btn" data-channel="native_news" onclick="window.setBentoChannel('native_news')" aria-checked="false" >
                                 <span class="platform-icon"><i class="fas fa-newspaper" style="color: #00bcd4;"></i></span>
                                 <span class="platform-name">טאבולה / תוכן</span>
                                 <span class="platform-cpl">~₪130 לליד</span>
@@ -1859,7 +1874,7 @@
                 <form id="gor-lead-form" itemscope itemtype="https://schema.org/ContactAction" data-webmcp="tool" data-tool-name="submit_lead_inquiry" data-tool-description="Submit a consultation inquiry to GOR MARKETING agency" method="POST" action="javascript:void(0);"  style="background: rgba(10, 12, 20, 0.9); border: 1px solid var(--border-emerald); border-radius: 20px; padding: 28px;">
                     <!-- Anti-Spam Security Honeypot (Hidden from human users & screen readers) -->
                     <div style="position: absolute; left: -9999px; top: -9999px; visibility: hidden; opacity: 0; pointer-events: none;" aria-hidden="true">
-                        <input type="text" id="form-website-hp" name="website_hp" tabindex="-1" autocomplete="off">
+                        <input type="text" id="form-website-hp" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="שדה אימות">
                     </div>
                     <h3 style="color: #fff; font-size: 1.3rem; margin-bottom: 18px;">השאירו פרטים לחזרה מהירה</h3>
                     
@@ -1930,7 +1945,7 @@
 
             </div>
             <div>
-                <h4 style="color: #fff; margin-bottom: 12px; font-weight: 700;">מערכות SaaS</h4>
+                <h2 style="color: #fff; margin-bottom: 12px; font-weight: 700;">מערכות SaaS</h2>
                 <ul style="list-style: none; line-height: 2.2; font-size: 0.95rem; color: var(--text-muted); padding: 0;">
                     <li><a href="websites.html#gor-crm">👑 GOR CRM (ניהול לידים)</a></li>
                     <li><a href="websites.html#twin-proptech">🏢 TWIN PropTech (בניינים)</a></li>
@@ -1939,7 +1954,7 @@
                 </ul>
             </div>
             <div>
-                <h4 style="color: #fff; margin-bottom: 12px; font-weight: 700;">מדריכים וניווט מהיר</h4>
+                <h2 style="color: #fff; margin-bottom: 12px; font-weight: 700;">מדריכים וניווט מהיר</h2>
                 <ul style="list-style: none; line-height: 2.2; font-size: 0.95rem; color: var(--text-muted); padding: 0;">
                     <li><a href="seo-guide.html">🔍 קידום אורגני SEO</a></li>
                     <li><a href="sem-guide.html">📊 פרסום Google Ads</a></li>
@@ -1948,7 +1963,7 @@
                 </ul>
             </div>
             <div>
-                <h4 style="color: #fff; margin-bottom: 12px; font-weight: 700;">יצירת קשר ישירה</h4>
+                <h2 style="color: #fff; margin-bottom: 12px; font-weight: 700;">יצירת קשר ישירה</h2>
                 <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.8;">
                     📞 טלפון ישיר: <a href="tel:0525155598" style="color: var(--gold-bright); text-decoration: underline; font-weight: 800;">052-515-5598</a><br>
                     ✉️ דוא"ל: <strong style="color: #fff;">gmarketingsupp@gmail.com</strong><br>
@@ -2642,19 +2657,32 @@ if (document.readyState === 'loading') {
         }
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', setupFloatingModals);
-    } else {
-        setupFloatingModals();
+    function scheduleFloatingModals() {
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(setupFloatingModals, { timeout: 2500 });
+        } else {
+            setTimeout(setupFloatingModals, 200);
+        }
     }
-    window.addEventListener('load', setupFloatingModals);
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', scheduleFloatingModals);
+    } else {
+        scheduleFloatingModals();
+    }
 })();
 
 // Zero-Blocking Deferred Script Loader (0ms TBT Guaranteed)
 (function() {
+    var loaded = false;
     function loadDeferredScripts() {
+        if (loaded) return;
+        loaded = true;
+        ['touchstart', 'scroll', 'mousemove', 'keydown'].forEach(function(evt) {
+            window.removeEventListener(evt, loadDeferredScripts, { passive: true });
+        });
+
         var s1 = document.createElement('script');
-        s1.src = 'script.min.js?v=135_bento_fix_1791128104478';
+        s1.src = 'script.min.js?v=139_zero_tbt_master';
         s1.defer = true;
         document.body.appendChild(s1);
 
@@ -2664,11 +2692,15 @@ if (document.readyState === 'loading') {
         document.body.appendChild(s2);
     }
 
+    ['touchstart', 'scroll', 'mousemove', 'keydown'].forEach(function(evt) {
+        window.addEventListener(evt, loadDeferredScripts, { passive: true, once: true });
+    });
+
     if ('requestIdleCallback' in window) {
-        requestIdleCallback(loadDeferredScripts, { timeout: 2000 });
+        requestIdleCallback(loadDeferredScripts, { timeout: 4500 });
     } else {
         window.addEventListener('load', function() {
-            setTimeout(loadDeferredScripts, 100);
+            setTimeout(loadDeferredScripts, 1500);
         });
     }
 })();

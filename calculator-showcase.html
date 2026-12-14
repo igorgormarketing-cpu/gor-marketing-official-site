@@ -1,9 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>מחשבוני GOR MARKETING — השוואת 4 דוגמאות עיצוב ופריסה</title>
+	<meta name="description" content="מחשבוני ROI וצמיחה עסקית של GOR MARKETING – סימולטור חכם לחישוב החזר השקעה, עלות ליד והכנסה צפויה בקמפיינים דיגיטליים." />
     <link rel="stylesheet" href="styles.min.css?v=135_bento_fix">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
@@ -623,8 +624,24 @@
             margin-right: 6px;
         }
     </style>
+<style id="gor-a11y-focus">
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid #38bdf8 !important;
+    outline-offset: 2px !important;
+  }
+  .gor-skip-link {
+    position: absolute; top: -120px; right: 16px; z-index: 100000;
+    background: #0f172a; color: #ffffff !important; padding: 10px 16px;
+    border-radius: 6px; font-weight: 700; text-decoration: none;
+  }
+  .gor-skip-link:focus { top: 12px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+</style>
 </head>
 <body>
+<main id="main-content" tabindex="-1">
     <!-- Ambient Dynamic Background Lighting -->
     <div class="cursor-spotlight" aria-hidden="true"></div>
 
@@ -685,7 +702,7 @@
                     <span class="c1-label"><i class="fas fa-bullseye" style="color: var(--emerald);"></i> יעד פניות/לידים בחודש:</span>
                     <span class="c1-val-badge" id="c1-leads-val">100 לידים</span>
                 </div>
-                <input type="range" class="c1-range" id="c1-leads-slider" min="10" max="500" step="5" value="100" oninput="c1Calculate()">
+                <input type="range" class="c1-range" id="c1-leads-slider" min="10" max="500" step="5" value="100" oninput="c1Calculate()" aria-label="כמות לידים חודשית">
             </div>
 
             <!-- Input 2: Deal Value -->
@@ -694,7 +711,7 @@
                     <span class="c1-label"><i class="fas fa-tag" style="color: var(--gold);"></i> שווי ממוצע לעסקה סגורה:</span>
                     <span class="c1-val-badge" id="c1-deal-val">₪6,000</span>
                 </div>
-                <input type="range" class="c1-range" id="c1-deal-slider" min="1000" max="30000" step="500" value="6000" oninput="c1Calculate()">
+                <input type="range" class="c1-range" id="c1-deal-slider" min="1000" max="30000" step="500" value="6000" oninput="c1Calculate()" aria-label="שווי עסקה ממוצע בשקלים">
             </div>
 
             <!-- Results Summary Grid -->
@@ -902,7 +919,7 @@
 
                 <div style="margin-bottom: 18px;">
                     <label style="font-size: 0.85rem; color: #94a3b8; display: block; margin-bottom: 6px;">ערוץ שיווק:</label>
-                    <select id="c3-channel-select" onchange="c3Calculate()" style="width: 100%; background: #1e293b; border: 1px solid rgba(255,255,255,0.15); color: #fff; padding: 10px; border-radius: 12px; font-family: inherit; font-size: 0.9rem;">
+                    <select id="c3-channel-select" onchange="c3Calculate()" style="width: 100%; background: #1e293b; border: 1px solid rgba(255,255,255,0.15); color: #fff; padding: 10px; border-radius: 12px; font-family: inherit; font-size: 0.9rem;" aria-label="בחירת ערוץ שיווק">
                         <option value="omnichannel">🚀 מערך 360° משולב (Omnichannel)</option>
                         <option value="google_ads">🎯 גוגל חיפוש וממומן (Google Ads)</option>
                         <option value="meta_ads">📢 מטא (Facebook & Instagram)</option>
@@ -917,7 +934,7 @@
                         <span style="font-size: 0.85rem; color: #94a3b8;">יעד לידים/פניות:</span>
                         <strong id="c3-leads-disp" style="color: var(--emerald);">100</strong>
                     </div>
-                    <input type="range" class="c1-range" id="c3-leads-slider" min="10" max="500" step="5" value="100" oninput="c3Calculate()">
+                    <input type="range" class="c1-range" id="c3-leads-slider" min="10" max="500" step="5" value="100" oninput="c3Calculate()" aria-label="כמות לידים חודשית לערוץ">
                 </div>
 
                 <div style="margin-bottom: 22px;">
@@ -925,7 +942,7 @@
                         <span style="font-size: 0.85rem; color: #94a3b8;">שווי ממוצע לעסקה:</span>
                         <strong id="c3-deal-disp" style="color: var(--gold);">₪6,000</strong>
                     </div>
-                    <input type="range" class="c1-range" id="c3-deal-slider" min="1000" max="30000" step="500" value="6000" oninput="c3Calculate()">
+                    <input type="range" class="c1-range" id="c3-deal-slider" min="1000" max="30000" step="500" value="6000" oninput="c3Calculate()" aria-label="שווי עסקה ממוצע לערוץ">
                 </div>
 
                 <div style="background: rgba(0, 240, 255, 0.06); border: 1px solid rgba(0, 240, 255, 0.2); border-radius: 12px; padding: 12px; font-size: 0.8rem; color: #cbd5e1; line-height: 1.4;">
@@ -1008,7 +1025,7 @@
 
         <div class="c4-container">
             <div style="text-align: center; margin-bottom: 22px;">
-                <h3 style="font-size: 1.35rem; font-weight: 800; color: #fff; margin-bottom: 4px;">בחר את שלב הצמיחה המבוקש לעסק שלך:</h3>
+                <h2 style="font-size: 1.35rem; font-weight: 800; color: #fff; margin-bottom: 4px;">בחר את שלב הצמיחה המבוקש לעסק שלך:</h2>
                 <p style="font-size: 0.9rem; color: #94a3b8; margin: 0;">הקלק על אחד משלבי היעד כדי לראות השוואה בין כל הערוצים:</p>
             </div>
 
@@ -1038,7 +1055,7 @@
                     <span style="font-size: 0.9rem; font-weight: 700; color: #e2e8f0;">שווי ממוצע לעסקה:</span>
                     <strong id="c4-deal-disp" style="color: var(--gold); font-size: 1.1rem;">₪6,000</strong>
                 </div>
-                <input type="range" class="c1-range" id="c4-deal-slider" min="1000" max="30000" step="500" value="6000" oninput="c4Calculate()">
+                <input type="range" class="c1-range" id="c4-deal-slider" min="1000" max="30000" step="500" value="6000" oninput="c4Calculate()" aria-label="שווי עסקה ממוצע בסימולטור">
             </div>
 
             <!-- Comparison Table -->
@@ -1286,7 +1303,8 @@
     </script>
 
     <!-- GOR Showcase Footer -->
-    <footer style="background: rgba(10,12,16,0.95); border-top: 1px solid rgba(255,255,255,0.08); padding: 50px 20px 30px; margin-top: 60px;">
+    </main>
+<footer style="background: rgba(10,12,16,0.95); border-top: 1px solid rgba(255,255,255,0.08); padding: 50px 20px 30px; margin-top: 60px;">
         <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px; align-items: center;">
             <div>
                 <a href="index.html" style="font-weight: 800; font-size: 1.4rem; color: #fff; text-decoration: none;">GOR <span style="color: #6366f1;">MARKETING</span></a>

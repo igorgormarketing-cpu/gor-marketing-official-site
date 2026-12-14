@@ -161,6 +161,21 @@
 }
 
   </style>
+<style id="gor-a11y-focus">
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid #38bdf8 !important;
+    outline-offset: 2px !important;
+  }
+  .gor-skip-link {
+    position: absolute; top: -120px; right: 16px; z-index: 100000;
+    background: #0f172a; color: #ffffff !important; padding: 10px 16px;
+    border-radius: 6px; font-weight: 700; text-decoration: none;
+  }
+  .gor-skip-link:focus { top: 12px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+</style>
 </head>
 <body>
     <!-- Ambient Dynamic Background Lighting -->

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -264,6 +264,21 @@
 }
 
   </style>
+<style id="gor-a11y-focus">
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid #38bdf8 !important;
+    outline-offset: 2px !important;
+  }
+  .gor-skip-link {
+    position: absolute; top: -120px; right: 16px; z-index: 100000;
+    background: #0f172a; color: #ffffff !important; padding: 10px 16px;
+    border-radius: 6px; font-weight: 700; text-decoration: none;
+  }
+  .gor-skip-link:focus { top: 12px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+</style>
 </head>
 <body>
     <!-- Ambient Dynamic Background Lighting -->
@@ -512,6 +527,7 @@
             </div>
         </div>
     </header>
+<main id="main-content" tabindex="-1">
     
 
     <section id="main-content" class="service-detail-hero">
@@ -532,28 +548,29 @@
                     
                     <ul class="strategy-list">
                         <li>
-                            <h4>חדירה לשווקים בינלאומיים</h4>
+                            <h3>חדירה לשווקים בינלאומיים</h3>
                             <p>ליווי מלא של תהליך ההתרחבות מעבר לים, כולל התאמה תרבותית, מחקר שוק ובניית מערכי מכירות.</p>
                         </li>
                         <li>
-                            <h4>אופטימיזציה של מודלים עסקיים</h4>
+                            <h3>אופטימיזציה של מודלים עסקיים</h3>
                             <p>בחינה מחדש של מבנה ההכנסות וההוצאות כדי למקסם את הרווח הנקי ולשפר את היעילות האופרטיבית.</p>
                         </li>
                         <li>
-                            <h4>בניית שיתופי פעולה אסטרטגיים</h4>
+                            <h3>בניית שיתופי פעולה אסטרטגיים</h3>
                             <p>איתור וחיבור עם שותפים עסקיים שיכולים להאיץ את הצמיחה שלכם וליצור ערך הדדי.</p>
                         </li>
                 </ul>
                 </div>
                 <div class="content-image">
-                    <img src="assets/contech_hakablanim_showcase.webp" loading="lazy" decoding="async" alt="Business Strategy" style="width: 100%; border-radius: 2rem; box-shadow: var(--shadow-bold);" role="img" tabindex="0" height="200">
+                    <img src="assets/contech_hakablanim_showcase.webp" loading="lazy" decoding="async" alt="Business Strategy" style="width: 100%; border-radius: 2rem; box-shadow: var(--shadow-bold);" role="img" tabindex="0" height="200" width="1200" height="800">
                 </div>
             </div>
         </div>
     </section>
 
         <!-- Master Unified Footer -->
-    <footer>
+    </main>
+<footer>
         <div class="container footer-inner">
             <div>
                 <div class="logo-text" style="font-size: 1.4rem; margin-bottom: 12px;">GOR <span>MARKETING</span></div>
@@ -590,7 +607,7 @@
 
             </div>
             <div>
-                <h4 style="color: #fff; margin-bottom: 12px; font-weight: 700;">מערכות SaaS</h4>
+                <h2 style="color: #fff; margin-bottom: 12px; font-weight: 700;">מערכות SaaS</h2>
                 <ul style="list-style: none; line-height: 2.2; font-size: 0.95rem; color: var(--text-muted); padding: 0;">
                     <li><a href="websites.html#gor-crm">👑 GOR CRM (ניהול לידים)</a></li>
                     <li><a href="websites.html#twin-proptech">🏢 TWIN PropTech (בניינים)</a></li>
@@ -599,7 +616,7 @@
                 </ul>
             </div>
             <div>
-                <h4 style="color: #fff; margin-bottom: 12px; font-weight: 700;">מדריכים וניווט מהיר</h4>
+                <h2 style="color: #fff; margin-bottom: 12px; font-weight: 700;">מדריכים וניווט מהיר</h2>
                 <ul style="list-style: none; line-height: 2.2; font-size: 0.95rem; color: var(--text-muted); padding: 0;">
                     <li><a href="seo-guide.html">🔍 קידום אורגני SEO</a></li>
                     <li><a href="sem-guide.html">📊 פרסום Google Ads</a></li>
@@ -608,7 +625,7 @@
                 </ul>
             </div>
             <div>
-                <h4 style="color: #fff; margin-bottom: 12px; font-weight: 700;">יצירת קשר ישירה</h4>
+                <h2 style="color: #fff; margin-bottom: 12px; font-weight: 700;">יצירת קשר ישירה</h2>
                 <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.8;">
                     📞 טלפון ישיר: <strong style="color: #fff;">052-515-5598</strong><br>
                     ✉️ דוא"ל: <strong style="color: #fff;">gmarketingsupp@gmail.com</strong><br>

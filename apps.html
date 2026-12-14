@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -399,6 +399,21 @@
 }
 
   </style>
+<style id="gor-a11y-focus">
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid #38bdf8 !important;
+    outline-offset: 2px !important;
+  }
+  .gor-skip-link {
+    position: absolute; top: -120px; right: 16px; z-index: 100000;
+    background: #0f172a; color: #ffffff !important; padding: 10px 16px;
+    border-radius: 6px; font-weight: 700; text-decoration: none;
+  }
+  .gor-skip-link:focus { top: 12px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+</style>
 </head>
 <body>
     <!-- Ambient Dynamic Background Lighting -->
@@ -753,17 +768,17 @@
             <div class="chips-grid">
                 <div class="chip-card">
                     <i class="fas fa-bolt" style="color: var(--emerald-primary); font-size: 18px; margin-bottom: 6px;"></i>
-                    <h5>סנכרון רב-ערוצי מלא</h5>
+                    <h3>סנכרון רב-ערוצי מלא</h3>
                     <p>קליטה מ-Meta, Google, TikTok, טאבולה, וואטסאפ ודפי נחיתה.</p>
                 </div>
                 <div class="chip-card">
                     <i class="fas fa-shield-alt" style="color: var(--emerald-primary); font-size: 18px; margin-bottom: 6px;"></i>
-                    <h5>אבטחה וניהול הרשאות</h5>
+                    <h3>אבטחה וניהול הרשאות</h3>
                     <p>הפרדה מוחלטת בין הרשאות מנהל, נציג מכירות וספקי חוץ.</p>
                 </div>
                 <div class="chip-card">
                     <i class="fas fa-robot" style="color: var(--emerald-primary); font-size: 18px; margin-bottom: 6px;"></i>
-                    <h5>סוכני AI מובנים</h5>
+                    <h3>סוכני AI מובנים</h3>
                     <p>תיאום פגישות אוטומטי ומענה ראשוני חכם לפניות נכנסות.</p>
                 </div>
             </div>
@@ -839,17 +854,17 @@
             <div class="chips-grid">
                 <div class="chip-card">
                     <i class="fas fa-cubes" style="color: var(--cyan-accent); font-size: 18px; margin-bottom: 6px;"></i>
-                    <h5>מיפוי תלת-ממדי מלא</h5>
+                    <h3>מיפוי תלת-ממדי מלא</h3>
                     <p>ויזואליזציה של קומות, תשתיות משותפות ומערכות אנרגיה.</p>
                 </div>
                 <div class="chip-card">
                     <i class="fas fa-receipt" style="color: var(--cyan-accent); font-size: 18px; margin-bottom: 6px;"></i>
-                    <h5>הפקת קבלות וחשבוניות</h5>
+                    <h3>הפקת קבלות וחשבוניות</h3>
                     <p>אוטומציה חשבונאית מלאה מותאמת להוראות החוק וועדי בתים.</p>
                 </div>
                 <div class="chip-card">
                     <i class="fas fa-mobile-alt" style="color: var(--cyan-accent); font-size: 18px; margin-bottom: 6px;"></i>
-                    <h5>אפליקציה קלה לכל דייר</h5>
+                    <h3>אפליקציה קלה לכל דייר</h3>
                     <p>פתיחת קריאות שירות, תשלום בלחיצה ועדכוני ועד שוטפים.</p>
                 </div>
             </div>
@@ -928,17 +943,17 @@
             <div class="chips-grid">
                 <div class="chip-card">
                     <i class="fas fa-tasks" style="color: var(--gold-bright); font-size: 18px; margin-bottom: 6px;"></i>
-                    <h5>גאנט לוחות זמנים</h5>
+                    <h3>גאנט לוחות זמנים</h3>
                     <p>מעקב מילסטונים, התראות על עיכובים ותיאום קבלני משנה.</p>
                 </div>
                 <div class="chip-card">
                     <i class="fas fa-camera" style="color: var(--gold-bright); font-size: 18px; margin-bottom: 6px;"></i>
-                    <h5>תיעוד מצולם בשטח</h5>
+                    <h3>תיעוד מצולם בשטח</h3>
                     <p>העלאת תמונות התקדמות יומיות ישירות מהאתר.</p>
                 </div>
                 <div class="chip-card">
                     <i class="fas fa-file-contract" style="color: var(--gold-bright); font-size: 18px; margin-bottom: 6px;"></i>
-                    <h5>פרוטוקול מסירה דיגיטלי</h5>
+                    <h3>פרוטוקול מסירה דיגיטלי</h3>
                     <p>הפקת דוחות בדק בית ומסירה חתומים לרוכשים.</p>
                 </div>
             </div>
@@ -968,7 +983,7 @@
                         <div style="font-size: 2.2rem; font-weight: 900; color: var(--gold-bright);">100% קבלנים מאומתים 🏗️</div>
                         <div style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">סנכרון מלא מול מאגרי רשם הקבלנים ומשרד הבינוי והשיכון</div>
                     </div>
-                    <div class="mockup-frame float-slow" style="margin-top: 16px;"><img src="assets/contech_hakablanim_showcase.webp" width="560" height="350" loading="lazy" decoding="async" alt="HAKABLANIM ConTech Smart Tenders Preview" style="width: 100%; height: auto; display: block; border-radius: 12px;" role="img" tabindex="0"></div>
+                    <div class="mockup-frame float-slow" style="margin-top: 16px;"><img src="assets/contech_hakablanim_showcase.webp" width="560" height="350" loading="lazy" decoding="async" alt="HAKABLANIM ConTech Smart Tenders Preview" style="width: 100%; height: auto; display: block; border-radius: 12px;" role="img" tabindex="0" width="1200" height="800"></div>
                 </div>
 
                 <!-- Features & Action Buttons Card -->
@@ -1018,17 +1033,17 @@
             <div class="chips-grid">
                 <div class="chip-card">
                     <i class="fas fa-hand-holding-usd" style="color: var(--gold-bright); font-size: 18px; margin-bottom: 6px;"></i>
-                    <h5>חוזי אבני דרך (Escrow)</h5>
+                    <h3>חוזי אבני דרך (Escrow)</h3>
                     <p>שחרור תשלומים בטוח לפי ביצוע מאושר בשטח בלבד.</p>
                 </div>
                 <div class="chip-card">
                     <i class="fas fa-user-check" style="color: var(--gold-bright); font-size: 18px; margin-bottom: 6px;"></i>
-                    <h5>דירוג קבלנים מאומת</h5>
+                    <h3>דירוג קבלנים מאומת</h3>
                     <p>חוות דעת ודירוג איכות אובייקטיבי על קבלני משנה.</p>
                 </div>
                 <div class="chip-card">
                     <i class="fas fa-network-wired" style="color: var(--gold-bright); font-size: 18px; margin-bottom: 6px;"></i>
-                    <h5>חיבור ישיר ל-AM BUILDING</h5>
+                    <h3>חיבור ישיר ל-AM BUILDING</h3>
                     <p>סנכרון מלא עם יומני עבודה וכתבי כמויות בפרויקט.</p>
                 </div>
             </div>
@@ -1119,7 +1134,7 @@
 
             </div>
             <div>
-                <h4 style="color: #fff; margin-bottom: 12px; font-weight: 700;">מערכות SaaS</h4>
+                <h2 style="color: #fff; margin-bottom: 12px; font-weight: 700;">מערכות SaaS</h2>
                 <ul style="list-style: none; line-height: 2.2; font-size: 0.95rem; color: var(--text-muted); padding: 0;">
                     <li><a href="websites.html#gor-crm">👑 GOR CRM (ניהול לידים)</a></li>
                     <li><a href="websites.html#twin-proptech">🏢 TWIN PropTech (בניינים)</a></li>
@@ -1129,7 +1144,7 @@
                 </ul>
             </div>
             <div>
-                <h4 style="color: #fff; margin-bottom: 12px; font-weight: 700;">מדריכים וניווט מהיר</h4>
+                <h2 style="color: #fff; margin-bottom: 12px; font-weight: 700;">מדריכים וניווט מהיר</h2>
                 <ul style="list-style: none; line-height: 2.2; font-size: 0.95rem; color: var(--text-muted); padding: 0;">
                     <li><a href="seo-guide.html">🔍 קידום אורגני SEO</a></li>
                     <li><a href="sem-guide.html">📊 פרסום Google Ads</a></li>
@@ -1138,7 +1153,7 @@
                 </ul>
             </div>
             <div>
-                <h4 style="color: #fff; margin-bottom: 12px; font-weight: 700;">יצירת קשר ישירה</h4>
+                <h2 style="color: #fff; margin-bottom: 12px; font-weight: 700;">יצירת קשר ישירה</h2>
                 <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.8;">
                     📞 טלפון ישיר: <strong style="color: #fff;">052-515-5598</strong><br>
                     ✉️ דוא"ל: <strong style="color: #fff;">gmarketingsupp@gmail.com</strong><br>

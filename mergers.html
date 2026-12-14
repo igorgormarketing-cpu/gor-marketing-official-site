@@ -252,6 +252,21 @@
 }
 
   </style>
+<style id="gor-a11y-focus">
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid #38bdf8 !important;
+    outline-offset: 2px !important;
+  }
+  .gor-skip-link {
+    position: absolute; top: -120px; right: 16px; z-index: 100000;
+    background: #0f172a; color: #ffffff !important; padding: 10px 16px;
+    border-radius: 6px; font-weight: 700; text-decoration: none;
+  }
+  .gor-skip-link:focus { top: 12px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+</style>
 </head>
 <body>
     <!-- Ambient Dynamic Background Lighting -->
@@ -574,7 +589,7 @@
                 </p>
             </div>
             <div>
-                <h4 style="color: #fff; margin-bottom: 12px; font-weight: 700;">שירותי סוכנות</h4>
+                <h2 style="color: #fff; margin-bottom: 12px; font-weight: 700;">שירותי סוכנות</h2>
                 <ul style="list-style: none; line-height: 2.2; font-size: 0.95rem; color: var(--text-muted); padding: 0;">
                     <li><a href="websites.html">💻 בניית אתרים ודפי נחיתה</a></li>
                     <li><a href="social.html">📢 קידום רשתות חברתיות</a></li>
@@ -584,7 +599,7 @@
                 </ul>
             </div>
             <div>
-                <h4 style="color: #fff; margin-bottom: 12px; font-weight: 700;">אפליקציות SaaS</h4>
+                <h2 style="color: #fff; margin-bottom: 12px; font-weight: 700;">אפליקציות SaaS</h2>
                 <ul style="list-style: none; line-height: 2.2; font-size: 0.95rem; color: var(--text-muted); padding: 0;">
                     <li><a href="apps.html#gor-crm">👑 GOR CRM</a></li>
                     <li><a href="apps.html#twin-proptech">🏢 TWIN PropTech</a></li>
@@ -593,7 +608,7 @@
                 </ul>
             </div>
             <div>
-                <h4 style="color: #fff; margin-bottom: 12px; font-weight: 700;">יצירת קשר ישירה</h4>
+                <h2 style="color: #fff; margin-bottom: 12px; font-weight: 700;">יצירת קשר ישירה</h2>
                 <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.8;">
                     📞 טלפון: <strong style="color: #fff;">052-515-5598</strong><br>
                     ✉️ דוא"ל: <strong style="color: #fff;">gmarketingsupp@gmail.com</strong><br>

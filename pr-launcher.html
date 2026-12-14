@@ -248,6 +248,21 @@
 }
 
   </style>
+<style id="gor-a11y-focus">
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid #38bdf8 !important;
+    outline-offset: 2px !important;
+  }
+  .gor-skip-link {
+    position: absolute; top: -120px; right: 16px; z-index: 100000;
+    background: #0f172a; color: #ffffff !important; padding: 10px 16px;
+    border-radius: 6px; font-weight: 700; text-decoration: none;
+  }
+  .gor-skip-link:focus { top: 12px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+</style>
 </head>
 <body>
     <!-- Ambient Dynamic Background Lighting -->
@@ -487,6 +502,7 @@
             </div>
         </div>
     </header>
+<main id="main-content" tabindex="-1">
     <div class="container">
 
             <div class="footer-social-platforms" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 16px 0; align-items: center;">
@@ -524,6 +540,7 @@
             <p class="subtitle">מיקוד בלעדי: קידום אורגני של אתרים (SEO & GEO) ובנייה של מוצרים דיגיטליים (SaaS)</p>
             <p style="color: #64748b; font-size: 0.9rem; margin-top: 6px;">לחיצה על הכפתור פותחת את המייל מוכן לשליחה מיידית עם כתובת המערכת, הנושא והגוף המלא.</p>
         </header>
+<main id="main-content" tabindex="-1">
 
 
         <div class="card">
@@ -652,7 +669,8 @@ https://gormarketing.com/apps.html
             </div>
         </div>
 
-        <footer style="text-align: center; margin-top: 50px; color: #64748b; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px;">
+        </main>
+<footer style="text-align: center; margin-top: 50px; color: #64748b; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px;">
             GOR MARKETING &copy; כל הזכויות שמורות | איגור גורלקין 052-515-5598 | <a href="https://gormarketing.com" target="_blank" rel="noopener noreferrer" style="color: #00e5ff; text-decoration: none;">gormarketing.com</a>
         </footer>
     </div>
@@ -732,5 +750,6 @@ document.addEventListener('click', function(e) {
 </script>
 
     <script defer src="script.min.js?v=133_spotlight_mue19984"></script>
+<div style="text-align:center;padding:12px;font-size:14px;"><a href="accessibility.html">הצהרת נגישות</a></div>
 </body>
 </html>

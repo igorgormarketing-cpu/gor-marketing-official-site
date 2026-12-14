@@ -1474,16 +1474,24 @@ function initAmbientSpotlight() {
 
 
 function bootGorMarketing() {
-    if (typeof initAmbientSpotlight === "function") {
-        try { initAmbientSpotlight(); } catch(e) { console.warn("[Spotlight Init Error]", e); }
+    if (typeof initMobileNavigation === 'function') {
+        try { initMobileNavigation(); } catch(e) {}
     }
-    if (typeof initGorMarketingInteractive === 'function') {
-        try { initGorMarketingInteractive(); } catch(e) { console.warn('[Interactive Init Error]', e); }
-    }
-    initMobileNavigation();
-    if (typeof initMonthlyConsultationsCounter === 'function') {
-        try { initMonthlyConsultationsCounter(); } catch(e) { console.warn('[Counter Init Error]', e); }
-    }
+    setTimeout(function() {
+        if (typeof initAmbientSpotlight === "function") {
+            try { initAmbientSpotlight(); } catch(e) {}
+        }
+    }, 80);
+    setTimeout(function() {
+        if (typeof initMonthlyConsultationsCounter === 'function') {
+            try { initMonthlyConsultationsCounter(); } catch(e) {}
+        }
+    }, 160);
+    setTimeout(function() {
+        if (typeof initGorMarketingInteractive === 'function') {
+            try { initGorMarketingInteractive(); } catch(e) {}
+        }
+    }, 240);
 }
 
 function scheduleBoot() {
@@ -1706,10 +1714,13 @@ function initBentoButtonEvents() {
     if (window.updateBentoCalc) window.updateBentoCalc();
 }
 
+function scheduleBentoInit() {
+    setTimeout(initBentoButtonEvents, 320);
+}
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initBentoButtonEvents);
+    document.addEventListener('DOMContentLoaded', scheduleBentoInit);
 } else {
-    initBentoButtonEvents();
+    scheduleBentoInit();
 }
 
 window.filterCaseStudies = function(category, btnElement) {

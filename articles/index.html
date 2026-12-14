@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -231,6 +231,21 @@
 }
 
   </style>
+<style id="gor-a11y-focus">
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid #38bdf8 !important;
+    outline-offset: 2px !important;
+  }
+  .gor-skip-link {
+    position: absolute; top: -120px; right: 16px; z-index: 100000;
+    background: #0f172a; color: #ffffff !important; padding: 10px 16px;
+    border-radius: 6px; font-weight: 700; text-decoration: none;
+  }
+  .gor-skip-link:focus { top: 12px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+</style>
 </head>
 <body>
     <!-- Ambient Dynamic Background Lighting -->
@@ -637,7 +652,7 @@
 
             </div>
             <div>
-                <h4 style="color: #fff; margin-bottom: 12px; font-weight: 700;">מערכות SaaS</h4>
+                <h2 style="color: #fff; margin-bottom: 12px; font-weight: 700;">מערכות SaaS</h2>
                 <ul style="list-style: none; line-height: 2.2; font-size: 0.95rem; color: var(--text-muted); padding: 0;">
                     <li><a href="../websites.html#gor-crm">👑 GOR CRM (ניהול לידים)</a></li>
                     <li><a href="../websites.html#twin-proptech">🏢 TWIN PropTech (בניינים)</a></li>
@@ -646,7 +661,7 @@
                 </ul>
             </div>
             <div>
-                <h4 style="color: #fff; margin-bottom: 12px; font-weight: 700;">מדריכים וניווט מהיר</h4>
+                <h2 style="color: #fff; margin-bottom: 12px; font-weight: 700;">מדריכים וניווט מהיר</h2>
                 <ul style="list-style: none; line-height: 2.2; font-size: 0.95rem; color: var(--text-muted); padding: 0;">
                     <li><a href="../seo-guide.html">🔍 קידום אורגני SEO</a></li>
                     <li><a href="../sem-guide.html">📊 פרסום Google Ads</a></li>
@@ -655,7 +670,7 @@
                 </ul>
             </div>
             <div>
-                <h4 style="color: #fff; margin-bottom: 12px; font-weight: 700;">יצירת קשר ישירה</h4>
+                <h2 style="color: #fff; margin-bottom: 12px; font-weight: 700;">יצירת קשר ישירה</h2>
                 <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.8;">
                     📞 טלפון ישיר: <strong style="color: #fff;">052-515-5598</strong><br>
                     ✉️ דוא"ל: <strong style="color: #fff;">gmarketingsupp@gmail.com</strong><br>
@@ -738,7 +753,7 @@
 
         <div class="gor-bot-footer">
             <div class="gor-bot-input-box">
-                <input type="text" id="gor-bot-input" class="gor-bot-input" placeholder="שאל אותי כל דבר על שיווק, פיתוח ו-AI..." autocomplete="off">
+                <input type="text" id="gor-bot-input" class="gor-bot-input" placeholder="שאל אותי כל דבר על שיווק, פיתוח ו-AI..." autocomplete="off" aria-label="שאל את סוכן GOR כל שאלה על שיווק ופיתוח">
                 <button id="gor-bot-send-btn" type="button" class="gor-bot-send" aria-label="שלח שאלה"><i class="fas fa-paper-plane"></i></button>
             </div>
             <a rel="noopener noreferrer" href="https://wa.me/972525155598?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%92%D7%95%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%A1%D7%95%D7%9B%D7%9F%20GOR%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%90%D7%99%D7%AA%D7%9A" target="_blank" class="btn-gold" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 9px; font-size: 0.85rem; text-decoration: none; border-radius: 10px;">
