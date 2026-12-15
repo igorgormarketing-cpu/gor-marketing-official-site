@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html dir="rtl" lang="he-IL">
 <head>
 	<meta name="facebook-domain-verification" content="sfj68hbsu0zdk1v6mbup2v6dtnz1wh" />
@@ -298,6 +298,48 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     #yanai-mobile-cta a.ym-wa { background: #126b36; }
     #yanai-mobile-cta a.ym-tel { background: #1a365d; }
   }
+</style>
+<style id="yanai-icon-fixes">
+  @font-face {
+    font-family: 'eicons';
+    src: url('assets/eicons/eicons.woff2') format('woff2'),
+         url('assets/eicons/eicons.woff') format('woff'),
+         url('assets/eicons/eicons.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+  .elementor-icon i,
+  .elementor-social-icon i,
+  .elementor-button-icon i,
+  .elementor-icon-list-icon i,
+  .sub-arrow i,
+  .elementor-menu-toggle i {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 1em !important;
+    height: 1em !important;
+    position: relative !important;
+    line-height: 1 !important;
+  }
+  .elementor-icon i::before,
+  .elementor-social-icon i::before,
+  .elementor-button-icon i::before,
+  .elementor-icon-list-icon i::before,
+  .sub-arrow i::before,
+  .elementor-menu-toggle i::before {
+    position: static !important;
+    left: auto !important;
+    transform: none !important;
+    display: block !important;
+    width: 1em !important;
+    height: 1em !important;
+  }
+  .elementor-icon-list-items { list-style-type: none; margin: 0; padding: 0; }
+  .elementor-icon-list-item { display: flex; align-items: center; }
+  .elementor-icon-list-item a { display: flex; align-items: center; width: 100%; }
+  .elementor-icon-list-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-inline-end: 8px; }
 </style>
 </head>
 <body class="rtl wp-singular page-template page-template-elementor_theme page page-id-158 wp-custom-logo wp-theme-hello-elementor elementor-default elementor-kit-5 elementor-page elementor-page-158">
