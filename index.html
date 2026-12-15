@@ -3,6 +3,7 @@
 <head>
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#06070a">
     <meta name="google-site-verification" content="googlecc0cd1064c2ae336">
@@ -2540,7 +2541,7 @@ window.sendGorBotMsg = function() {
                 typingDiv.remove();
                 var botReply = document.createElement('div');
                 botReply.className = 'gor-msg bot';
-                botReply.innerHTML = 'תודה על פנייתך! איגור גורלקין זמין ישירות בוואטסאפ לניתוח מותאם אישית: <br><a href="https://wa.me/972525155598?text=' + encodeURIComponent('היי איגור, פניתי דרך הבוט באתר בנושא: ' + msg) + '" target="_blank" class="btn-gold" style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px; font-size:0.8rem; text-decoration:none; border-radius:8px; margin-top:8px;"><i class="fab fa-whatsapp"></i> המשך שיחה ישירה עם איגור</a>';
+                botReply.innerHTML = 'תודה על פנייתך! איגור גורלקין זמין ישירות בוואטסאפ לניתוח מותאם אישית: <br><a href="https://wa.me/972525155598?text=' + encodeURIComponent('היי איגור, פניתי דרך הבוט באתר בנושא: ' + msg) + '" target="_blank" class="btn-gold" style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px; font-size:0.8rem; text-decoration:none; border-radius:8px; margin-top:8px;" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> המשך שיחה ישירה עם איגור</a>';
                 body.appendChild(botReply);
                 body.scrollTop = body.scrollHeight;
             }, 600);
