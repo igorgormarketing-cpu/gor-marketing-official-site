@@ -27,7 +27,7 @@
     ExpiresByType font/woff2 "access plus 1 year"
     ExpiresByType text/css "access plus 1 month"
     ExpiresByType application/javascript "access plus 1 month"
-    ExpiresByType text/html "access plus 1 hour"
+    ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
 
 # 4. HTTPS Enforcement
@@ -49,3 +49,7 @@ Redirect 301 /article-psychology.html https://www.gormarketing.com/articles/psyc
 Redirect 301 /article-sales.html https://www.gormarketing.com/articles/omanut-hamechirot-2025/
 Redirect 301 /article-sem.html https://www.gormarketing.com/articles/sem-google-ads-prsoom-mamoon/
 Redirect 301 /article-youtube.html https://www.gormarketing.com/articles/youtube-ads-video-marketing/
+# Ensure HTML updates reflect immediately on desktop & mobile
+<FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>
