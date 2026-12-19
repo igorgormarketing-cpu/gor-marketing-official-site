@@ -372,7 +372,7 @@
       .hud-logo-bar { bottom: 14px; padding: 5px 10px; gap: 4px; max-width: calc(100vw - 128px); overflow: hidden; }
       .bar-logo-btn { width: 24px; height: 24px; }
       #gor-accessibility-widget .accessibility-trigger { bottom: 14px !important; right: 14px !important; width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; }
-      .whatsapp-float-fixed, .whatsapp-float, #gor-bot-trigger { display: none !important; }
+      .whatsapp-float-fixed, .whatsapp-float { display: none !important; }
     }
     /* WCAG 2.2 AA Focus & Target Size Compliance */
     :focus-visible { outline: 3px solid #38bdf8 !important; outline-offset: 2px !important; }
@@ -820,6 +820,7 @@
         if (loaded) return;
         loaded = true;
         var s2 = document.createElement('script'); s2.src = 'assets/a11y.js?v=20260918_02docked_v1'; s2.defer = true; document.body.appendChild(s2);
+        var s3 = document.createElement('script'); s3.src = 'assets/gor-bot.js?v=20261220_01'; s3.defer = true; document.body.appendChild(s3);
       }
       ['touchstart', 'scroll', 'mousemove', 'keydown'].forEach(function(evt) {
         window.addEventListener(evt, loadA11y, { passive: true, once: true });

@@ -337,7 +337,7 @@ footer:not(.gor-compact-footer) {
   .hud-side-nav.mobile-open .side-link { font-size: 0.71rem; padding: 3px 5px; }
   .mobile-menu-fab { display: inline-flex; align-items: center; gap: 6px; }
   #gor-accessibility-widget .accessibility-trigger { bottom: 14px !important; right: 14px !important; width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; }
-  .whatsapp-float-fixed, .whatsapp-float, #gor-bot-trigger { display: none !important; }
+  .whatsapp-float-fixed, .whatsapp-float { display: none !important; }
 }
 
 /* WCAG 2.2 AA Focus & Touch Target Compliance */
