@@ -32,13 +32,13 @@
   <meta name="twitter:description" content="סוכנות שיווק דיגיטלי 360° וחברת פרסום מובילה בהובלת איגור גורלקין מאז 2008.">
   <meta name="twitter:image" content="https://igorgormarketing-cpu.github.io/gor-marketing-official-site/assets/hero_full.png">
 
+  <link rel="preload" as="image" href="assets/pro/win1_hero.jpg" imagesrcset="assets/pro/win1_hero_mobile.jpg 640w, assets/pro/win1_hero.jpg 840w" imagesizes="(max-width: 768px) 92vw, 420px" fetchpriority="high">
   <link rel="alternate" type="text/markdown" title="LLMs Context" href="llms.txt">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Inter:wght@500;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Inter:wght@500;700;800&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Inter:wght@500;700;800&display=swap"></noscript>
-  <link rel="preload" as="image" href="assets/pro/win1_hero.jpg" fetchpriority="high">
-  <link rel="preload" href="assets/accessibility.css?v=20260918_02" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="stylesheet" href="assets/accessibility.css?v=20260918_02" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="assets/accessibility.css?v=20260918_02"></noscript>
 
   <script type="application/ld+json">
@@ -226,10 +226,10 @@
     }
     .btn-glow {
       display: inline-flex; align-items: center; gap: 8px;
-      background: linear-gradient(135deg, #38bdf8, #a855f7, #ec4899);
+      background: linear-gradient(135deg, #0369a1, #7e22ce, #be185d);
       color: #ffffff; font-weight: 800; font-size: 0.94rem;
       padding: 12px 26px; border-radius: 999px; border: none; cursor: pointer;
-      box-shadow: 0 12px 32px rgba(236, 72, 153, 0.4);
+      box-shadow: 0 12px 32px rgba(190, 24, 93, 0.4);
     }
     .win-logos { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 16px; }
     .win-logos img { height: 26px; width: auto; filter: brightness(0) invert(1) opacity(0.88); }
@@ -285,10 +285,10 @@
     }
     .bar-logo-btn {
       width: 28px; height: 28px; border-radius: 8px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; opacity: 0.52; transition: transform 0.2s ease, opacity 0.2s ease;
+      cursor: pointer; opacity: 0.78; transition: transform 0.2s ease, opacity 0.2s ease;
     }
     .bar-logo-btn.active {
       opacity: 1; transform: scale(1.25);
@@ -298,10 +298,10 @@
 
     .mobile-menu-fab {
       display: none; position: fixed; top: 14px; right: 14px; z-index: 1050;
-      background: linear-gradient(135deg, #38bdf8, #a855f7, #ec4899);
+      background: linear-gradient(135deg, #0369a1, #7e22ce, #be185d);
       color: #fff; border: 1.5px solid rgba(255,255,255,0.35); padding: 9px 16px; border-radius: 999px;
       font: inherit; font-size: 0.84rem; font-weight: 800;
-      box-shadow: 0 10px 26px rgba(236, 72, 153, 0.45); cursor: pointer;
+      box-shadow: 0 10px 26px rgba(190, 24, 93, 0.45); cursor: pointer;
     }
 
     #gor-accessibility-widget .accessibility-trigger {
@@ -387,7 +387,7 @@
 
         <article class="spiral-window is-front" data-idx="0">
           <div class="sw-head"><span class="sw-badge">01 / דף הבית 360°</span><span class="sw-sub">⭐ 5.0 בגוגל • מאז 2008</span></div>
-          <div class="win-media"><img src="assets/pro/win1_hero.jpg" width="1280" height="720" fetchpriority="high" decoding="async" alt="GOR MARKETING 360° — משרד שיווק דיגיטלי מוביל בהובלת איגור גורלקין"></div>
+          <div class="win-media"><img src="assets/pro/win1_hero.jpg" srcset="assets/pro/win1_hero_mobile.jpg 640w, assets/pro/win1_hero.jpg 840w" sizes="(max-width: 768px) 92vw, 420px" width="840" height="473" fetchpriority="high" decoding="async" alt="GOR MARKETING 360° — משרד שיווק דיגיטלי מוביל בהובלת איגור גורלקין"></div>
           <h1>שיווק דיגיטלי 360° שמביא תוצאות — בלי להעסיק עובד נוסף.</h1>
           <p>קמפיינים, קידום אורגני בגוגל, אתרים ברמת קצה וסוכני AI תחת קורת גג אחת. גלול למטה כדי לעבור בין כל 9 חלקי האתר בספירלה.</p>
           <div class="sw-pills"><span class="sw-pill">17+ שנות ניסיון</span><span class="sw-pill">ROI מדיד</span><span class="sw-pill">מענה AI 24/7</span></div>
@@ -593,27 +593,35 @@
       ];
       var orbs = [];
       var rowOffsets = [-310, -155, 0, 155, 310];
-      for (var g = 0; g < windows.length - 1; g++) {
-        var corridorSlot = g + 0.5;
-        for (var r = 0; r < 11; r++) {
-          var k = g * 11 + r;
-          var pal = orbPalette[k % orbPalette.length];
-          var el = document.createElement('div');
-          el.className = 'mini-logo-orb';
-          el.style.setProperty('--orb-border', pal.border);
-          el.style.setProperty('--orb-glow', pal.glow);
-          el.innerHTML = icons[k % icons.length];
-          layer.appendChild(el);
-          orbs.push({
-            el: el,
-            slot: corridorSlot + ((r % 3 - 1) * 0.08),
-            rowY: rowOffsets[r % 5] + ((k * 17) % 44 - 22),
-            sideDir: (r % 2 === 0 ? 1 : -1),
-            lanePhase: r * 0.62,
-            depthJitter: ((k * 31) % 180) - 90
-          });
+      var isInitMobile = window.innerWidth < 768;
+      var orbsPerCorridor = isInitMobile ? 2 : 6;
+      function buildOrbs() {
+        var frag = document.createDocumentFragment();
+        for (var g = 0; g < windows.length - 1; g++) {
+          var corridorSlot = g + 0.5;
+          for (var r = 0; r < orbsPerCorridor; r++) {
+            var k = g * orbsPerCorridor + r;
+            var pal = orbPalette[k % orbPalette.length];
+            var el = document.createElement('div');
+            el.className = 'mini-logo-orb';
+            el.style.setProperty('--orb-border', pal.border);
+            el.style.setProperty('--orb-glow', pal.glow);
+            el.innerHTML = icons[k % icons.length];
+            frag.appendChild(el);
+            orbs.push({
+              el: el,
+              slot: corridorSlot + ((r % 3 - 1) * 0.08),
+              rowY: rowOffsets[r % 5] + ((k * 17) % 44 - 22),
+              sideDir: (r % 2 === 0 ? 1 : -1),
+              lanePhase: r * 0.62,
+              depthJitter: ((k * 31) % 180) - 90
+            });
+          }
         }
+        layer.appendChild(frag);
       }
+      if ('requestIdleCallback' in window) { requestIdleCallback(buildOrbs, { timeout: 250 }); }
+      else { setTimeout(buildOrbs, 60); }
 
       var total = windows.length;
       var targetIdx = 0, currentIdx = 0, mx = 0, my = 0;
