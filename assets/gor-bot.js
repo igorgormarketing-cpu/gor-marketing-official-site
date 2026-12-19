@@ -3,7 +3,7 @@
  * Cosmic 360° theme, WCAG 2.2 AA accessible, zero-CLS / zero-TBT deferred load
  */
 (function () {
-  if (document.getElementById('gor-bot-trigger')) return;
+  if (document.getElementById('gor-ai-fab')) return;
 
   var scriptEl = document.currentScript || document.querySelector('script[src*="gor-bot.js"]');
   var base = '';
@@ -18,10 +18,9 @@
   var style = document.createElement('style');
   style.id = 'gor-bot-styles';
   style.textContent = ''
-    + '#gor-bot-trigger{position:fixed;bottom:18px;left:80px;z-index:9400;display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 15px 0 11px;border-radius:999px;border:1.5px solid rgba(56,189,248,0.72);background:linear-gradient(145deg,rgba(12,18,46,0.96),rgba(34,16,68,0.96));color:#f8fafc;font-family:"Heebo",system-ui,sans-serif;font-size:0.84rem;font-weight:800;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,0.55),0 0 18px rgba(56,189,248,0.28);transition:transform 0.16s ease,border-color 0.16s ease;}'
-    + '#gor-bot-trigger:hover{transform:translateY(-2px);border-color:#f472b6;}'
-    + '.gbot-orb{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0284c7,#7e22ce,#db2777);box-shadow:0 0 12px rgba(56,189,248,0.5);position:relative;}'
-    + '.gbot-orb-live{position:absolute;bottom:-1px;right:-1px;width:9px;height:9px;border-radius:50%;background:#34d399;border:2px solid #0c122e;}'
+    + '#gor-ai-fab{position:fixed;bottom:78px;left:18px;z-index:9400;width:48px;height:48px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,0.28);background:linear-gradient(135deg,#0284c7,#7e22ce,#db2777);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,0.5),0 0 18px rgba(126,34,206,0.5);transition:transform 0.16s ease,border-color 0.16s ease;}'
+    + '#gor-ai-fab:hover{transform:translateY(-2px) scale(1.06);border-color:#7dd3fc;}'
+    + '.gbot-orb-live{position:absolute;bottom:0;right:0;width:12px;height:12px;border-radius:50%;background:#34d399;border:2px solid #0c122e;}'
     + '#gor-bot-modal{position:fixed;bottom:74px;left:18px;z-index:9700;width:min(92vw,360px);max-height:74vh;display:none;flex-direction:column;background:rgba(9,14,34,0.98);border:1.5px solid rgba(56,189,248,0.55);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,0.82);color:#f8fafc;direction:rtl;overflow:hidden;font-family:"Heebo",system-ui,sans-serif;}'
     + '#gor-bot-modal.active{display:flex;}'
     + '.gbot-head{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:linear-gradient(135deg,rgba(3,105,161,0.45),rgba(126,34,206,0.45));border-bottom:1px solid rgba(255,255,255,0.12);}'
@@ -39,27 +38,24 @@
     + '.gbot-foot{display:flex;gap:8px;padding:11px 14px;border-top:1px solid rgba(255,255,255,0.1);background:rgba(5,8,20,0.92);}'
     + '.gbot-input{flex:1;background:rgba(255,255,255,0.08);border:1px solid rgba(56,189,248,0.35);color:#fff;border-radius:12px;padding:8px 12px;font:inherit;font-size:0.84rem;}'
     + '.gbot-send{background:linear-gradient(135deg,#0369a1,#be185d);color:#fff;border:none;border-radius:12px;padding:0 14px;font:inherit;font-size:0.82rem;font-weight:800;cursor:pointer;}'
-    + '@media(max-width:960px){#gor-bot-trigger{bottom:66px;left:14px;height:42px;padding:0 11px 0 8px;font-size:0.78rem;gap:7px;}.gbot-orb{width:26px;height:26px;}#gor-bot-modal{bottom:116px;left:10px;right:10px;width:auto;}}';
+    + '@media(max-width:960px){#gor-ai-fab{bottom:66px;left:14px;width:44px;height:44px;}#gor-bot-modal{bottom:118px;left:10px;right:10px;width:auto;}}';
   document.head.appendChild(style);
 
   var trigger = document.createElement('button');
-  trigger.id = 'gor-bot-trigger';
+  trigger.id = 'gor-ai-fab';
   trigger.type = 'button';
   trigger.setAttribute('aria-label', 'פתיחת הצ\'אט החכם GOR-Bot');
   trigger.setAttribute('aria-expanded', 'false');
   trigger.innerHTML = ''
-    + '<span class="gbot-orb" aria-hidden="true">'
-    + '  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">'
-    + '    <path d="M12 2v3" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/>'
-    + '    <circle cx="12" cy="2" r="1.4" fill="#fbbf24"/>'
-    + '    <rect x="4" y="6.5" width="16" height="12" rx="4.5" fill="rgba(15,23,42,0.85)" stroke="#7dd3fc" stroke-width="1.8"/>'
-    + '    <circle cx="9.2" cy="12" r="1.5" fill="#38bdf8"/>'
-    + '    <circle cx="14.8" cy="12" r="1.5" fill="#f472b6"/>'
-    + '    <path d="M9.5 15.5c.7.6 1.5.9 2.5.9s1.8-.3 2.5-.9" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round"/>'
-    + '  </svg>'
-    + '  <span class="gbot-orb-live"></span>'
-    + '</span>'
-    + '<span>GOR AI</span>';
+    + '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
+    + '  <path d="M12 2v3" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/>'
+    + '  <circle cx="12" cy="2" r="1.4" fill="#fbbf24"/>'
+    + '  <rect x="4" y="6.5" width="16" height="12" rx="4.5" fill="rgba(15,23,42,0.88)" stroke="#7dd3fc" stroke-width="1.8"/>'
+    + '  <circle cx="9.2" cy="12" r="1.5" fill="#38bdf8"/>'
+    + '  <circle cx="14.8" cy="12" r="1.5" fill="#f472b6"/>'
+    + '  <path d="M9.5 15.5c.7.6 1.5.9 2.5.9s1.8-.3 2.5-.9" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round"/>'
+    + '</svg>'
+    + '<span class="gbot-orb-live" aria-hidden="true"></span>';
 
   var modal = document.createElement('div');
   modal.id = 'gor-bot-modal';
