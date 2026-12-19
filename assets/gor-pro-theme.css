@@ -346,6 +346,7 @@ footer:not(.gor-compact-footer) {
     border-radius: 20px;
   }
   .hud-side-nav.mobile-open .side-brand { padding-bottom: 8px; margin-bottom: 8px; font-size: 0.9rem; }
+  .hud-side-nav.mobile-open .side-brand img.gor-gyro-sm { animation: none !important; transform: none !important; filter: none !important; }
   .hud-side-nav.mobile-open .side-quick-actions { margin-bottom: 8px; padding-bottom: 8px; gap: 6px; }
   .hud-side-nav.mobile-open .quick-pill, .hud-side-nav.mobile-open .quick-wa { padding: 6px; font-size: 0.72rem; }
   .hud-side-nav.mobile-open .side-group { margin-bottom: 7px; padding-bottom: 7px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
