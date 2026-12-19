@@ -240,19 +240,29 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       contain: layout style paint;
-      cursor: pointer; user-select: none;
+      pointer-events: none; user-select: none;
     }
     .spiral-window:not(.is-front) {
       opacity: 0;
       visibility: hidden;
+      pointer-events: none;
     }
     .spiral-window.is-front {
+      pointer-events: auto;
       border-color: rgba(56, 189, 248, 0.78);
       box-shadow:
         0 45px 120px rgba(0, 0, 0, 0.65),
         0 0 85px rgba(236, 72, 153, 0.28),
         0 0 45px rgba(56, 189, 248, 0.25),
         inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    .spiral-window.is-front a,
+    .spiral-window.is-front button,
+    .spiral-window.is-front input,
+    .spiral-window.is-front select {
+      position: relative;
+      z-index: 10;
+      pointer-events: auto;
     }
     .sw-head {
       display: flex; align-items: center; justify-content: space-between;
@@ -813,7 +823,7 @@
           var va = diff * 0.98;
           var x = Math.sin(va) * (isMobile ? 190 : 600) + mx * 14;
           var y = diff * (isMobile ? 340 : 410) + my * 10;
-          var z = -Math.abs(diff) * (isMobile ? 760 : 980);
+          var z = (i === closest ? 24 : 0) - Math.abs(diff) * (isMobile ? 760 : 980);
           var ry = -Math.sin(va) * (isMobile ? 22 : 30);
           var rz = diff * 6;
           var scale = Math.max(0.35, 1 - Math.abs(diff) * 0.24);
