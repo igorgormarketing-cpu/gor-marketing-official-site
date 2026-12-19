@@ -38,7 +38,7 @@
     + '.gbot-foot{display:flex;gap:8px;padding:11px 14px;border-top:1px solid rgba(255,255,255,0.1);background:rgba(5,8,20,0.92);}'
     + '.gbot-input{flex:1;background:rgba(255,255,255,0.08);border:1px solid rgba(56,189,248,0.35);color:#fff;border-radius:12px;padding:8px 12px;font:inherit;font-size:0.84rem;}'
     + '.gbot-send{background:linear-gradient(135deg,#0369a1,#be185d);color:#fff;border:none;border-radius:12px;padding:0 14px;font:inherit;font-size:0.82rem;font-weight:800;cursor:pointer;}'
-    + '@media(max-width:960px){#gor-ai-fab{bottom:66px;left:14px;width:44px;height:44px;}#gor-bot-modal{bottom:118px;left:10px;right:10px;width:auto;}}';
+    + '@media(max-width:960px){#gor-ai-fab{bottom:14px;left:14px;width:44px;height:44px;}#gor-bot-modal{bottom:70px;left:10px;right:10px;width:auto;}}';
   document.head.appendChild(style);
 
   var trigger = document.createElement('button');
