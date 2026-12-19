@@ -1,4 +1,4 @@
-﻿/**
+/**
  * GOR MARKETING - WCAG 2.1 AA & ISRAELI STANDARD 1918 ACCESSIBILITY ENGINE
  */
 (function() {
@@ -42,7 +42,7 @@
                     <button type="button" class="a11y-btn a11y-btn-reset" data-a11y="reset"><span class="icon">↺</span> <span>איפוס הגדרות</span></button>
                 </div>
                 <div class="a11y-footer">
-                    <a href="/accessibility.html" class="a11y-statement-link">הצהרת נגישות מפורטת ←</a>
+                    <a href="${window.location.pathname.indexOf('/articles/') !== -1 ? '../accessibility.html' : 'accessibility.html'}" class="a11y-statement-link" style="color:#38bdf8;font-weight:700;">הצהרת נגישות מפורטת ←</a>
                 </div>
             </div>
         `;

@@ -1,1 +1,5 @@
 .vercel
+
+index-legacy.html
+index-pro.html
+*.zip

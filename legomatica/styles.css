@@ -1210,3 +1210,190 @@ body {
   position: relative;
   overflow: hidden;
 }
+
+
+/* ========================================================
+   SCREEN 2: ZONE MINI-MAP DIORAMA STYLES
+   ======================================================== */
+
+#screenZoneMiniMap {
+  flex-direction: column;
+  background: #0f172a;
+  position: relative;
+  overflow: hidden;
+}
+
+.zone-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 2px solid #38bdf8;
+  z-index: 10;
+  gap: 8px;
+}
+
+.btn-zone-back {
+  background: #0284c7;
+  color: white;
+  border: none;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 0.76rem;
+  padding: 6px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35);
+}
+
+.zone-title-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.zone-name-heading {
+  font-weight: 900;
+  font-size: 0.88rem;
+  color: #0f172a;
+}
+.zone-resource-rate {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #b45309;
+}
+
+.btn-zone-action {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+  border: none;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 0.74rem;
+  padding: 6px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.zone-diorama-viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.zone-diorama-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  position: absolute;
+  top: 0; left: 0;
+}
+
+/* FLOATING RESOURCE BUBBLES */
+.zone-resource-bubble {
+  position: absolute;
+  background: radial-gradient(circle, #fef08a 0%, #f59e0b 100%);
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.55), 0 0 12px rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  animation: resBubbleFloat 2.4s ease-in-out infinite alternate;
+  z-index: 25;
+}
+
+@keyframes resBubbleFloat {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-8px) scale(1.06); }
+}
+
+.res-bubble-icon { font-size: 1.25rem; line-height: 1; }
+.res-bubble-amount { font-size: 0.68rem; font-weight: 900; color: #0f172a; }
+
+/* ZONE ANCHORS DOCK (BOTTOM OVERLAY) */
+.zone-anchors-dock {
+  margin-top: auto;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.98) 100%);
+  padding: 8px 10px 12px 10px;
+  border-top: 2px solid rgba(56, 189, 248, 0.4);
+  backdrop-filter: blur(8px);
+  z-index: 20;
+}
+
+.zone-anchors-title {
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 900;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.zone-anchors-grid {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.zone-anchor-card {
+  flex: 0 0 145px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.anchor-badge {
+  position: absolute;
+  top: -8px;
+  background: #0284c7;
+  color: white;
+  font-size: 0.62rem;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+
+.machine-badge {
+  background: #d97706;
+}
+
+.anchor-icon { font-size: 1.5rem; margin: 4px 0 2px 0; }
+.anchor-name { font-size: 0.74rem; font-weight: 900; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+.anchor-status { font-size: 0.64rem; font-weight: 800; color: #64748b; margin-bottom: 4px; }
+
+.btn-anchor-build {
+  width: 100%;
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+  color: white;
+  border: none;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 0.68rem;
+  padding: 5px 4px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+}
+
+.btn-machine-build {
+  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+  box-shadow: 0 2px 4px rgba(245, 158, 11, 0.3);
+}
+
+.btn-anchor-build:active { transform: scale(0.95); }
