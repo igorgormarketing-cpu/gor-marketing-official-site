@@ -87,43 +87,29 @@
 
     /* STATIC RIGHT SIDEBAR PANEL + TOP-LEFT LOGO PILL */
     .top-left-logo {
-      position: fixed; top: 18px; left: 20px; z-index: 950;
-      display: inline-flex; align-items: center; justify-content: center;
+      position: fixed; top: 14px; left: 16px; z-index: 950;
+      display: inline-flex; align-items: center;
       background: transparent; border: none; padding: 0; box-shadow: none;
-      perspective: 700px; width: 46px; height: 46px;
+      perspective: 700px;
     }
-    .gor-cube-3d {
-      width: 44px; height: 44px; position: relative;
-      transform-style: preserve-3d; will-change: transform;
-      animation: gorCubeSpin 8s linear infinite;
+    .top-left-logo img {
+      width: 54px; height: 54px; object-fit: contain; display: block;
+      filter: drop-shadow(0 6px 18px rgba(56, 189, 248, 0.5));
+      animation: gorGyroFloat 4.2s ease-in-out infinite;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
-    .gor-cube-face {
-      position: absolute; inset: 0;
-      display: flex; align-items: center; justify-content: center;
-      background: rgba(12, 20, 48, 0.45);
-      border: 1.5px solid rgba(56, 189, 248, 0.72);
-      border-radius: 6px;
-      box-shadow: inset 0 0 10px rgba(236, 72, 153, 0.35), 0 0 8px rgba(56, 189, 248, 0.28);
-      backface-visibility: visible;
+    .top-left-logo:hover img {
+      transform: rotateY(360deg) scale(1.1);
     }
-    .gor-cube-face img { width: 36px; height: 36px; object-fit: contain; display: block; }
-    .gor-cf-front  { transform: translateZ(22px); border-color: rgba(56, 189, 248, 0.85); }
-    .gor-cf-back   { transform: rotateY(180deg) translateZ(22px); border-color: rgba(236, 72, 153, 0.85); }
-    .gor-cf-right  { transform: rotateY(90deg) translateZ(22px); border-color: rgba(251, 191, 36, 0.85); }
-    .gor-cf-left   { transform: rotateY(-90deg) translateZ(22px); border-color: rgba(168, 85, 247, 0.85); }
-    .gor-cf-top    { transform: rotateX(90deg) translateZ(22px); border-color: rgba(56, 189, 248, 0.78); }
-    .gor-cf-bottom { transform: rotateX(-90deg) translateZ(22px); border-color: rgba(244, 114, 182, 0.78); }
-    .gor-cube-sm { width: 28px; height: 28px; }
-    .gor-cube-sm .gor-cube-face img { width: 22px; height: 22px; }
-    .gor-cube-sm .gor-cf-front  { transform: translateZ(14px); }
-    .gor-cube-sm .gor-cf-back   { transform: rotateY(180deg) translateZ(14px); }
-    .gor-cube-sm .gor-cf-right  { transform: rotateY(90deg) translateZ(14px); }
-    .gor-cube-sm .gor-cf-left   { transform: rotateY(-90deg) translateZ(14px); }
-    .gor-cube-sm .gor-cf-top    { transform: rotateX(90deg) translateZ(14px); }
-    .gor-cube-sm .gor-cf-bottom { transform: rotateX(-90deg) translateZ(14px); }
-    @keyframes gorCubeSpin {
-      0%   { transform: rotateX(-18deg) rotateY(0deg); }
-      100% { transform: rotateX(-18deg) rotateY(360deg); }
+    .side-brand img.gor-gyro-sm {
+      animation: gorGyroFloat 4.2s ease-in-out infinite;
+      filter: drop-shadow(0 4px 12px rgba(236, 72, 153, 0.45));
+      will-change: transform;
+    }
+    @keyframes gorGyroFloat {
+      0%, 100% { transform: translateY(0px) rotateX(10deg) rotateY(-14deg); }
+      50%      { transform: translateY(-4px) rotateX(-10deg) rotateY(14deg); }
     }
     .hud-side-nav {
       position: fixed; top: 18px; right: 18px; left: auto; z-index: 950;
@@ -384,15 +370,8 @@
     .spiral-window.is-front { box-shadow: 0 18px 40px rgba(0,0,0,0.55), 0 0 24px rgba(56,189,248,0.22) !important; }
       .mini-logo-orb { width: 54px; height: 54px; border-radius: 15px; box-shadow: none !important; }
       .mini-logo-orb svg { width: 25px; height: 25px; }
-      .top-left-logo { top: 14px; left: 16px; width: 38px; height: 38px; padding: 0; }
-      .top-left-logo .gor-cube-3d { width: 36px; height: 36px; }
-      .top-left-logo .gor-cube-face img { width: 28px; height: 28px; }
-      .top-left-logo .gor-cf-front  { transform: translateZ(18px); }
-      .top-left-logo .gor-cf-back   { transform: rotateY(180deg) translateZ(18px); }
-      .top-left-logo .gor-cf-right  { transform: rotateY(90deg) translateZ(18px); }
-      .top-left-logo .gor-cf-left   { transform: rotateY(-90deg) translateZ(18px); }
-      .top-left-logo .gor-cf-top    { transform: rotateX(90deg) translateZ(18px); }
-      .top-left-logo .gor-cf-bottom { transform: rotateX(-90deg) translateZ(18px); }
+      .top-left-logo { top: 12px; left: 14px; padding: 0; }
+      .top-left-logo img { width: 44px; height: 44px; }
       .hud-side-nav { display: none; }
       .hud-side-nav.mobile-open {
         display: block; top: 58px; bottom: auto; left: 10px; right: 10px; width: auto;
@@ -423,14 +402,7 @@
 <body class="gor-spiral-home">
 
   <a href="index.html" class="top-left-logo" aria-label="דף הבית GOR MARKETING">
-    <span class="gor-cube-3d" aria-hidden="true">
-      <span class="gor-cube-face gor-cf-front"><img src="assets/pro/gor_logo_transparent.png" width="36" height="36" alt=""></span>
-      <span class="gor-cube-face gor-cf-back"><img src="assets/pro/gor_logo_transparent.png" width="36" height="36" alt=""></span>
-      <span class="gor-cube-face gor-cf-right"><img src="assets/pro/gor_logo_transparent.png" width="36" height="36" alt=""></span>
-      <span class="gor-cube-face gor-cf-left"><img src="assets/pro/gor_logo_transparent.png" width="36" height="36" alt=""></span>
-      <span class="gor-cube-face gor-cf-top"><img src="assets/pro/gor_logo_transparent.png" width="36" height="36" alt=""></span>
-      <span class="gor-cube-face gor-cf-bottom"><img src="assets/pro/gor_logo_transparent.png" width="36" height="36" alt=""></span>
-    </span>
+    <img src="assets/pro/gor_logo_transparent.png" width="54" height="54" alt="GOR MARKETING">
   </a>
 
   <main class="spiral-universe" id="spiralUniverse">
@@ -567,14 +539,7 @@
   <!-- STATIC LEFT PANEL: LOGO + PHONE + CALCULATOR + FULL NAVIGATION -->
   <aside class="hud-side-nav" id="sideHud" aria-label="ניווט ראשי קבוע">
     <a href="index.html" class="side-brand" dir="ltr">
-      <span class="gor-cube-3d gor-cube-sm" aria-hidden="true">
-        <span class="gor-cube-face gor-cf-front"><img src="assets/pro/gor_logo_transparent.png" width="22" height="22" alt=""></span>
-        <span class="gor-cube-face gor-cf-back"><img src="assets/pro/gor_logo_transparent.png" width="22" height="22" alt=""></span>
-        <span class="gor-cube-face gor-cf-right"><img src="assets/pro/gor_logo_transparent.png" width="22" height="22" alt=""></span>
-        <span class="gor-cube-face gor-cf-left"><img src="assets/pro/gor_logo_transparent.png" width="22" height="22" alt=""></span>
-        <span class="gor-cube-face gor-cf-top"><img src="assets/pro/gor_logo_transparent.png" width="22" height="22" alt=""></span>
-        <span class="gor-cube-face gor-cf-bottom"><img src="assets/pro/gor_logo_transparent.png" width="22" height="22" alt=""></span>
-      </span>
+      <img class="gor-gyro-sm" src="assets/pro/gor_logo_transparent.png" width="34" height="34" alt="">
       <span>GOR <span class="logo-gold">MARKETING</span></span>
     </a>
     <div class="side-quick-actions">

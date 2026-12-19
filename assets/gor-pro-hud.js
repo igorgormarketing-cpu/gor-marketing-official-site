@@ -17,21 +17,9 @@
     return path.endsWith('/' + target.toLowerCase()) || path === target.toLowerCase();
   }
 
-  function cubeHtml(cls) {
-    var img = '<img src="' + base + 'assets/pro/gor_logo_transparent.png" alt="">';
-    return '<span class="gor-cube-3d ' + (cls || '') + '" aria-hidden="true">'
-      + '<span class="gor-cube-face gor-cf-front">' + img + '</span>'
-      + '<span class="gor-cube-face gor-cf-back">' + img + '</span>'
-      + '<span class="gor-cube-face gor-cf-right">' + img + '</span>'
-      + '<span class="gor-cube-face gor-cf-left">' + img + '</span>'
-      + '<span class="gor-cube-face gor-cf-top">' + img + '</span>'
-      + '<span class="gor-cube-face gor-cf-bottom">' + img + '</span>'
-      + '</span>';
-  }
-
   var html = ''
     + '<a href="' + base + 'index.html" class="side-brand" dir="ltr">'
-    + '  ' + cubeHtml('gor-cube-sm')
+    + '  <img class="gor-gyro-sm" src="' + base + 'assets/pro/gor_logo_transparent.png" width="34" height="34" alt="">'
     + '  <span>GOR <span class="logo-gold">MARKETING</span></span>'
     + '</a>'
     + '<div class="side-quick-actions">'
@@ -85,7 +73,7 @@
     logoPill.className = 'top-left-logo';
     logoPill.href = base + 'index.html';
     logoPill.setAttribute('aria-label', 'דף הבית GOR MARKETING');
-    logoPill.innerHTML = cubeHtml('');
+    logoPill.innerHTML = '<img src="' + base + 'assets/pro/gor_logo_transparent.png" width="54" height="54" alt="GOR MARKETING">';
     document.body.appendChild(logoPill);
   }
 

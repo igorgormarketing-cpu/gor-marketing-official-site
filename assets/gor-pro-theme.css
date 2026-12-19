@@ -124,12 +124,11 @@ footer:not(.gor-compact-footer) {
    ============================================================ */
 .top-left-logo {
   position: fixed;
-  top: 18px;
-  left: 20px;
+  top: 14px;
+  left: 16px;
   z-index: 9500;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   background: transparent !important;
   border: none !important;
   padding: 0 !important;
@@ -138,58 +137,32 @@ footer:not(.gor-compact-footer) {
   -webkit-backdrop-filter: none !important;
   text-decoration: none !important;
   perspective: 700px;
-  width: 46px;
-  height: 46px;
 }
-.gor-cube-3d {
-  width: 44px;
-  height: 44px;
-  position: relative;
-  transform-style: preserve-3d;
+.top-left-logo img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 6px 18px rgba(56, 189, 248, 0.5));
+  animation: gorGyroFloat 4.2s ease-in-out infinite;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
-  animation: gorCubeSpin 8s linear infinite;
 }
-.gor-cube-face {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(12, 20, 48, 0.45);
-  border: 1.5px solid rgba(56, 189, 248, 0.72);
-  border-radius: 6px;
-  box-shadow: inset 0 0 10px rgba(236, 72, 153, 0.35), 0 0 8px rgba(56, 189, 248, 0.28);
-  backface-visibility: visible;
+.top-left-logo:hover img {
+  transform: rotateY(360deg) scale(1.1);
 }
-.gor-cube-face img { width: 36px; height: 36px; object-fit: contain; display: block; }
-.gor-cf-front  { transform: translateZ(22px); border-color: rgba(56, 189, 248, 0.85); }
-.gor-cf-back   { transform: rotateY(180deg) translateZ(22px); border-color: rgba(236, 72, 153, 0.85); }
-.gor-cf-right  { transform: rotateY(90deg) translateZ(22px); border-color: rgba(251, 191, 36, 0.85); }
-.gor-cf-left   { transform: rotateY(-90deg) translateZ(22px); border-color: rgba(168, 85, 247, 0.85); }
-.gor-cf-top    { transform: rotateX(90deg) translateZ(22px); border-color: rgba(56, 189, 248, 0.78); }
-.gor-cf-bottom { transform: rotateX(-90deg) translateZ(22px); border-color: rgba(244, 114, 182, 0.78); }
-.gor-cube-sm { width: 28px; height: 28px; }
-.gor-cube-sm .gor-cube-face img { width: 22px; height: 22px; }
-.gor-cube-sm .gor-cf-front  { transform: translateZ(14px); }
-.gor-cube-sm .gor-cf-back   { transform: rotateY(180deg) translateZ(14px); }
-.gor-cube-sm .gor-cf-right  { transform: rotateY(90deg) translateZ(14px); }
-.gor-cube-sm .gor-cf-left   { transform: rotateY(-90deg) translateZ(14px); }
-.gor-cube-sm .gor-cf-top    { transform: rotateX(90deg) translateZ(14px); }
-.gor-cube-sm .gor-cf-bottom { transform: rotateX(-90deg) translateZ(14px); }
-@keyframes gorCubeSpin {
-  0%   { transform: rotateX(-18deg) rotateY(0deg); }
-  100% { transform: rotateX(-18deg) rotateY(360deg); }
+.side-brand img.gor-gyro-sm {
+  animation: gorGyroFloat 4.2s ease-in-out infinite;
+  filter: drop-shadow(0 4px 12px rgba(236, 72, 153, 0.45));
+  will-change: transform;
+}
+@keyframes gorGyroFloat {
+  0%, 100% { transform: translateY(0px) rotateX(10deg) rotateY(-14deg); }
+  50%      { transform: translateY(-4px) rotateX(-10deg) rotateY(14deg); }
 }
 @media (max-width: 960px) {
-  .top-left-logo { top: 14px; left: 16px; width: 38px; height: 38px; }
-  .top-left-logo .gor-cube-3d { width: 36px; height: 36px; }
-  .top-left-logo .gor-cube-face img { width: 28px; height: 28px; }
-  .top-left-logo .gor-cf-front  { transform: translateZ(18px); }
-  .top-left-logo .gor-cf-back   { transform: rotateY(180deg) translateZ(18px); }
-  .top-left-logo .gor-cf-right  { transform: rotateY(90deg) translateZ(18px); }
-  .top-left-logo .gor-cf-left   { transform: rotateY(-90deg) translateZ(18px); }
-  .top-left-logo .gor-cf-top    { transform: rotateX(90deg) translateZ(18px); }
-  .top-left-logo .gor-cf-bottom { transform: rotateX(-90deg) translateZ(18px); }
+  .top-left-logo { top: 12px; left: 14px; }
+  .top-left-logo img { width: 44px; height: 44px; }
 }
 
 .hud-side-nav {
