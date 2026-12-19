@@ -370,7 +370,8 @@
       .mobile-menu-fab { display: inline-flex; align-items: center; gap: 6px; }
       .win-form-grid { grid-template-columns: 1fr; }
       .hud-logo-bar { bottom: 14px; padding: 5px 10px; gap: 4px; max-width: calc(100vw - 128px); overflow: hidden; }
-      .bar-logo-btn { width: 24px; height: 24px; }
+      .bar-logo-btn { width: 26px; height: 26px; }
+      .hud-side-nav.mobile-open .side-btn, .hud-side-nav.mobile-open .side-link { font-size: 0.7rem; padding: 4px 5px; min-height: 26px; }
       #gor-accessibility-widget .accessibility-trigger { bottom: 14px !important; right: 14px !important; width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; }
       .whatsapp-float-fixed, .whatsapp-float { display: none !important; }
     }
@@ -633,8 +634,16 @@
         layer.appendChild(frag);
         tick(performance.now());
       }
-      if ('requestIdleCallback' in window) { requestIdleCallback(buildOrbs, { timeout: 250 }); }
-      else { setTimeout(buildOrbs, 60); }
+      if ('requestIdleCallback' in window) {
+        var orbsDone = false;
+        function triggerOrbs() { if (!orbsDone) { orbsDone = true; buildOrbs(); } }
+        ['scroll', 'touchstart', 'pointerdown', 'mousemove'].forEach(function(ev) {
+          window.addEventListener(ev, triggerOrbs, { passive: true, once: true });
+        });
+        setTimeout(triggerOrbs, 6500);
+      } else {
+        setTimeout(buildOrbs, 6500);
+      }
 
       var total = windows.length;
       var targetIdx = 0, currentIdx = 0, mx = 0, my = 0;
@@ -642,7 +651,7 @@
       var winH = window.innerHeight;
       var isMobile = winW < 768;
       var fullSpreadX = Math.max(isMobile ? 165 : 360, winW * (isMobile ? 0.42 : 0.46));
-      var maxScroll = Math.max(1, universe.offsetHeight - winH);
+      var maxScroll = Math.max(1, Math.round(winH * 9.5));
       var rafId = 0;
       var activeUntil = 0;
 
@@ -659,7 +668,7 @@
         winH = window.innerHeight;
         isMobile = winW < 768;
         fullSpreadX = Math.max(isMobile ? 165 : 360, winW * (isMobile ? 0.42 : 0.46));
-        maxScroll = Math.max(1, universe.offsetHeight - winH);
+        maxScroll = Math.max(1, Math.round(winH * 9.5));
         orbs.forEach(function(o, idx) {
           if (isMobile && (idx % 2 === 1)) {
             o.hiddenOnMobile = true;
@@ -822,11 +831,10 @@
         var s2 = document.createElement('script'); s2.src = 'assets/a11y.js?v=20260918_02docked_v1'; s2.defer = true; document.body.appendChild(s2);
         var s3 = document.createElement('script'); s3.src = 'assets/gor-bot.js?v=20261220_01'; s3.defer = true; document.body.appendChild(s3);
       }
-      ['touchstart', 'scroll', 'mousemove', 'keydown'].forEach(function(evt) {
+      ['touchstart', 'scroll', 'mousemove', 'keydown', 'pointerdown'].forEach(function(evt) {
         window.addEventListener(evt, loadA11y, { passive: true, once: true });
       });
-      if ('requestIdleCallback' in window) { requestIdleCallback(loadA11y, { timeout: 3500 }); }
-      else { window.addEventListener('load', function() { setTimeout(loadA11y, 1200); }); }
+      setTimeout(loadA11y, 7000);
     })();
   </script>
 </body>
