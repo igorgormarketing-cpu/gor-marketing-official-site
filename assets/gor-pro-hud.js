@@ -102,7 +102,7 @@
     if (botLoaded || document.getElementById('gor-bot-trigger')) return;
     botLoaded = true;
     var s = document.createElement('script');
-    s.src = base + 'assets/gor-bot.js?v=20261220_01';
+    s.src = base + 'assets/gor-bot.js?v=20261220_02';
     s.defer = true;
     document.body.appendChild(s);
   }
