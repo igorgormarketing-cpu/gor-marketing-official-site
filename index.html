@@ -87,14 +87,13 @@
 
     /* STATIC RIGHT SIDEBAR PANEL + TOP-LEFT LOGO PILL */
     .top-left-logo {
-      position: fixed; top: 18px; left: 18px; z-index: 950;
-      display: inline-flex; align-items: center; gap: 10px;
-      background: rgba(8, 13, 32, 0.9);
-      border: 1.5px solid rgba(56, 189, 248, 0.45);
-      padding: 9px 18px; border-radius: 999px;
-      backdrop-filter: blur(14px);
-      font-family: 'Inter', 'Heebo', sans-serif; font-weight: 800; font-size: 0.98rem; color: #fff;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      position: fixed; top: 14px; left: 16px; z-index: 950;
+      display: inline-flex; align-items: center;
+      background: transparent; border: none; padding: 0; box-shadow: none;
+    }
+    .top-left-logo img {
+      width: 54px; height: 54px; object-fit: contain; display: block;
+      filter: drop-shadow(0 4px 14px rgba(56, 189, 248, 0.45));
     }
     .hud-side-nav {
       position: fixed; top: 18px; right: 18px; left: auto; z-index: 950;
@@ -355,7 +354,8 @@
     .spiral-window.is-front { box-shadow: 0 18px 40px rgba(0,0,0,0.55), 0 0 24px rgba(56,189,248,0.22) !important; }
       .mini-logo-orb { width: 54px; height: 54px; border-radius: 15px; box-shadow: none !important; }
       .mini-logo-orb svg { width: 25px; height: 25px; }
-      .top-left-logo { top: 14px; left: 14px; padding: 7px 14px; font-size: 0.86rem; }
+      .top-left-logo { top: 12px; left: 14px; padding: 0; }
+      .top-left-logo img { width: 44px; height: 44px; }
       .hud-side-nav { display: none; }
       .hud-side-nav.mobile-open {
         display: block; top: 58px; bottom: auto; left: 10px; right: 10px; width: auto;
@@ -384,9 +384,8 @@
 </head>
 <body class="gor-spiral-home">
 
-  <a href="index.html" class="top-left-logo" dir="ltr">
-    <img src="favicon-48x48.png?v=20260918_02" width="26" height="26" alt="">
-    <span>GOR <span class="logo-gold">MARKETING</span></span>
+  <a href="index.html" class="top-left-logo" aria-label="דף הבית GOR MARKETING">
+    <img src="assets/pro/gor_logo_transparent.png" width="54" height="54" alt="GOR MARKETING">
   </a>
 
   <main class="spiral-universe" id="spiralUniverse">
@@ -422,7 +421,7 @@
 
         <article class="spiral-window" data-idx="3">
           <div class="sw-head"><span class="sw-badge">04 / פרסום ממומן PPC &amp; Social</span><span class="sw-sub">Google • Meta • TikTok • YouTube</span></div>
-          <div class="win-media"><img src="assets/pro/gor_creative_graphics_team.jpg" width="960" height="720" loading="lazy" decoding="async" alt="עיצוב קריאייטיב, גרפיקה וקמפיינים ממומנים — איגור גורלקין וצוות GOR MARKETING"></div>
+          <div class="win-media"><img src="assets/pro/igor_keynote_stage.jpg" width="960" height="540" loading="lazy" decoding="async" alt="ניהול קמפיינים ממומנים וקריאייטיב — איגור גורלקין על הבמה"></div>
           <h2>קמפיינים ממוקדי המרה שמביאים לידים היום</h2>
           <p>ניהול תקציבים חכם ב-Google Ads (חיפוש, שופינג, PMax) וקריאייטיב שמפסיק גלילה בפייסבוק, אינסטגרם, טיקטוק ויוטיוב.</p>
           <div class="sw-pills"><span class="sw-pill">Google Ads</span><span class="sw-pill">Meta &amp; Instagram</span><span class="sw-pill">TikTok &amp; YouTube</span></div>
@@ -440,7 +439,7 @@
 
         <article class="spiral-window" data-idx="5">
           <div class="sw-head"><span class="sw-badge">06 / מערכות SaaS ו-CRM</span><span class="sw-sub">GOR CRM • TWIN • AM BUILDING</span></div>
-          <div class="win-media"><img src="assets/pro/igor_keynote_stage.jpg" width="960" height="540" loading="lazy" decoding="async" alt="מערכות SaaS ו-GOR CRM AI — איגור גורלקין בהרצאה"></div>
+          <div class="win-media"><img src="assets/pro/gor_creative_graphics_team.jpg" width="960" height="720" loading="lazy" decoding="async" alt="מערכות SaaS ו-GOR CRM AI — איגור גורלקין והצוות"></div>
           <h2>תוכנה ו-CRM שמחברים שיווק ומכירות</h2>
           <p>פיתוח והטמעה של מערכת GOR CRM AI לניהול לידים, פלטפורמת TWIN PropTech לנדל"ן ו-AM BUILDING לחברות בנייה.</p>
           <div class="sw-pills"><span class="sw-pill">GOR CRM AI</span><span class="sw-pill">TWIN PropTech</span><span class="sw-pill">AM BUILDING</span></div>
@@ -523,7 +522,7 @@
   <!-- STATIC LEFT PANEL: LOGO + PHONE + CALCULATOR + FULL NAVIGATION -->
   <aside class="hud-side-nav" id="sideHud" aria-label="ניווט ראשי קבוע">
     <a href="index.html" class="side-brand" dir="ltr">
-      <img src="favicon-48x48.png?v=20260918_02" width="28" height="28" alt="">
+      <img src="assets/pro/gor_logo_transparent.png" width="34" height="34" alt="">
       <span>GOR <span class="logo-gold">MARKETING</span></span>
     </a>
     <div class="side-quick-actions">

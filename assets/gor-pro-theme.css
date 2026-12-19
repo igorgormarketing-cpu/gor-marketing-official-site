@@ -124,25 +124,30 @@ footer:not(.gor-compact-footer) {
    ============================================================ */
 .top-left-logo {
   position: fixed;
-  top: 18px;
-  left: 18px;
+  top: 14px;
+  left: 16px;
   z-index: 9500;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: rgba(8, 13, 32, 0.9);
-  border: 1.5px solid rgba(56, 189, 248, 0.45);
-  padding: 9px 18px;
-  border-radius: 999px;
-  backdrop-filter: blur(14px);
-  font-family: 'Inter', 'Heebo', sans-serif;
-  font-weight: 800;
-  font-size: 0.98rem;
-  color: #ffffff !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   text-decoration: none !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
-.top-left-logo .logo-gold { color: #fbbf24; }
+.top-left-logo img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 14px rgba(56, 189, 248, 0.45));
+}
+@media (max-width: 960px) {
+  .top-left-logo { top: 12px; left: 14px; }
+  .top-left-logo img { width: 44px; height: 44px; }
+}
 
 .hud-side-nav {
   position: fixed;

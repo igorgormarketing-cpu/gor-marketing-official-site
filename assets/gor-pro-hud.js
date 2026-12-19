@@ -19,7 +19,7 @@
 
   var html = ''
     + '<a href="' + base + 'index.html" class="side-brand" dir="ltr">'
-    + '  <img src="' + base + 'favicon-48x48.png?v=20260918_02" width="28" height="28" alt="GOR MARKETING">'
+    + '  <img src="' + base + 'assets/pro/gor_logo_transparent.png" width="34" height="34" alt="">'
     + '  <span>GOR <span class="logo-gold">MARKETING</span></span>'
     + '</a>'
     + '<div class="side-quick-actions">'
@@ -72,8 +72,8 @@
     var logoPill = document.createElement('a');
     logoPill.className = 'top-left-logo';
     logoPill.href = base + 'index.html';
-    logoPill.setAttribute('dir', 'ltr');
-    logoPill.innerHTML = '<img src="' + base + 'favicon-48x48.png?v=20260918_02" width="26" height="26" alt="GOR MARKETING"><span>GOR <span class="logo-gold">MARKETING</span></span>';
+    logoPill.setAttribute('aria-label', 'דף הבית GOR MARKETING');
+    logoPill.innerHTML = '<img src="' + base + 'assets/pro/gor_logo_transparent.png" width="54" height="54" alt="GOR MARKETING">';
     document.body.appendChild(logoPill);
   }
 
