@@ -967,66 +967,6 @@
         <i class="fab fa-whatsapp"></i>
     </a>
 
-    <!-- 2. GOR-Bot AI Trigger (Bottom-Left, Stacked above WhatsApp) -->
-    <button type="button" id="gor-bot-trigger" class="gor-bot-trigger" aria-label="פתח צ'אט סוכן AI" title="צ'אט עם סוכן ה-AI">
-        <span class="gor-bot-badge">AI</span>
-        <i class="fas fa-robot"></i>
-    </button>
-
-    <!-- 3. Accessibility FAB (Bottom-Right) -->
-    <button type="button" id="gor-a11y-fab" class="accessibility-trigger" aria-label="פתח סרגל נגישות" title="סרגל נגישות" onclick="window.toggleGorA11yPanel(event)">
-        <i class="fas fa-universal-access"></i>
-    </button>
-
-    <!-- GOR-Bot Modal (Docked above AI Trigger on Bottom-Left) -->
-    <div id="gor-bot-modal" class="gor-bot-modal" role="dialog" aria-modal="true" aria-label="צ'אט סוכן AI">
-        <div class="gor-bot-header">
-            <div style="display: flex; align-items: center; gap: 10px;">
-                <div style="width: 34px; height: 34px; border-radius: 50%; background: var(--gold-bright); color: #000; display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 900;">G</div>
-                <div>
-                    <strong style="color: #fff; font-size: 0.95rem;">סוכן העל GOR</strong>
-                    <div style="color: var(--emerald-primary); font-size: 0.75rem; font-weight: 600;">● מחובר | מענה מיידי</div>
-                </div>
-            </div>
-            <button type="button" id="gor-bot-close" aria-label="סגירת חלון הצ'אט">&times;</button>
-        </div>
-
-        <div id="gor-bot-body" class="gor-bot-body">
-            <div class="gor-msg bot">
-                היי, אני <strong>GOR</strong>, סוכן ה-AI של סוכנות GOR MARKETING. איך אוכל לעזור לך להצמיח את העסק היום?
-            </div>
-
-            <div class="gor-quick-options">
-                <button type="button" class="gor-quick-btn" onclick="askGorBot('services')">
-                    <span>⚡ מה סל השירותים של הסוכנות?</span>
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <button type="button" class="gor-quick-btn" onclick="askGorBot('pricing')">
-                    <span>💰 כמה עולה פגישת אפיון אסטרטגית?</span>
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <button type="button" class="gor-quick-btn" onclick="askGorBot('crm')">
-                    <span>💼 מה היכולות של מערכת GOR CRM?</span>
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <button type="button" class="gor-quick-btn" onclick="askGorBot('apps')">
-                    <span>🚀 פיתוח אפליקציות ומערכות מותאמות</span>
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-            </div>
-        </div>
-
-        <div class="gor-bot-footer">
-            <div class="gor-bot-input-box">
-                <input type="text" id="gor-bot-input" class="gor-bot-input" aria-label="שאלת שאלה לנציג GOR AI" placeholder="שאל אותי כל דבר על שיווק, פיתוח ו-AI..." autocomplete="off">
-                <button id="gor-bot-send-btn" type="button" class="gor-bot-send" aria-label="שלח שאלה"><i class="fas fa-paper-plane"></i></button>
-            </div>
-            <a rel="noopener noreferrer" href="https://wa.me/972525155598?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%92%D7%95%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%A1%D7%95%D7%9B%D7%9F%20GOR%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%90%D7%99%D7%AA%D7%9A" target="_blank" class="gor-bot-wa-direct">
-                <i class="fab fa-whatsapp"></i> שיחה ישירה עם איגור בוואטסאפ
-            </a>
-        </div>
-    </div>
-
     <!-- Accessibility Panel Modal (Docked above A11y Trigger on Bottom-Right) -->
     <div id="accessibilityPanel" class="accessibility-modal" role="dialog" aria-modal="true" aria-label="סרגל נגישות">
         <div class="a11y-header">
@@ -1185,9 +1125,9 @@ document.addEventListener('click', function(e) {
     }
 });
 </script>
-
-    <script defer src="assets/accessibility.js?v=20260918_02"></script>
     <script defer src="script.min.js?v=133_spotlight_mue19984"></script>
     <script src="assets/gor-pro-hud.js?v=20261220_08" data-base="" defer></script>
+    <script defer src="assets/a11y.js?v=20260918_02docked_v1"></script>
+    <script defer src="assets/gor-bot.js?v=20261220_04"></script>
 </body>
 </html>
