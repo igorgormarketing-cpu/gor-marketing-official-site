@@ -1,0 +1,42 @@
+name: Deploy GOR MARKETING to Hostinger
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy via FTP to Hostinger
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check if Hostinger FTP secrets are configured
+        id: check_secrets
+        env:
+          FTP_SRV: ${{ secrets.FTP_SERVER }}
+        run: |
+          if [ -n "$FTP_SRV" ]; then
+            echo "ready=true" >> $GITHUB_OUTPUT
+          else
+            echo "ready=false" >> $GITHUB_OUTPUT
+            echo "Hostinger FTP secrets (FTP_SERVER, FTP_USERNAME, FTP_PASSWORD) are not set yet. Skipping FTP upload."
+          fi
+
+      - name: Sync files to Hostinger public_html
+        if: steps.check_secrets.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/*.zip
