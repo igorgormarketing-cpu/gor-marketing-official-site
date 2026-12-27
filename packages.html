@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>חבילות ניהול אתר, GMB, קידום אורגני וקמפיינים | GOR MARKETING</title>
+    <meta name="description" content="חבילות שקופות וברורות לניהול אתר, קידום אורגני ו-GMB בגוגל, ובניית קמפיינים (₪1,500 הקמה) עם בחירה בין 20% דמי ניהול או הפעלה וכיבוי עצמאי של הלקוח." />
+    <link rel="stylesheet" href="styles.min.css?v=135_bento_fix">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/gor-pro-theme.css?v=20261220_08">
+    <style>
+        :root {
+            --gold: #ffd700;
+            --emerald: #10b981;
+            --cyan: #38bdf8;
+        }
+        body {
+            background: radial-gradient(circle at 50% 0%, #172038 0%, #07090f 68%) !important;
+            color: #ffffff;
+            font-family: 'Heebo', sans-serif;
+            margin: 0;
+            padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+        .gor-skip-link {
+            position: absolute;
+            top: -120px;
+            right: 16px;
+            z-index: 9999;
+            background: #0f172a;
+            color: #ffffff !important;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 2px solid var(--gold);
+        }
+        .gor-skip-link:focus { top: 12px; }
+
+        .pkg-shell {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: clamp(24px, 4vw, 48px) clamp(14px, 3vw, 28px) 60px;
+        }
+        .pkg-hero {
+            text-align: center;
+            max-width: 820px;
+            margin: 0 auto 38px;
+        }
+        .pkg-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.12);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            color: var(--gold);
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .pkg-hero h1 {
+            font-size: clamp(1.7rem, 3.8vw, 2.6rem);
+            font-weight: 900;
+            margin: 0 0 12px;
+            background: linear-gradient(135deg, #fff 35%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .pkg-hero p {
+            color: #cbd5e1;
+            font-size: 1.08rem;
+            margin: 0;
+        }
+        .pkg-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
+            margin-bottom: 34px;
+        }
+        .pkg-card {
+            background: rgba(16, 22, 36, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-radius: 22px;
+            padding: 26px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 18px;
+            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+        }
+        .pkg-card.featured {
+            border-color: rgba(255, 215, 0, 0.55);
+            background: linear-gradient(170deg, rgba(25, 34, 58, 0.95), rgba(12, 16, 28, 0.98));
+        }
+        .pkg-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(56, 189, 248, 0.14);
+            color: var(--cyan);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            margin-bottom: 10px;
+        }
+        .pkg-card h2 {
+            margin: 0 0 8px;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #fff;
+        }
+        .pkg-price {
+            font-size: 1.65rem;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        .pkg-price small {
+            font-size: 0.88rem;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+        .pkg-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .pkg-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+        }
+        .pkg-list li i {
+            color: var(--emerald);
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+        .camp-split {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 14px;
+            margin-top: 12px;
+        }
+        .camp-split strong {
+            display: block;
+            color: var(--cyan);
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+        }
+        .camp-split p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: #cbd5e1;
+        }
+        .pkg-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.98rem;
+            text-decoration: none;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: #fff;
+        }
+        .pkg-btn.gold {
+            background: linear-gradient(135deg, #ffd700, #f59e0b);
+            color: #090d16;
+        }
+        @media (max-width: 960px) {
+            .pkg-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<a href="#main-content" class="gor-skip-link">דלג לתוכן המרכזי</a>
+
+<main id="main-content" tabindex="-1" class="pkg-shell">
+    <div class="cursor-spotlight" aria-hidden="true"></div>
+
+    <header class="pkg-hero">
+        <div class="pkg-badge"><i class="fas fa-handshake"></i> שקיפות מלאה מ-GOR MARKETING</div>
+        <h1>חבילות ניהול אתר, GMB, קידום אורגני וקמפיינים</h1>
+        <p>
+            בלי אותיות קטנות ובלי התחייבויות מיותרות. אתם בוחרים בדיוק מה שנוח לעסק שלכם — כולל האפשרות לנהל את הקמפיין בעצמכם עם הדלקה וכיבוי מתי שתרצו.
+        </p>
+        <div style="margin-top: 16px;">
+            <a href="calculator-showcase.html" style="display:inline-flex; align-items:center; gap:8px; padding:9px 18px; border-radius:999px; background:rgba(255,215,0,0.12); border:1px solid rgba(255,215,0,0.35); color:#ffd700; font-weight:700; font-size:0.92rem; text-decoration:none;">
+                <i class="fas fa-sliders"></i> חזרה למחשבון ה-ROI ומדד איכות האתר ←
+            </a>
+        </div>
+    </header>
+
+    <section class="pkg-grid" aria-label="חבילות שירות שקופות">
+        <!-- 1. Site Management -->
+        <article class="pkg-card">
+            <div>
+                <div class="pkg-icon"><i class="fas fa-shield-alt"></i></div>
+                <h2>חבילת ניהול ותחזוקת אתר</h2>
+                <div class="pkg-price">₪650 <small>/ חודש</small></div>
+                <ul class="pkg-list">
+                    <li><i class="fas fa-check-circle"></i><span>גיבויים יומיים אוטומטיים ושמירה מלאה על אבטחת האתר</span></li>
+                    <li><i class="fas fa-check-circle"></i><span>עדכוני תוכן, תמונות ומחירים לפי בקשה שוטפת בוואטסאפ</span></li>
+                    <li><i class="fas fa-check-circle"></i><span>שמירה על מהירות גבוהה ותקינות טפסים וחיבורי וואטסאפ</span></li>
+                    <li><i class="fas fa-check-circle"></i><span>זמינות ישירה ומענה מהיר לכל תקלה</span></li>
+                </ul>
+            </div>
+            <a href="https://wa.me/972525155598?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%92%D7%95%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%A0%D7%99%D7%94%D7%95%D7%9C%20%D7%95%D7%AA%D7%97%D7%96%D7%95%D7%A7%D7%AA%20%D7%90%D7%AA%D7%A8" target="_blank" rel="noopener noreferrer" class="pkg-btn">
+                <i class="fab fa-whatsapp"></i> לפרטים בוואטסאפ
+            </a>
+        </article>
+
+        <!-- 2. GMB Only -->
+        <article class="pkg-card">
+            <div>
+                <div class="pkg-icon"><i class="fas fa-map-marked-alt"></i></div>
+                <h2>חבילת GMB (גוגל מפות ופרופיל עסקי)</h2>
+                <div class="pkg-price">₪950 <small>/ חודש</small></div>
+                <ul class="pkg-list">
+                    <li><i class="fas fa-check-circle"></i><span>ניהול וחיזוק פרופיל העסק בגוגל מפות (Google Business Profile)</span></li>
+                    <li><i class="fas fa-check-circle"></i><span>העלאת פוסטים, תמונות ועדכונים שוטפים לפרופיל</span></li>
+                    <li><i class="fas fa-check-circle"></i><span>מערכת איסוף ביקורות מלקוחות ושיפור הדירוג האזורי</span></li>
+                    <li><i class="fas fa-check-circle"></i><span>מענה מסודר לביקורות ושאלות גולשים</span></li>
+                </ul>
+            </div>
+            <a href="https://wa.me/972525155598?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%92%D7%95%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20GMB%20%D7%91%D7%92%D7%95%D7%92%D7%9C%20%D7%9E%D7%A4%D7%95%D7%AA" target="_blank" rel="noopener noreferrer" class="pkg-btn">
+                <i class="fab fa-whatsapp"></i> לפרטים בוואטסאפ
+            </a>
+        </article>
+
+        <!-- 3. Organic SEO Only -->
+        <article class="pkg-card">
+            <div>
+                <div class="pkg-icon"><i class="fas fa-search"></i></div>
+                <h2>חבילת קידום אורגני בגוגל (SEO)</h2>
+                <div class="pkg-price">₪1,800 <small>/ חודש</small></div>
+                <ul class="pkg-list">
+                    <li><i class="fas fa-check-circle"></i><span>קידום אורגני בגוגל כדי שלקוחות ימצאו אתכם בלי לשלם על כל קליק</span></li>
+                    <li><i class="fas fa-check-circle"></i><span>כתיבת תכנים ומאמרי סמכות שמביאים תנועה חמה מהחיפוש</span></li>
+                    <li><i class="fas fa-check-circle"></i><span>התאמה להופעה בהמלצות של ChatGPT, Gemini ומנועי AI</span></li>
+                    <li><i class="fas fa-check-circle"></i><span>שיפור טכני שוטף ומעקב מיקומים חודשי</span></li>
+                </ul>
+            </div>
+            <a href="https://wa.me/972525155598?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%92%D7%95%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%A7%D7%99%D7%93%D7%95%D7%9D%20%D7%90%D7%95%D7%A8%D7%92%D7%A0%D7%99%20SEO" target="_blank" rel="noopener noreferrer" class="pkg-btn">
+                <i class="fab fa-whatsapp"></i> לפרטים בוואטסאפ
+            </a>
+        </article>
+
+        <!-- 4. All-in-One 360 Bundle -->
+        <article class="pkg-card featured">
+            <div>
+                <div class="pkg-icon" style="background:rgba(16,185,129,0.16); color:var(--emerald);"><i class="fas fa-crown"></i></div>
+                <h2>חבילת מעטפת מלאה: SEO + GMB + יוטיוב + ניהול אתר</h2>
+                <div class="pkg-price">₪3,200 <small>/ חודש (הכי משתלם)</small></div>
+                <ul class="pkg-list">
+                    <li><i class="fas fa-check-circle"></i><span><strong>קידום אורגני מלא (SEO):</strong> הופעה ראשונה בגוגל וב-ChatGPT</span></li>
+                    <li><i class="fas fa-check-circle"></i><span><strong>ניהול GMB (גוגל מפות):</strong> פרופיל פעיל, ביקורות ומיקומים</span></li>
+                    <li><i class="fas fa-check-circle"></i><span><strong>ניהול ערוץ יוטיוב:</strong> העלאת סרטונים, כותרות, תיאורים וקידום</span></li>
+                    <li><i class="fas fa-check-circle"></i><span><strong>ניהול ותחזוקת אתר מלאה:</strong> עדכונים, גיבויים, אבטחה ושקט נפשי</span></li>
+                </ul>
+            </div>
+            <a href="https://wa.me/972525155598?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%92%D7%95%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%94%D7%9E%D7%A2%D7%98%D7%A4%D7%AA%20%D7%94%D7%9E%D7%9C%D7%90%D7%94%20(SEO%20%2B%20GMB%20%2B%20%D7%99%D7%95%D7%98%D7%99%D7%95%D7%91%20%2B%20%D7%A0%D7%99%D7%94%D7%95%D7%9C%20%D7%90%D7%AA%D7%A8)" target="_blank" rel="noopener noreferrer" class="pkg-btn gold">
+                <i class="fab fa-whatsapp"></i> זו החבילה שמתאימה לי
+            </a>
+        </article>
+
+        <!-- 3. Transparent Campaigns -->
+        <article class="pkg-card featured">
+            <div>
+                <div class="pkg-icon" style="background:rgba(255,215,0,0.16); color:var(--gold);"><i class="fas fa-bullhorn"></i></div>
+                <h2>קמפיינים — בונים פעם אחת, אתם בוחרים איך לנהל</h2>
+                <div class="pkg-price">₪1,500 <small>בניית קמפיין חד-פעמית</small></div>
+
+                <div class="camp-split">
+                    <strong>אפשרות א׳: ניהול שוטף שלנו — 20% דמי ניהול</strong>
+                    <p>אנחנו מנהלים את התקציב, משפרים מודעות ומילות מפתח וממקסמים תוצאות מדי יום.</p>
+                </div>
+
+                <div class="camp-split" style="border-color:rgba(16,185,129,0.4); background:rgba(16,185,129,0.08);">
+                    <strong style="color:#34d399;">אפשרות ב׳: שליטה עצמאית (הדלקה וכיבוי מתי שתרצה)</strong>
+                    <p>בנינו לך את הקמפיין? אתה מדליק ומכבה אותו לבד מתי שנוח לך בלי דמי ניהול — <strong>ואנחנו לוקחים אחריות מלאה ונשארים זמינים למערכת</strong> בכל רגע שיעלו לידים או תצטרך עזרה.</p>
+                </div>
+            </div>
+            <a href="https://wa.me/972525155598?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%92%D7%95%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%A0%D7%95%D7%AA%20%D7%A7%D7%9E%D7%A4%D7%99%D7%99%D7%9F%20(%E2%82%AA1%2C500)%20%D7%95%D7%9C%D7%91%D7%97%D7%95%D7%A8%20%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%20%D7%A0%D7%99%D7%94%D7%95%D7%9C" target="_blank" rel="noopener noreferrer" class="pkg-btn gold">
+                <i class="fab fa-whatsapp"></i> בואו נבנה את הקמפיין שלך
+            </a>
+        </article>
+    </section>
+</main>
+
+<footer style="background: rgba(10,12,16,0.95); border-top: 1px solid rgba(255,255,255,0.08); padding: 40px 20px 26px;">
+    <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center;">
+        <div>
+            <a href="index.html" style="font-weight: 800; font-size: 1.35rem; color: #fff; text-decoration: none;">GOR <span style="color: #6366f1;">MARKETING</span></a>
+            <p style="color: #94a3b8; font-size: 0.88rem; margin-top: 4px;">שיווק דיגיטלי 360°, בניית אתרים ומערכות AI | איגור גורלקין</p>
+        </div>
+        <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+            <a href="index.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.9rem;">עמוד הבית</a>
+            <a href="calculator-showcase.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.9rem;">מחשבון ROI ומדד איכות</a>
+            <a href="accessibility.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.9rem;">הצהרת נגישות</a>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/gor-pro-hud.js?v=20261220_08" data-base="" defer></script>
+</body>
+</html>

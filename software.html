@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>פיתוח תוכנה | הכירו את ג'יבריש — הכלי שמתקן הקלדה בקליק | GOR MARKETING</title>
+    <meta name="description" content="פיתוח תוכנה חכמה לעסקים ולפרטיים מבית GOR MARKETING. הכירו את תוכנת ג'יבריש ל-Windows: הופכת טקסט שהוקלד בשפה הלא נכונה בלחיצת Alt+Shift או F9 — חמוד, נוח ומתאים לכולם." />
+    <link rel="stylesheet" href="styles.min.css?v=135_bento_fix">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/gor-pro-theme.css?v=20261220_08">
+    <style>
+        :root {
+            --gold: #ffd700;
+            --amber: #f59e0b;
+            --emerald: #10b981;
+            --cyan: #38bdf8;
+        }
+        body {
+            background: radial-gradient(circle at 50% 0%, #172038 0%, #060810 72%) !important;
+            color: #ffffff;
+            font-family: 'Heebo', sans-serif;
+            margin: 0;
+            padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+        .gor-skip-link {
+            position: absolute;
+            top: -120px;
+            right: 16px;
+            z-index: 9999;
+            background: #0f172a;
+            color: #ffffff !important;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 2px solid var(--gold);
+        }
+        .gor-skip-link:focus { top: 12px; }
+
+        .sw-shell {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: clamp(22px, 4vw, 44px) clamp(14px, 3vw, 28px) 60px;
+        }
+
+        .sw-hero {
+            text-align: center;
+            max-width: 820px;
+            margin: 0 auto 32px;
+        }
+        .sw-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.12);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            color: var(--gold);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .sw-hero h1 {
+            font-size: clamp(1.75rem, 4vw, 2.7rem);
+            font-weight: 900;
+            margin: 0 0 10px;
+            background: linear-gradient(135deg, #fff 35%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .sw-hero p {
+            color: #cbd5e1;
+            font-size: clamp(1rem, 1.8vw, 1.15rem);
+            margin: 0;
+        }
+
+        /* Main Showcase Grid */
+        .gibrish-stage {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 24px;
+            align-items: stretch;
+            margin-bottom: 34px;
+        }
+
+        /* Interactive Live Desktop App Mockup */
+        .app-mockup-frame {
+            background: linear-gradient(160deg, #0f172a, #090d16);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .win-titlebar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .win-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1rem;
+        }
+        .win-logo-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: #0f172a;
+            border: 1.5px solid var(--gold);
+            color: var(--gold);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.15rem;
+            box-shadow: 0 0 16px rgba(255, 215, 0, 0.25);
+        }
+        .win-dots { display: flex; gap: 6px; }
+        .win-dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.2); }
+        .win-dots span:last-child { background: #ef4444; }
+
+        .mockup-input-area {
+            width: 100%;
+            min-height: 96px;
+            box-sizing: border-box;
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 14px;
+            padding: 14px;
+            color: #fff;
+            font-family: inherit;
+            font-size: 1.05rem;
+            resize: vertical;
+        }
+        .mockup-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-flip-live {
+            flex: 1;
+            min-width: 180px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, #ffd700, #f59e0b);
+            color: #090d16;
+            font-weight: 900;
+            font-size: 1rem;
+            font-family: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-sample-reset {
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+        .mockup-status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: #34d399;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.28);
+            border-radius: 10px;
+            padding: 8px 12px;
+        }
+
+        /* Warm Copy & Audience Card */
+        .sw-story-card {
+            background: rgba(15, 21, 36, 0.86);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 22px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .sw-story-card h2 {
+            margin: 0 0 8px;
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #fff;
+        }
+        .sw-story-card p {
+            margin: 0;
+            color: #cbd5e1;
+            font-size: 0.98rem;
+        }
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .aud-pill {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 0.88rem;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .aud-pill i { color: var(--cyan); }
+
+        .sw-cta-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-wa-sw {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 16px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: #fff;
+            font-weight: 900;
+            text-decoration: none;
+            font-size: 0.98rem;
+        }
+
+        /* 3 Friendly Highlights */
+        .cute-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .cute-card {
+            background: rgba(15, 21, 36, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            padding: 18px;
+            text-align: center;
+        }
+        .cute-card .emoji { font-size: 1.8rem; margin-bottom: 6px; display: block; }
+        .cute-card h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--gold); }
+        .cute-card p { margin: 0; font-size: 0.88rem; color: #cbd5e1; }
+
+        @media (max-width: 900px) {
+            .gibrish-stage, .cute-features { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .audience-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<a href="#main-content" class="gor-skip-link">דלג לתוכן המרכזי</a>
+
+<main id="main-content" tabindex="-1" class="sw-shell">
+    <div class="cursor-spotlight" aria-hidden="true"></div>
+
+    <header class="sw-hero">
+        <div class="sw-badge"><i class="fas fa-laptop-code"></i> פיתוח תוכנה מבית GOR MARKETING</div>
+        <h1>תוכנת ״ג'יבריש״ — קטנה, חמודה, ומצילה מכל טעות הקלדה</h1>
+        <p>
+            כולנו מכירים את הרגע שמקלידים 4–5 שורות בלי להסתכל על המסך, ומגלים שהמקלדת הייתה על אנגלית. במקום למחוק הכול — מסמנים, לוחצים קליק, והכול מתהפך מיד לעברית!
+        </p>
+    </header>
+
+    <section class="gibrish-stage" aria-label="מוקאפ חי לתוכנת ג'יבריש">
+        <!-- Live Interactive Mockup -->
+        <div class="app-mockup-frame">
+            <div class="win-titlebar">
+                <div class="win-brand">
+                    <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect x="4" y="4" width="56" height="56" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+                        <path d="M16 20C22 11 42 11 48 20" stroke="#ffd700" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M48 44C42 53 22 53 16 44" stroke="#10b981" stroke-width="3.2" stroke-linecap="round"/>
+                        <text x="12" y="39" fill="#38bdf8" font-family="Arial" font-weight="900" font-size="19">G</text>
+                        <text x="36" y="39" fill="#ffd700" font-family="Arial" font-weight="900" font-size="21">ג</text>
+                    </svg>
+                    <span>ג'יבריש ל-Windows (מוקאפ חי להתנסות)</span>
+                </div>
+                <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+
+            <!-- Glowing Keyboard Layout 3 Visual -->
+            <div style="display:flex; gap:8px; align-items:center; justify-content:center; flex-wrap:wrap; background:rgba(56,189,248,0.06); border:1px solid rgba(56,189,248,0.22); border-radius:12px; padding:10px 12px;">
+                <span style="padding:6px 14px; border-radius:8px; background:#1e293b; border:1px solid #ffd700; font-weight:800; font-size:0.86rem; box-shadow:0 0 12px rgba(255,215,0,0.22);">Alt</span>
+                <span style="font-weight:800; color:#94a3b8;">+</span>
+                <span style="padding:6px 14px; border-radius:8px; background:#1e293b; border:1px solid #ffd700; font-weight:800; font-size:0.86rem; box-shadow:0 0 12px rgba(255,215,0,0.22);">Shift</span>
+                <span style="color:#64748b; font-size:0.82rem;">או</span>
+                <span style="padding:6px 14px; border-radius:8px; background:#1e293b; border:1px solid #38bdf8; font-weight:800; font-size:0.86rem; box-shadow:0 0 12px rgba(56,189,248,0.22);">F9</span>
+                <span style="color:#34d399; font-weight:800; font-size:0.88rem; margin-right:6px;">= עברית מושלמת!</span>
+            </div>
+
+            <div>
+                <label for="gibrish-demo-input" style="display:block; font-size:0.86rem; color:#94a3b8; margin-bottom:6px;">
+                    נסו בעצמכם עכשיו — כתבו או השאירו את המשפט ולחצו על הכפתור:
+                </label>
+                <textarea id="gibrish-demo-input" class="mockup-input-area">akuo vhh! bxtv kcsue ctukjo t, vzv — zv gucs guko!</textarea>
+            </div>
+
+            <div class="mockup-controls">
+                <button type="button" class="btn-flip-live" onclick="flipMockupText()">
+                    <i class="fas fa-exchange-alt"></i> הפוך ג'יבריש עכשיו (Alt+Shift / F9)
+                </button>
+                <button type="button" class="btn-sample-reset" onclick="resetMockupSample()">
+                    החזר לדוגמה
+                </button>
+            </div>
+
+            <div class="mockup-status-bar">
+                <span id="mockup-status-msg">מוכן להמרה 1:1 לפי מפת המקלדת הישראלית</span>
+                <span>⚡ 0ms • שמירת Ctrl+C</span>
+            </div>
+        </div>
+
+        <!-- Warm Story + Who is it for -->
+        <div class="sw-story-card">
+            <div>
+                <h2>כלי חמוד, נוח — ומתאים ממש לכולם</h2>
+                <p>
+                    בנינו את <strong>״ג'יבריש״</strong> כתוכנת Windows קלילה שרצה בשקט ליד השעון. היא לא מנסה לתקן לכם שגיאות כתיב ולא מתערבת כשלא צריך — היא פשוט הופכת 1:1 את האותיות שהוקלדו בשפה הלא נכונה, מחליפה שפה במקלדת, ואפילו שומרת על מה שהיה שמור לכם ב-<code>Ctrl+C</code>.
+                </p>
+
+                <div style="margin-top:16px; font-weight:800; color:var(--gold); font-size:0.95rem; margin-bottom:8px;">
+                    למי זה מתאים? לכולם:
+                </div>
+                <div class="audience-grid">
+                    <div class="aud-pill"><i class="fas fa-user-tie"></i><span>בעלי עסקים ומנהלים</span></div>
+                    <div class="aud-pill"><i class="fas fa-graduation-cap"></i><span>סטודנטים ותלמידים</span></div>
+                    <div class="aud-pill"><i class="fas fa-headset"></i><span>שירות לקוחות ומשרדים</span></div>
+                    <div class="aud-pill"><i class="fas fa-code"></i><span>מתכנתים, כותבים וכולם</span></div>
+                </div>
+            </div>
+
+            <div class="sw-cta-row">
+                <a href="#gibrish-download-soon" onclick="event.preventDefault(); alert('לינק ההורדה מוכן — נחבר אליו את קובץ ההתקנה הסופי של ג׳יבריש ברגע שתאשר!');" class="btn-wa-sw" style="background:linear-gradient(135deg,#ffd700,#f59e0b); color:#090d16;">
+                    <i class="fab fa-windows" style="font-size:1.2rem;"></i> הורדת ג'יבריש ל-Windows (בקרוב)
+                </a>
+                <a href="https://wa.me/972525155598?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%92%D7%95%D7%A8%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%AA%D7%95%D7%9B%D7%A0%D7%AA%20%D7%92%27%D7%99%D7%91%D7%A8%D7%99%D7%A9%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%90%D7%95%D7%AA%D7%94%20%2F%20%D7%9C%D7%A4%D7%AA%D7%97%20%D7%AA%D7%95%D7%9B%D7%A0%D7%94%20%D7%9C%D7%A2%D7%A1%D7%A7" target="_blank" rel="noopener noreferrer" class="btn-wa-sw">
+                    <i class="fab fa-whatsapp" style="font-size:1.2rem;"></i> פיתוח תוכנה לעסק
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="cute-features" aria-label="יתרונות התוכנה">
+        <article class="cute-card">
+            <span class="emoji">🪶</span>
+            <h3>קלילה ולא מורגשת</h3>
+            <p>שוקלת קילובייטים בודדים, לא מאטה את המחשב ויושבת בשקט ליד השעון.</p>
+        </article>
+        <article class="cute-card">
+            <span class="emoji">⌨️</span>
+            <h3>עובדת בכל תוכנה</h3>
+            <p>וואטסאפ במחשב, כרום, וורד, אקסל, מייל וכל חלון שבו אפשר להקליד.</p>
+        </article>
+        <article class="cute-card">
+            <span class="emoji">🛠️</span>
+            <h3>פיתוח תוכנה בהתאמה אישית</h3>
+            <p>יש לכם רעיון או צורך קטן שחוסך שעות עבודה? ב-GOR MARKETING נפתח לכם אותו.</p>
+        </article>
+    </section>
+</main>
+
+<footer style="background: rgba(10,12,16,0.95); border-top: 1px solid rgba(255,255,255,0.08); padding: 36px 20px 26px;">
+    <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center;">
+        <div>
+            <a href="index.html" style="font-weight: 800; font-size: 1.35rem; color: #fff; text-decoration: none;">GOR <span style="color: #6366f1;">MARKETING</span></a>
+            <p style="color: #94a3b8; font-size: 0.88rem; margin-top: 4px;">פיתוח תוכנה, אפליקציות ושיווק דיגיטלי | איגור גורלקין</p>
+        </div>
+        <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+            <a href="index.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.9rem;">עמוד הבית</a>
+            <a href="apps.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.9rem;">אפליקציות SaaS</a>
+            <a href="calculator-showcase.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.9rem;">מחשבון ROI</a>
+            <a href="accessibility.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.9rem;">הצהרת נגישות</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    window.GOR_DISABLE_AUTO_BOT = true;
+    const ENG = "qwertyuiopasdfghjkl;'zxcvbnm,./";
+    const HEB = "/'קראטוןםפשדגכעיחלךף,זסבהנמצתץ.";
+    const E2H = {};
+    const H2E = {};
+    for (let i = 0; i < ENG.length; i++) {
+        E2H[ENG[i]] = HEB[i];
+        E2H[ENG[i].toUpperCase()] = HEB[i];
+        if (!H2E[HEB[i]]) H2E[HEB[i]] = ENG[i];
+    }
+
+    function flipMockupText() {
+        const el = document.getElementById('gibrish-demo-input');
+        const txt = el.value;
+        let hebCount = 0, engCount = 0;
+        for (const c of txt) {
+            if (c >= '\u0590' && c <= '\u05FF') hebCount++;
+            else if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')) engCount++;
+        }
+        const toHeb = engCount >= hebCount;
+        let out = '';
+        for (const c of txt) {
+            out += toHeb ? (E2H[c] || c) : (H2E[c] || c);
+        }
+        el.value = out;
+        document.getElementById('mockup-status-msg').textContent =
+            '✓ הומר בהצלחה (' + out.length + ' תווים)!';
+    }
+
+    function resetMockupSample() {
+        document.getElementById('gibrish-demo-input').value =
+            'akuo vhh! bxtv kcsue ctukjo t, vzv — zv gucs guko!';
+        document.getElementById('mockup-status-msg').textContent =
+            'מוכן להמרה 1:1 לפי מפת המקלדת הישראלית';
+    }
+</script>
+<script src="assets/gor-pro-hud.js?v=20261220_08" data-base="" defer></script>
+</body>
+</html>

@@ -637,21 +637,7 @@ function initGorMarketingInteractive() {
 
     /* botTrigger handled in unified init */
     /* botClose handled in unified init */
-
-    setTimeout(() => {
-        if (!botModal || botModal.classList.contains('active')) return;
-        let bubble = document.getElementById('gor-bot-bubble');
-        if (!bubble) {
-            bubble = document.createElement('div');
-            bubble.id = 'gor-bot-bubble';
-            bubble.className = 'gor-bot-proactive-bubble';
-            bubble.innerHTML = '<span style="font-size: 1.2rem;">👋</span><div><strong>היי! יש לך שאלה?</strong><br><span style="color: var(--text-muted); font-size: 0.78rem;">אני כאן לעזור לך להגדיל מכירות בלייב.</span></div>';
-            bubble.addEventListener('click', () => toggleBotModal(true));
-            document.body.appendChild(bubble);
-        }
-        bubble.classList.add('show');
-        setTimeout(() => bubble && bubble.classList.remove('show'), 12000);
-    }, 8000);
+    /* Legacy 8s proactive bubble timer removed — handled instantly (50ms) by assets/gor-bot.js */
 
     const knowledgeBase = [
         {
