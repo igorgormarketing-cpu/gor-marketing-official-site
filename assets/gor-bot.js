@@ -131,7 +131,7 @@
     + '.gbot-send:disabled{opacity:0.55;cursor:default;}'
     + '@media(max-width:960px){'
     + '  #gor-ai-fab{bottom:78px;left:14px;width:54px;height:54px;}'
-    + '  #gor-bot-bubble{bottom:142px;left:12px;right:12px;max-width:340px;}'
+    + '  #gor-bot-bubble{bottom:86px;left:10px;right:auto;max-width:255px;padding:10px 12px;font-size:.78rem;line-height:1.4;}'
     + '  #gor-bot-modal{bottom:10px;left:10px;right:10px;width:auto;max-height:84vh;}'
     + '  .gbot-body{max-height:42vh;}'
     + '}';
