@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>בחירת לוגו ומוקאפ עמוד — תוכנת ג'יבריש | GOR Marketing</title>
+    <link rel="stylesheet" href="styles.min.css?v=135_bento_fix">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --gold: #ffd700;
+            --cyan: #38bdf8;
+            --emerald: #10b981;
+        }
+        body {
+            background: radial-gradient(circle at 50% 0%, #172038 0%, #060810 72%) !important;
+            color: #fff;
+            font-family: 'Heebo', sans-serif;
+            margin: 0;
+            padding: 22px 16px 50px;
+            line-height: 1.55;
+        }
+        .shell { max-width: 1200px; margin: 0 auto; }
+        .top-head { text-align: center; margin-bottom: 24px; }
+        .top-head h1 {
+            margin: 0 0 6px;
+            font-size: clamp(1.45rem, 3vw, 2.1rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 35%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .top-head p { margin: 0; color: #94a3b8; font-size: 0.96rem; }
+
+        .sec-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--cyan);
+            margin: 18px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* 5 Cute Logo Options */
+        .logos-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .logo-opt {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            padding: 14px 10px;
+            color: #fff;
+            cursor: pointer;
+            text-align: center;
+            font-family: inherit;
+            transition: transform 0.18s ease, border-color 0.18s ease;
+        }
+        .logo-opt:hover { transform: translateY(-2px); border-color: var(--cyan); }
+        .logo-opt.active {
+            border-color: var(--gold);
+            background: rgba(255, 215, 0, 0.1);
+            box-shadow: 0 8px 24px rgba(255, 215, 0, 0.16);
+        }
+        .logo-opt svg { width: 64px; height: 64px; margin-bottom: 8px; }
+        .logo-opt strong { display: block; font-size: 0.88rem; }
+        .logo-opt small { display: block; font-size: 0.74rem; color: #94a3b8; margin-top: 2px; }
+
+        /* 4 Page Mockup Tabs */
+        .page-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .page-tab {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 10px;
+            color: #cbd5e1;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.86rem;
+            cursor: pointer;
+            text-align: center;
+        }
+        .page-tab.active {
+            background: rgba(56, 189, 248, 0.18);
+            border-color: var(--cyan);
+            color: #fff;
+        }
+
+        /* Live Preview Stage */
+        .preview-stage {
+            background: rgba(10, 15, 28, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 20px;
+            padding: 24px;
+            min-height: 330px;
+        }
+
+        .dl-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ffd700, #f59e0b);
+            color: #090d16;
+            font-weight: 900;
+            text-decoration: none;
+            font-size: 0.98rem;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        @media (max-width: 900px) {
+            .logos-grid { grid-template-columns: repeat(2, 1fr); }
+            .page-tabs { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+<div class="shell">
+    <div class="top-head">
+        <h1>אריזת תוכנת ״ג'יבריש״ — 5 לוגואים ו-4 אפשרויות עמוד הורדה</h1>
+        <p>בחרו לוגו חמוד למעלה, ואז החליפו בין 4 סגנונות של עמוד ההורדה והמוקאפ למטה</p>
+    </div>
+
+    <div class="sec-title"><i class="fas fa-palette"></i> שלב 1: בחרו לוגו לתוכנת ג'יבריש (מתעדכן חי במוקאפ)</div>
+    <div class="logos-grid" id="logos-grid"></div>
+
+    <div class="sec-title"><i class="fas fa-desktop"></i> שלב 2: בחרו מוקאפ לעמוד ההורדה באתר</div>
+    <div class="page-tabs" role="tablist">
+        <button type="button" class="page-tab active" onclick="pickLayout(1, this)">אפשרות 1: כרטיס היי-טק נקי</button>
+        <button type="button" class="page-tab" onclick="pickLayout(2, this)">אפשרות 2: לפני / אחרי חמוד</button>
+        <button type="button" class="page-tab" onclick="pickLayout(3, this)">אפשרות 3: מקלדת זוהרת</button>
+        <button type="button" class="page-tab" onclick="pickLayout(4, this)">אפשרות 4: מינימליסטי בהיר</button>
+    </div>
+
+    <div class="preview-stage" id="preview-stage"></div>
+</div>
+
+<script>
+    const LOGOS = [
+        {
+            id: 1,
+            name: 'מקש מתהפך (A⇄ג)',
+            hint: 'קליל וברור',
+            svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="8" width="56" height="48" rx="14" fill="#0f172a" stroke="#ffd700" stroke-width="2.5"/>
+                <text x="16" y="39" fill="#38bdf8" font-family="Arial" font-weight="900" font-size="20">A</text>
+                <path d="M29 28H37M37 28L34 25M37 28L34 31" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/>
+                <path d="M35 37H27M27 37L30 34M27 37L30 40" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+                <text x="41" y="40" fill="#ffd700" font-family="Arial" font-weight="900" font-size="22">ג</text>
+            </svg>`
+        },
+        {
+            id: 2,
+            name: 'שני מקשים מחייכים',
+            hint: 'חמוד וידידותי',
+            svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="14" width="26" height="28" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                <text x="13" y="34" fill="#38bdf8" font-family="Arial" font-weight="900" font-size="16">A</text>
+                <rect x="32" y="22" width="26" height="28" rx="8" fill="#ffd700"/>
+                <text x="40" y="42" fill="#090d16" font-family="Arial" font-weight="900" font-size="18">ג</text>
+                <path d="M24 12C31 6 42 7 47 15" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`
+        },
+        {
+            id: 3,
+            name: 'קפסולת קסם',
+            hint: 'מודרני וזורם',
+            svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="g3" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs>
+                <circle cx="32" cy="32" r="27" fill="#0f172a" stroke="url(#g3)" stroke-width="3"/>
+                <text x="18" y="39" fill="#fff" font-family="Arial" font-weight="900" font-size="22">ג</text>
+                <path d="M35 23L45 23M45 23L41 19M45 23L41 27" stroke="#ffd700" stroke-width="2.5" stroke-linecap="round"/>
+                <text x="36" y="44" fill="#ffd700" font-family="Arial" font-weight="900" font-size="16">EN</text>
+            </svg>`
+        },
+        {
+            id: 4,
+            name: 'חץ סיבוב (Switch)',
+            hint: 'טכנולוגי וחד',
+            svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="48" height="48" rx="16" fill="#172554" stroke="#60a5fa" stroke-width="2"/>
+                <path d="M20 24C24 17 36 16 42 22" stroke="#ffd700" stroke-width="3" stroke-linecap="round"/>
+                <path d="M44 40C40 47 28 48 22 42" stroke="#34d399" stroke-width="3" stroke-linecap="round"/>
+                <text x="26" y="38" fill="#fff" font-family="Arial" font-weight="900" font-size="20">ג</text>
+            </svg>`
+        },
+        {
+            id: 5,
+            name: 'חותמת GOR מינימליסטית',
+            hint: 'אייקון Windows נקי',
+            svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="6" width="52" height="52" rx="14" fill="#ffd700"/>
+                <rect x="11" y="11" width="42" height="42" rx="10" fill="#090d16"/>
+                <text x="23" y="41" fill="#ffd700" font-family="Arial" font-weight="900" font-size="26">ג</text>
+                <circle cx="44" cy="20" r="4" fill="#10b981"/>
+            </svg>`
+        }
+    ];
+
+    let activeLogoId = 1;
+    let activeLayoutId = 1;
+
+    function renderLogos() {
+        document.getElementById('logos-grid').innerHTML = LOGOS.map(l => `
+            <button type="button" class="logo-opt ${l.id === activeLogoId ? 'active' : ''}" onclick="pickLogo(${l.id})">
+                ${l.svg}
+                <strong>${l.name}</strong>
+                <small>${l.hint}</small>
+            </button>
+        `).join('');
+    }
+
+    function pickLogo(id) {
+        activeLogoId = id;
+        renderLogos();
+        renderLayout();
+    }
+
+    function pickLayout(id, btn) {
+        activeLayoutId = id;
+        document.querySelectorAll('.page-tab').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        renderLayout();
+    }
+
+    function demoSoon() {
+        alert('זהו לינק ההורדה של התוכנה — נחבר אליו את קובץ ההתקנה הסופי ברגע שתאשר!');
+    }
+
+    function renderLayout() {
+        const logoSvg = (LOGOS.find(l => l.id === activeLogoId) || LOGOS[0]).svg;
+        const stage = document.getElementById('preview-stage');
+
+        if (activeLayoutId === 1) {
+            stage.innerHTML = `
+                <div style="display:grid; grid-template-columns:1.1fr 0.9fr; gap:24px; align-items:center;">
+                    <div>
+                        <div style="width:68px; height:68px; margin-bottom:10px;">${logoSvg}</div>
+                        <h2 style="margin:0 0 8px; font-size:1.6rem;">הכירו את ״ג'יבריש״ — הקלדה נכונה בקליק</h2>
+                        <p style="color:#cbd5e1; margin:0 0 16px;">חמוד, קליל ומתאים לכולם! שכחתם להחליף שפה והקלדתם 4 שורות? סמנו, לחצו Alt+Shift — והכול חוזר לעברית מושלמת.</p>
+                        <button type="button" class="dl-btn" onclick="demoSoon()"><i class="fab fa-windows"></i> הורדה למחשב (לינק בקרוב)</button>
+                    </div>
+                    <div style="background:#070b14; border:1px solid rgba(56,189,248,0.35); border-radius:16px; padding:18px;">
+                        <div style="font-size:0.8rem; color:#94a3b8; margin-bottom:8px;">תצוגת האפליקציה על המסך:</div>
+                        <div style="background:#1e293b; border-radius:10px; padding:12px; font-size:0.95rem; margin-bottom:10px;">akuo vhh! -> <strong>שלום היי!</strong></div>
+                        <div style="font-size:0.8rem; color:#34d399;">✓ רץ בשקט ליד השעון • ✓ שומר על Ctrl+C</div>
+                    </div>
+                </div>`;
+        } else if (activeLayoutId === 2) {
+            stage.innerHTML = `
+                <div style="text-align:center; max-width:740px; margin:0 auto;">
+                    <div style="width:72px; height:72px; margin:0 auto 10px;">${logoSvg}</div>
+                    <h2 style="margin:0 0 8px;">לפני ואחרי בשנייה אחת</h2>
+                    <p style="color:#cbd5e1; margin:0 0 18px;">מתאים לתלמידים, משרדים, עסקים ולכל מי שמקליד במחשב.</p>
+                    <div style="display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center; margin-bottom:18px;">
+                        <div style="background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.35); border-radius:12px; padding:14px;">❌ akuo tcrho!</div>
+                        <div style="font-size:1.4rem; color:var(--gold);">⇄</div>
+                        <div style="background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.4); border-radius:12px; padding:14px;">✅ שלום חברים!</div>
+                    </div>
+                    <button type="button" class="dl-btn" onclick="demoSoon()"><i class="fas fa-download"></i> להורדת ג'יבריש ל-Windows</button>
+                </div>`;
+        } else if (activeLayoutId === 3) {
+            stage.innerHTML = `
+                <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px;">
+                    <div style="display:flex; align-items:center; gap:14px;">
+                        <div style="width:64px; height:64px;">${logoSvg}</div>
+                        <div style="text-align:right;">
+                            <h2 style="margin:0;">ג'יבריש — לחיצה אחת והכול מסודר</h2>
+                            <span style="color:#7dd3fc; font-size:0.9rem;">Alt + Shift או F9 על כל טקסט מסומן</span>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin:8px 0;">
+                        <span style="padding:10px 18px; border-radius:10px; background:#1e293b; border:1px solid #ffd700; font-weight:800;">Alt</span>
+                        <span style="padding:10px 6px;">+</span>
+                        <span style="padding:10px 18px; border-radius:10px; background:#1e293b; border:1px solid #ffd700; font-weight:800;">Shift</span>
+                        <span style="padding:10px 8px; color:#34d399; font-weight:800;">= עברית מושלמת!</span>
+                    </div>
+                    <button type="button" class="dl-btn" onclick="demoSoon()"><i class="fab fa-windows"></i> הורד עכשיו (חיבור קובץ בהמשך)</button>
+                </div>`;
+        } else {
+            stage.innerHTML = `
+                <div style="background:#f8fafc; color:#0f172a; border-radius:16px; padding:24px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;">
+                    <div style="max-width:520px;">
+                        <div style="width:60px; height:60px; margin-bottom:10px;">${logoSvg}</div>
+                        <h2 style="margin:0 0 6px; color:#0f172a;">תוכנת ג'יבריש — נקי, פשוט ונוח</h2>
+                        <p style="margin:0 0 14px; color:#475569;">בלי הגדרות מסובכות ובלי להרוס את ה-Ctrl+C. פתרון חמוד ושימושי לכולם.</p>
+                        <button type="button" class="dl-btn" onclick="demoSoon()"><i class="fas fa-download"></i> לינק להורדת התוכנה</button>
+                    </div>
+                    <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:16px; min-width:220px; text-align:center;">
+                        <strong style="display:block; margin-bottom:6px;">Windows 10 / 11</strong>
+                        <span style="font-size:0.84rem; color:#64748b;">קובץ קל ומהיר • מבית GOR Marketing</span>
+                    </div>
+                </div>`;
+        }
+    }
+
+    renderLogos();
+    renderLayout();
+</script>
+</body>
+</html>
