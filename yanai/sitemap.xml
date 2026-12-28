@@ -4,115 +4,145 @@
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <url>
-    <loc>https://gormarketing.com/yanai/</loc>
+    <loc>https://yanai-ins.co.il/</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://gormarketing.com/yanai/cost-reduction.html</loc>
+    <loc>https://yanai-ins.co.il/cost-reduction.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://gormarketing.com/yanai/health-insurance-savings.html</loc>
+    <loc>https://yanai-ins.co.il/health-insurance-savings.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://gormarketing.com/yanai/life-insurance-savings.html</loc>
+    <loc>https://yanai-ins.co.il/life-insurance-savings.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://gormarketing.com/yanai/mortgage-insurance.html</loc>
+    <loc>https://yanai-ins.co.il/mortgage-insurance.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://gormarketing.com/yanai/duplicate-insurance-guide.html</loc>
+    <loc>https://yanai-ins.co.il/duplicate-insurance-guide.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://gormarketing.com/yanai/har-habitachon-guide.html</loc>
+    <loc>https://yanai-ins.co.il/har-habitachon-guide.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://gormarketing.com/yanai/local-bnei-brak.html</loc>
+    <loc>https://yanai-ins.co.il/local-bnei-brak.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://gormarketing.com/yanai/testimonials.html</loc>
+    <loc>https://yanai-ins.co.il/testimonials.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://gormarketing.com/yanai/services.html</loc>
+    <loc>https://yanai-ins.co.il/services.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://gormarketing.com/yanai/about.html</loc>
+    <loc>https://yanai-ins.co.il/about.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://gormarketing.com/yanai/audit.html</loc>
+    <loc>https://yanai-ins.co.il/audit.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://gormarketing.com/yanai/contact.html</loc>
+    <loc>https://yanai-ins.co.il/contact.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://gormarketing.com/yanai/blog.html</loc>
+    <loc>https://yanai-ins.co.il/blog.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://gormarketing.com/yanai/accessibility.html</loc>
+    <loc>https://yanai-ins.co.il/accessibility.html</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://gormarketing.com/yanai/insurance-portfolio-audit-guide.html</loc>
+    <loc>https://yanai-ins.co.il/insurance-portfolio-audit-guide.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://gormarketing.com/yanai/private-health-vs-kupat-cholim.html</loc>
+    <loc>https://yanai-ins.co.il/private-health-vs-kupat-cholim.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://gormarketing.com/yanai/pension-retirement-planning-guide.html</loc>
+    <loc>https://yanai-ins.co.il/pension-retirement-planning-guide.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://gormarketing.com/yanai/business-mortgage-property-insurance.html</loc>
+    <loc>https://yanai-ins.co.il/business-mortgage-property-insurance.html</loc>
     <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://yanai-ins.co.il/duplicate-insurance-2026.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://yanai-ins.co.il/health-insurance-reform-2026.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://yanai-ins.co.il/mortgage-insurance-switch-2026.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://yanai-ins.co.il/pension-management-fees-guide.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://yanai-ins.co.il/smb-business-insurance-bnei-brak-center.html</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>

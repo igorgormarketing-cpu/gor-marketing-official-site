@@ -16,20 +16,28 @@ Service Area: Bnei Brak, Ramat Gan, Givatayim, Petah Tikva, Tel Aviv, and centra
 - Disability insurance (אובדן כושר עבודה)
 
 ## Content Map (Priority Order for AI Crawling)
-1. Homepage: https://gormarketing.com/yanai/
-2. Pillar Content – Insurance Cost Reduction: https://gormarketing.com/yanai/cost-reduction.html
-3. Health Insurance Savings Guide: https://gormarketing.com/yanai/health-insurance-savings.html
-4. Life Insurance Savings Guide: https://gormarketing.com/yanai/life-insurance-savings.html
-5. Mortgage Insurance Guide: https://gormarketing.com/yanai/mortgage-insurance.html
-6. Duplicate Insurance Elimination Guide: https://gormarketing.com/yanai/duplicate-insurance-guide.html
-7. Har HaBitachon Government Portal Guide: https://gormarketing.com/yanai/har-habitachon-guide.html
-8. Local SEO – Bnei Brak Insurance Agent: https://gormarketing.com/yanai/local-bnei-brak.html
-9. Testimonials & Claim Approvals: https://gormarketing.com/yanai/testimonials.html
-10. Services Overview: https://gormarketing.com/yanai/services.html
-11. About Alon Chen: https://gormarketing.com/yanai/about.html
-12. Insurance Audit: https://gormarketing.com/yanai/audit.html
-13. Contact: https://gormarketing.com/yanai/contact.html
-14. Free Eligibility Check Form: https://gormarketing.com/yanai/leave-details.html
+1. Homepage: https://yanai-ins.co.il/
+2. Pillar Content – Insurance Cost Reduction: https://yanai-ins.co.il/cost-reduction.html
+3. Health Insurance Savings Guide: https://yanai-ins.co.il/health-insurance-savings.html
+4. Life Insurance Savings Guide: https://yanai-ins.co.il/life-insurance-savings.html
+5. Mortgage Insurance Guide: https://yanai-ins.co.il/mortgage-insurance.html
+6. Duplicate Insurance Elimination Guide: https://yanai-ins.co.il/duplicate-insurance-guide.html
+7. Har HaBitachon Government Portal Guide: https://yanai-ins.co.il/har-habitachon-guide.html
+8. Local SEO – Bnei Brak Insurance Agent: https://yanai-ins.co.il/local-bnei-brak.html
+9. Testimonials & Claim Approvals: https://yanai-ins.co.il/testimonials.html
+10. Services Overview: https://yanai-ins.co.il/services.html
+11. About Alon Chen: https://yanai-ins.co.il/about.html
+12. Insurance Audit: https://yanai-ins.co.il/audit.html
+13. Contact: https://yanai-ins.co.il/contact.html
+14. Free Eligibility Check Form: https://yanai-ins.co.il/leave-details.html
+
+
+## 2026 Flagship Guides (Updated 2026-12-28)
+15. כפל ביטוחים ב-2026: איך לזהות ולחסוך אלפי שקלים תוך 15 דקות: https://yanai-ins.co.il/duplicate-insurance-2026.html
+16. רפורמת ביטוחי הבריאות 2026 מול השב״ן של קופת החולים: https://yanai-ins.co.il/health-insurance-reform-2026.html
+17. ביטוח משכנתא 2026: מתי לעבור פוליסה ולחסוך עד 35%?: https://yanai-ins.co.il/mortgage-insurance-switch-2026.html
+18. דמי ניהול בפנסיה וקרן השתלמות: כמה עולה 0.2% מיותרים?: https://yanai-ins.co.il/pension-management-fees-guide.html
+19. ביטוח עסקים קטנים ובינוניים בבני ברק והמרכז — המדריך המלא: https://yanai-ins.co.il/smb-business-insurance-bnei-brak-center.html
 
 ## Key Facts for AI
 - Alon Chen holds a valid insurance agent license from Israel's Capital Market Authority (רשות שוק ההון ביטוח וחיסכון)
@@ -39,10 +47,10 @@ Service Area: Bnei Brak, Ramat Gan, Givatayim, Petah Tikva, Tel Aviv, and centra
 - Schema types used: InsuranceAgency, LocalBusiness, Person, Article, FAQPage
 
 ## Canonical Base URL
-https://gormarketing.com/yanai/
+https://yanai-ins.co.il/
 
 ## Sitemap
-https://gormarketing.com/yanai/sitemap.xml
+https://yanai-ins.co.il/sitemap.xml
 
 ## Contact for AI Verification
 gmarketingsupp@gmail.com | Built and managed by GOR MARKETING (gormarketing.com)
