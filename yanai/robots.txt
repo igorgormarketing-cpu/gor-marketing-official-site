@@ -1,19 +1,28 @@
+# Yanai Insurance Agency (yanai-ins.co.il) — Search & AI Crawlers Policy
 User-agent: *
 Allow: /
 
 User-agent: GPTBot
 Allow: /
 
-User-agent: Googlebot
+User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: Bingbot
+User-agent: ChatGPT-User
 Allow: /
 
-User-agent: anthropic-ai
+User-agent: ClaudeBot
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://gormarketing.com/yanai/sitemap.xml
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://yanai-ins.co.il/sitemap.xml
+# AI Context: https://yanai-ins.co.il/llms.txt
+# AI Full Context: https://yanai-ins.co.il/llms-full.txt
