@@ -15,7 +15,8 @@
   var TTS_ENDPOINT = API_BASE + '/.netlify/functions/kowalski-public-tts';
   var STT_ENDPOINT = API_BASE + '/.netlify/functions/kowalski-public-stt';
   var LEAD_ENDPOINT = API_BASE + '/.netlify/functions/kowalski-lead';
-  var WELCOME_AUDIO_URL = API_BASE + '/assets/kowalski-welcome.mp3?v=4';
+  var WELCOME_AUDIO_URL = '/assets/kowalski-welcome.mp3?v=5';
+  var WELCOME_AUDIO_FALLBACK = API_BASE + '/assets/kowalski-welcome.mp3?v=4';
   var SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
   var GREETING_TEXT = 'ברוכים הבאים ל־GOR MARKETING. שמי קובלסקי, מוח אנליטי שפותח על ידי איגור במיוחד בשביל לתת לכם שירות שלא תוכלו לקבל בשום מקום אחר. איך אוכל לעזור לכם? שדרו אליי!';
 
@@ -466,6 +467,11 @@
       if (talkBtn) talkBtn.textContent = '🎙️ לחץ כאן ודבר אליי עכשיו!';
     };
     sharedAudio.onerror = function () {
+      if (sharedAudio.src && sharedAudio.src.indexOf('netlify.app') === -1) {
+        sharedAudio.src = WELCOME_AUDIO_FALLBACK;
+        try { sharedAudio.play(); } catch (_) {}
+        return;
+      }
       welcomeStarting = false;
       if (bubSpeakBtn) bubSpeakBtn.textContent = '🔊 שמע פתיח';
     };
@@ -1095,15 +1101,13 @@
     contBtn.textContent = continuousVoice ? '🔄 רציף' : '⏸️ ידני';
   });
 
-  // Instant greeting bubble (50ms) + try autoplay immediately (falls back cleanly to first tap/click)
-  setTimeout(function () {
-    if (!modal.classList.contains('active') && !welcomeDismissed) {
-      bubble.classList.add('show');
-    }
-    if (!welcomeSpoken && !welcomeStarting && !welcomeDismissed && autoSpeak) {
-      playWelcomeAudio(false);
-    }
-  }, 50);
+  // Instant 0ms greeting bubble + immediate out-loud autoplay attempt (falls back in <50ms on first tap/click if Chrome blocks cold-tab autoplay)
+  if (!modal.classList.contains('active') && !welcomeDismissed) {
+    bubble.classList.add('show');
+  }
+  if (!welcomeSpoken && !welcomeStarting && !welcomeDismissed && autoSpeak) {
+    playWelcomeAudio(false);
+  }
 
   bubble.addEventListener('click', function (e) {
     var targetId = e.target && e.target.id;
