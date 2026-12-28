@@ -454,6 +454,20 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </style>
   <link rel="alternate" type="text/markdown" title="LLMs Context" href="https://yanai-ins.co.il/llms.txt" />
   <link rel="alternate" type="text/markdown" title="LLMs Full Knowledge Base" href="https://yanai-ins.co.il/llms-full.txt" />
+<style id="gor-yanai-qa-fix">
+/* Fix double hamburger/X icon on mobile header */
+.elementor-menu-toggle .elementor-menu-toggle__icon--close,
+.elementor-menu-toggle .eicon-close { display: none; }
+/* Fix button & dark-bg consent link contrast */
+.elementor-button, a.elementor-button { color: #ffffff !important; }
+.elementor-field-type-acceptance label,
+.elementor-field-type-acceptance label a { color: #f8fafc !important; text-decoration: underline; }
+/* Fix leave-details white-on-white footer links & stray giant SVG */
+footer a, .elementor-location-footer a { opacity: 1 !important; }
+body { padding-bottom: 64px; }
+/* Prevent overlapping bottom-left cookie & accessibility icons */
+.cookie-notice-container, [id*="cookie"] { bottom: 72px !important; }
+</style>
 </head>
     
 <body class="rtl home wp-singular page-template page-template-elementor_header_footer page page-id-7 wp-custom-logo wp-theme-hello-elementor elementor-default elementor-template-full-width elementor-kit-5 elementor-page elementor-page-7">
@@ -743,7 +757,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 								<div class="elementor-field-type-tel elementor-field-group elementor-column elementor-field-group-email elementor-col-100 elementor-field-required">
 												<label for="form-field-email" class="elementor-field-label elementor-screen-only">
 								טלפון:							</label>
-								<input size="1" type="tel" name="form_fields[email]" id="form-field-email" class="elementor-field elementor-size-lg  elementor-field-textual" placeholder="טלפון:" required="required" pattern="[0-9()#&amp;+*-=.]+" title="מותר להשתמש רק במספרים ותווי טלפון (#, -, *, וכו&#039;).">
+								<input size="1" type="tel" name="form_fields[email]" id="form-field-email" class="elementor-field elementor-size-lg  elementor-field-textual" placeholder="טלפון:" required="required" pattern="[0-9()+\-\s]{9,15}" title="מותר להשתמש רק במספרים ותווי טלפון (#, -, *, וכו&#039;).">
 
 						</div>
 								<div class="elementor-field-type-email elementor-field-group elementor-column elementor-field-group-field_e9495fa elementor-col-100">
@@ -753,11 +767,11 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 											</div>
 								<div class="elementor-field-type-acceptance elementor-field-group elementor-column elementor-field-group-lmn_acceptance elementor-col-100 elementor-field-required">
 												<label for="form-field-lmn_acceptance" class="elementor-field-label elementor-screen-only">
-								אני מסכים/ה ל <a href="https://yanai-ins.co.il/privacy-policy/" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות</a>&nbsp;של האתר							</label>
+								אני מסכים/ה ל <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות</a>&nbsp;של האתר							</label>
 								<div class="elementor-field-subgroup">
 			<span class="elementor-field-option">
 				<input type="checkbox" name="form_fields[lmn_acceptance]" id="form-field-lmn_acceptance" class="elementor-field elementor-size-lg  elementor-acceptance-field" required="required">
-				<label for="form-field-lmn_acceptance">אני מסכים/ה ל <a href="https://yanai-ins.co.il/privacy-policy/" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות</a>&nbsp;של האתר</label>			</span>
+				<label for="form-field-lmn_acceptance">אני מסכים/ה ל <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות</a>&nbsp;של האתר</label>			</span>
 		</div>
 						</div>
 								<div class="elementor-field-group elementor-column elementor-field-type-submit elementor-col-100 e-form__buttons">
@@ -781,7 +795,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 			<div class="elementor-widget-wrap elementor-element-populated">
 						<div class="elementor-element elementor-element-a2d8cb7 elementor-widget-mobile__width-initial elementor-widget__width-auto elementor-widget elementor-widget-text-editor" data-id="a2d8cb7" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
-									<p>כל הזכויות שמורות לינאי | <a href="https://yanai-ins.co.il/privacy-policy/">מדניות פרטיות</a> | <a href="accessibility.html">הצהרת נגישות</a> | עיצוב ובנייה: <a href="http://mult-net.com/" target="_blank" rel="noopener">מולטינט</a></p>								</div>
+									<p>כל הזכויות שמורות לינאי | <a href="privacy-policy.html">מדיניות פרטיות</a> | <a href="accessibility.html">הצהרת נגישות</a> | עיצוב ובנייה: <a href="http://mult-net.com/" target="_blank" rel="noopener">מולטינט</a></p>								</div>
 				</div>
 				<div class="elementor-element elementor-element-dba3dec elementor-widget__width-auto elementor-widget elementor-widget-image" data-id="dba3dec" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
 				<div class="elementor-widget-container">
@@ -843,16 +857,16 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 								<div class="elementor-field-type-tel elementor-field-group elementor-column elementor-field-group-email elementor-col-100 elementor-field-required">
 												<label for="form-field-email" class="elementor-field-label elementor-screen-only">
 								טלפון:							</label>
-								<input size="1" type="tel" name="form_fields[email]" id="form-field-email" class="elementor-field elementor-size-lg  elementor-field-textual" placeholder="טלפון:" required="required" pattern="[0-9()#&amp;+*-=.]+" title="מותר להשתמש רק במספרים ותווי טלפון (#, -, *, וכו&#039;).">
+								<input size="1" type="tel" name="form_fields[email]" id="form-field-email" class="elementor-field elementor-size-lg  elementor-field-textual" placeholder="טלפון:" required="required" pattern="[0-9()+\-\s]{9,15}" title="מותר להשתמש רק במספרים ותווי טלפון (#, -, *, וכו&#039;).">
 
 						</div>
 								<div class="elementor-field-type-acceptance elementor-field-group elementor-column elementor-field-group-lmn_acceptance elementor-col-100 elementor-field-required">
 												<label for="form-field-lmn_acceptance" class="elementor-field-label elementor-screen-only">
-								אני מסכים/ה ל <a href="https://yanai-ins.co.il/privacy-policy/" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות</a>&nbsp;של האתר							</label>
+								אני מסכים/ה ל <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות</a>&nbsp;של האתר							</label>
 								<div class="elementor-field-subgroup">
 			<span class="elementor-field-option">
 				<input type="checkbox" name="form_fields[lmn_acceptance]" id="form-field-lmn_acceptance" class="elementor-field elementor-size-lg  elementor-acceptance-field" required="required">
-				<label for="form-field-lmn_acceptance">אני מסכים/ה ל <a href="https://yanai-ins.co.il/privacy-policy/" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות</a>&nbsp;של האתר</label>			</span>
+				<label for="form-field-lmn_acceptance">אני מסכים/ה ל <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות</a>&nbsp;של האתר</label>			</span>
 		</div>
 						</div>
 								<div class="elementor-field-group elementor-column elementor-field-type-submit elementor-col-100 e-form__buttons">
@@ -947,7 +961,7 @@ if (getCookie('formFilled') === 'true') {
   <div class="scm-banner__inner">
     <div class="scm-banner__text">
       <strong>אנחנו מכבדים את פרטיותך</strong><br>
-      אנחנו משתמשים בעוגיות כדי לשפר את חוויית הגלישה, להציג פרסומות או תוכן מותאמים ולנתח את התנועה באתר. בלחיצה על &quot;אשר הכול&quot; אתה מסכים לשימוש בעוגיות. <a class="ccm-link" href="https://yanai-ins.co.il/privacy-policy/">מדיניות הפרטיות</a>    </div>
+      אנחנו משתמשים בעוגיות כדי לשפר את חוויית הגלישה, להציג פרסומות או תוכן מותאמים ולנתח את התנועה באתר. בלחיצה על &quot;אשר הכול&quot; אתה מסכים לשימוש בעוגיות. <a class="ccm-link" href="privacy-policy.html">מדיניות הפרטיות</a>    </div>
     <div class="ccm-actions">
       <button id="scm-customize" class="ccm-btn ghost">התאמה אישית</button>
       <button id="scm-reject" class="ccm-btn">דחה הכול</button>
@@ -1418,6 +1432,7 @@ if (!parseState()) { showBanner(); }
   } catch(err){}
 })();
 </script>
+<script defer src="yanai-fix.js?v=20261228"></script>
 </body>
 </html>
 <!-- Cached by ezCache | Full-Page Cache: Disk | Generated: 2026-11-14 10:32:51 | Time: 0.64s -->
