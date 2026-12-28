@@ -2325,16 +2325,22 @@
           ]
         },
         {
-          id: 'diana', name: 'דיאנה דונצ’נקו', role: 'מפתחת ומעצבת אתרים · UX/UI & גרפיקה', short: 'עיצוב ופיתוח אתרים ודפי נחיתה, חוויית משתמש, CRM, אוטומציות ו-AI.', photo: 'assets/pro/diana_donchenko.jpg', pos: 'center 15%',
+          id: 'diana', name: 'דיאנה דונצ’נקו', role: 'מפתחת ומעצבת אתרים (Web Developer & Web Designer)', short: '5 שנות ניסיון · פיתוח ועיצוב אתרים ודפי נחיתה, UX/UI, CRM, אוטומציות ו-AI.', photo: 'assets/pro/diana_donchenko.jpg', pos: 'center 15%',
           cv: [
-            '• מפתחת ומעצבת אתרים (Web Developer & Web Designer) בעלת 5 שנות ניסיון בתחום.',
+            '• מפתחת ומעצבת אתרים (Web Developer & Web Designer), בעלת 5 שנות ניסיון בתחום.',
             '• מתמחה בפיתוח ועיצוב אתרים ודפי נחיתה, תוך שילוב בין עיצוב מתקדם, חוויית משתמש (UX/UI) ואסטרטגיה שיווקית.',
-            '• עוסקת ביצירת פתרונות דיגיטליים מותאמים לצורכי הלקוח, בשילוב מערכות CRM, אוטומציות וכלי בינה מלאכותית (AI) להגדלת המרות ולידים איכותיים.'
+            '• עוסקת ביצירת פתרונות דיגיטליים המותאמים לצורכי הלקוח, בשילוב מערכות CRM, אוטומציות וכלי בינה מלאכותית (AI).',
+            '• שמה דגש על חיזוק הנוכחות הדיגיטלית, הגדלת שיעורי ההמרה ויצירת לידים איכותיים.'
           ],
           works: [
-            { t: 'עיצוב ופיתוח אתרים ודפי נחיתה', d: 'שילוב מדויק של עיצוב מתקדם, גרפיקה, UX/UI ואסטרטגיה שיווקית.' },
+            { t: 'עיצוב ופיתוח אתרים ודפי נחיתה', d: 'שילוב מדויק של עיצוב מתקדם, חוויית משתמש (UX/UI) ואסטרטגיה שיווקית.' },
             { t: 'שילוב CRM, אוטומציות וכלי AI', d: 'פתרונות דיגיטליים חכמים המותאמים אישית לצורכי הלקוח.' },
             { t: 'הגדלת שיעורי המרה ולידים', d: 'חיזוק הנוכחות הדיגיטלית ויצירת לידים איכותיים לעסק.' }
+          ],
+          links: [
+            { label: '🌐 תיק עבודות (Portfolio)', url: 'https://dianadonchenko177.wixsite.com/my-site-20' },
+            { label: '💼 פרופיל LinkedIn', url: 'https://www.linkedin.com/in/diana-donchenko-84b7873a0' },
+            { label: '✉️ danddwebdevelopment@gmail.com', url: 'mailto:danddwebdevelopment@gmail.com' }
           ]
         },
         {
@@ -2379,7 +2385,8 @@
           </div>
           <ul class="gt-cv" style="margin-bottom:14px">${m.cv.map(x => `<li>${x}</li>`).join('')}</ul>
           <b style="font-size:0.95rem">פרויקטים ותחומי פעילות נבחרים:</b>
-          <div class="gt-works">${m.works.map(w => `<div class="gt-work"><b style="color:#bae6fd;display:block;margin-bottom:4px;font-size:0.86rem">${w.t}</b><span style="font-size:0.78rem;color:#cbd5e1">${w.d}</span></div>`).join('')}</div>`;
+          <div class="gt-works">${m.works.map(w => `<div class="gt-work"><b style="color:#bae6fd;display:block;margin-bottom:4px;font-size:0.86rem">${w.t}</b><span style="font-size:0.78rem;color:#cbd5e1">${w.d}</span></div>`).join('')}</div>
+          ${m.links && m.links.length ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">${m.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.45);color:#bae6fd;font-size:0.82rem;font-weight:700;text-decoration:none;">${l.label}</a>`).join('')}</div>` : ''}`;
         document.getElementById('gtOv').classList.add('open');
       }
 
