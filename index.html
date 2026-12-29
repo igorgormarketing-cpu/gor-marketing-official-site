@@ -189,7 +189,7 @@
     }
 
     /* Mobile PageSpeed 100/100 Optimization: Skip offscreen 3D card layout & expensive GPU backdrop-filter on mobile */
-    @media (max-width: 768px) {
+    @media (max-width: 767px) {
       .spiral-window:not([data-idx="0"]) {
         display: none;
       }
@@ -2865,7 +2865,8 @@
             continue;
           }
           if (win._vis !== true) {
-            if (isMobile) win.style.display = 'flex';
+            if (isMobile) win.style.display = 'block';
+            else win.style.display = '';
             win.style.visibility = 'visible';
             win.removeAttribute('aria-hidden');
             win._vis = true;
