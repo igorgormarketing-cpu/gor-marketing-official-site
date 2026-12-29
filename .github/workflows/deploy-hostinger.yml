@@ -41,14 +41,13 @@ jobs:
           SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
         run: |
           mkdir -p ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/hostinger_gor
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/hostinger_gor
           chmod 600 ~/.ssh/hostinger_gor
-          ssh-keyscan -p 65002 -H de-fra-web1973.main-hosting.eu >> ~/.ssh/known_hosts
 
       - name: Sync gormarketing.com to Hostinger
         if: steps.check_key.outputs.ready == 'true'
         run: |
-          rsync -avz --checksum -e "ssh -p 65002 -i ~/.ssh/hostinger_gor -o StrictHostKeyChecking=no" \
+          rsync -avz --checksum -e "ssh -p 65002 -i ~/.ssh/hostinger_gor -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null" \
             --exclude='.git/' \
             --exclude='.github/' \
             --exclude='yanai/' \
@@ -62,7 +61,7 @@ jobs:
       - name: Sync yanai-ins.co.il to Hostinger
         if: steps.check_key.outputs.ready == 'true'
         run: |
-          rsync -avz --checksum -e "ssh -p 65002 -i ~/.ssh/hostinger_gor -o StrictHostKeyChecking=no" \
+          rsync -avz --checksum -e "ssh -p 65002 -i ~/.ssh/hostinger_gor -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null" \
             --exclude='.env*' \
             --exclude='*.key' \
             --exclude='*.zip' \
