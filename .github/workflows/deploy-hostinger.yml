@@ -6,6 +6,9 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   deploy:
     name: Deploy via FTPS to Hostinger
@@ -40,4 +43,6 @@ jobs:
             **/.git*
             **/.git*/**
             **/.github/**
+            **/.env*
+            **/*.key
             **/*.zip

@@ -3,3 +3,9 @@
 index-legacy.html
 index-pro.html
 *.zip
+
+# Security Hardening (gor-cloud-security-hardening)
+.env
+.env.*
+*.key
+*.pem
