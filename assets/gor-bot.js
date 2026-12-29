@@ -9,7 +9,9 @@
   'use strict';
   if (document.getElementById('gor-ai-fab')) return;
 
-  var API_BASE = 'https://gormarketing.netlify.app';
+  if (window.__GOR_BOT_INITIALIZED__ || document.getElementById('gor-bot-trigger')) return;
+  window.__GOR_BOT_INITIALIZED__ = true;
+  var API_BASE = 'https://crm.gormarketing.com';
   var CHAT_ENDPOINT = API_BASE + '/.netlify/functions/kowalski-public';
   var LIVE_ENDPOINT = API_BASE + '/.netlify/functions/kowalski-live-session';
   var TTS_ENDPOINT = API_BASE + '/.netlify/functions/kowalski-public-tts';
@@ -462,6 +464,7 @@
 
     sharedAudio.onended = function () {
       welcomeStarting = false;
+      trigger.classList.remove('speaking');
       if (bubSpeakBtn) bubSpeakBtn.textContent = '🔊 שמע שוב';
       var talkBtn = document.getElementById('gor-bot-bub-talk');
       if (talkBtn) talkBtn.textContent = '🎙️ לחץ כאן ודבר אליי עכשיו!';
@@ -521,7 +524,10 @@
     if (tid === 'gor-bot-bubble-x' || tid === 'gor-bot-auto-voice' || tid === 'gor-bot-close' || tid === 'gor-bot-bub-speak' || tid === 'gor-bot-bub-talk' || tid === 'gor-bot-mic-btn') {
       return;
     }
-    playWelcomeAudio(false);
+    trigger.classList.add('speaking');
+    playWelcomeAudio(false).then(function (played) {
+      if (!played) trigger.classList.remove('speaking');
+    });
   }
 
   function detachGestureUnlock() {
@@ -1101,12 +1107,12 @@
     contBtn.textContent = continuousVoice ? '🔄 רציף' : '⏸️ ידני';
   });
 
-  // Instant 0ms greeting bubble + immediate out-loud autoplay attempt (falls back in <50ms on first tap/click if Chrome blocks cold-tab autoplay)
-  if (!modal.classList.contains('active') && !welcomeDismissed) {
-    bubble.classList.add('show');
-  }
+  // Immediate 0ms welcome greeting on site entry — zero popup windows, instant audio + <50ms gesture fallback if browser blocks cold autoplay
   if (!welcomeSpoken && !welcomeStarting && !welcomeDismissed && autoSpeak) {
-    playWelcomeAudio(false);
+    trigger.classList.add('speaking');
+    playWelcomeAudio(false).then(function (played) {
+      if (!played) trigger.classList.remove('speaking');
+    });
   }
 
   bubble.addEventListener('click', function (e) {

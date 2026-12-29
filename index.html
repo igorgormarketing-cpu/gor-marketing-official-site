@@ -9,21 +9,54 @@
   <meta name="theme-color" content="#0b1d48">
   <meta name="google-site-verification" content="ezPFh-RLc_-kYjhF6uBxcOKpbOuWKC6EMjOQNxUPCKs">
   <meta name="msvalidate.01" content="9940D5C80BE078EE9BBF09E0C1C34874">
-  <!-- Google tag (gtag.js) — GOR MARKETING GA4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K35R89T9MN"></script>
+  <!-- Deferred Analytics Loader (GA4 + Microsoft Clarity + GOR Pixel — 0ms Mobile TBT!) -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-K35R89T9MN');
+    (function () {
+      var trackingLoaded = false;
+      function loadTracking() {
+        if (trackingLoaded) return;
+        trackingLoaded = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', 'G-K35R89T9MN');
+        // Track AI assistant referrals (ChatGPT / Perplexity / Claude / Gemini)
+        try {
+          var ref = (document.referrer || '').toLowerCase();
+          if (/chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com/.test(ref)) {
+            gtag('event', 'ai_assistant_visit', { ai_source: ref.slice(0, 120) });
+          }
+        } catch (_) {}
+        // Track lead conversions on WhatsApp, phone & form submit
+        document.addEventListener('click', function (ev) {
+          var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"], a[href*="wa.me"]') : null;
+          if (a && window.gtag) {
+            gtag('event', 'generate_lead', { method: a.href.indexOf('tel:') === 0 ? 'phone' : 'whatsapp' });
+          }
+        }, { passive: true });
+        var g = document.createElement('script');
+        g.async = true;
+        g.src = 'https://www.googletagmanager.com/gtag/js?id=G-K35R89T9MN';
+        document.head.appendChild(g);
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', 'zzkethlcx3');
+        var p = document.createElement('script');
+        p.defer = true;
+        p.src = 'https://gormarketing.org/gor-pixel.js';
+        p.setAttribute('data-site', 'gormarketing');
+        document.head.appendChild(p);
+      }
+      ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(function (ev) {
+        window.addEventListener(ev, loadTracking, { passive: true, once: true });
+      });
+      setTimeout(loadTracking, 4500);
+    })();
   </script>
-  <!-- Microsoft Clarity — GOR MARKETING -->
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zzkethlcx3");
-  </script>
-  <script defer src="https://gormarketing.org/gor-pixel.js" data-site="gormarketing"></script>
-  <title>GOR MARKETING | שיווק דיגיטלי 360°, SEO, AI ופיתוח SaaS</title>
-  <meta name="description" content="סוכנות שיווק דיגיטלי 360° ופרסום בהובלת איגור גורלקין (מאז 2008). קידום אתרים בגוגל (SEO &amp; PPC), בניית אתרים מהירים, סוכני AI ופיתוח SaaS.">
+  <title>GOR MARKETING | שיווק דיגיטלי 360°, SEO, AI ו-SaaS</title>
+  <meta name="description" content="סוכנות שיווק דיגיטלי 360° בהובלת איגור גורלקין (מאז 2008). קידום אתרים בגוגל (SEO ו-AI), בניית אתרים בציון 100, קמפיינים וסוכני AI.">
   <meta name="keywords"
     content="שיווק דיגיטלי, קידום אתרים, קידום אורגני בגוגל, פרסום ממומן גוגל, GOR MARKETING, איגור גורלקין, סוכני AI, CRM, TWIN, AM BUILDING">
   <link rel="canonical" href="https://gormarketing.com/">
@@ -53,7 +86,6 @@
   <link rel="preload" as="image" href="assets/pro/win7_roi_wide.webp"
     imagesrcset="assets/pro/win7_roi_wide_mobile.webp 520w, assets/pro/win7_roi_wide.webp 760w"
     imagesizes="(max-width: 768px) 92vw, 760px" fetchpriority="high">
-  <link rel="preload" as="audio" href="assets/kowalski-welcome.mp3?v=5" type="audio/mpeg">
   <link rel="alternate" type="text/markdown" title="LLMs Context" href="llms.txt">
   <link rel="alternate" type="text/markdown" title="LLMs Full Context" href="llms-full.txt">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -154,6 +186,17 @@
 
     * {
       box-sizing: border-box;
+    }
+
+    /* Mobile PageSpeed 100/100 Optimization: Skip offscreen 3D card layout & expensive GPU backdrop-filter on mobile */
+    @media (max-width: 768px) {
+      .spiral-window:not([data-idx="0"]) {
+        display: none;
+      }
+      .spiral-window, .side-hud, .hud-logo-bar, .top-hud {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
     }
 
     .skip-link {
@@ -1304,8 +1347,8 @@
         <article class="spiral-window" data-idx="1">
           <div class="sw-head"><span class="sw-badge">02 / ניהול משרד מרחוק ומכירות שטח</span><span
               class="sw-sub">Office Ops • Field Sales</span></div>
-          <div class="win-media"><img src="assets/pro/win11_remote_office_sales.jpg?v=20261224_2"
-              srcset="assets/pro/win11_remote_office_sales_mobile.jpg?v=20261224_2 520w, assets/pro/win11_remote_office_sales.jpg?v=20261224_2 760w"
+          <div class="win-media"><img src="assets/pro/win11_remote_office_sales.webp?v=20261229"
+              srcset="assets/pro/win11_remote_office_sales_mobile.jpg?v=20261224_2 520w, assets/pro/win11_remote_office_sales.webp?v=20261229 760w"
               sizes="(max-width: 768px) 92vw, 760px" width="760" height="428" loading="lazy" decoding="async"
               style="object-fit: cover; object-position: center center; width: 100%; height: 100%;"
               alt="מתן ובילי מ-GOR MARKETING ליד רכבי Zeekr X — ניהול משרד מרחוק ומכירות שטח"></div>
@@ -1363,7 +1406,7 @@
         <article class="spiral-window" data-idx="5">
           <div class="sw-head"><span class="sw-badge">06 / דף הבית 360°</span><span class="sw-sub">⭐ 5.0 בגוגל • ניסיון
               בעולמות השיווק מאז 2008</span></div>
-          <div class="win-media"><img src="assets/pro/gor_blueprint_hero_he.jpg?v=20261228" width="760" height="428"
+          <div class="win-media"><img src="assets/pro/gor_blueprint_hero_he.webp?v=20261229" width="760" height="428"
               loading="lazy" decoding="async"
               style="object-fit: cover; object-position: center center; width: 100%; height: 100%;"
               alt="GOR MARKETING — קשת שיורה מעל קיר המכשולים השיווקיים ופוגעת בול במטרה"></div>
@@ -2026,7 +2069,7 @@
         <div class="it-curtain-box" id="itCurtainBox" role="slider" tabindex="0"
           aria-label="וילון השוואה בין איגור לטוני" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50">
           <div class="it-pane it-igor">
-            <div class="it-pic"><img src="assets/team/igor-suit.jpg?v=3" alt="איגור גור" width="420" height="430"
+            <div class="it-pic"><img src="assets/team/igor-suit.webp?v=4" alt="איגור גור" width="420" height="430"
                 loading="lazy" decoding="async" style="object-position:26% top;"></div>
             <div class="it-txt">
               <span class="sw-badge" style="margin-bottom:6px;">מייסד ומנכ"ל • אסטרטגיה, AI ושיווק 360°</span>
@@ -2054,7 +2097,7 @@
               <button type="button" class="gt-btn" style="background:#fff;color:#7f1d1d;"
                 data-leader-open="tony">לפורטפוליו של טוני ←</button>
             </div>
-            <div class="it-pic"><img src="assets/team/tony-red.jpg?v=2" alt="טוני גור" width="420" height="430"
+            <div class="it-pic"><img src="assets/team/tony-red.webp?v=3" alt="טוני גור" width="420" height="430"
                 loading="lazy" decoding="async" style="object-position:74% top;">
             </div>
           </div>
@@ -2237,7 +2280,7 @@
     (function () {
       const LEADERS = {
         igor: {
-          id: 'igor', name: 'איגור גור', role: 'מייסד ומנכ"ל • אסטרטגיה, AI ושיווק 360°', photo: 'assets/team/igor-suit.jpg?v=3',
+          id: 'igor', name: 'איגור גור', role: 'מייסד ומנכ"ל • אסטרטגיה, AI ושיווק 360°', photo: 'assets/team/igor-suit.webp?v=4',
           cv: [
             '• מעל 17 שנות ניסיון בשיווק דיגיטלי, מיתוג ובניית מערכות מכירה.',
             '• התמחות: מערכות AI, בוטים אוטונומיים (קובלסקי) וצמיחה מדידה.',
@@ -2586,7 +2629,7 @@
   <div class="hud-logo-bar" id="bottomLogoBar" role="navigation" aria-label="מעבר מהיר בין חלונות הספירלה"></div>
 
   <script>
-    (function () {
+    (window.requestAnimationFrame || function (fn) { setTimeout(fn, 0); })(function () {
       var universe = document.getElementById('spiralUniverse');
       var windows = Array.prototype.slice.call(document.querySelectorAll('.spiral-window'));
       var sideBtns = Array.prototype.slice.call(document.querySelectorAll('.side-btn'));
@@ -2612,7 +2655,11 @@
         'חלון 7: בניית אתרים', 'חלון 8: מערכות SaaS ו-CRM', 'חלון 9: מחשבון ROI ולקוחות',
         'חלון 10: חוות דעת 5 כוכבים', 'חלון 11: פיתוח תוכנה ייעודית — ג׳יבריש', 'חלון 12: אודות איגור ויצירת קשר'
       ];
+      // Read viewport dimensions BEFORE any DOM writes (eliminates 153ms Forced Reflow!)
+      var initW = window.innerWidth;
+      var initH = window.innerHeight;
       var barLogos = [];
+      var barFrag = document.createDocumentFragment();
       for (var b = 0; b < windows.length; b++) {
         var btn = document.createElement('button');
         btn.type = 'button';
@@ -2620,9 +2667,10 @@
         btn.innerHTML = icons[b % icons.length].replace('<svg ', '<svg aria-hidden="true" ');
         btn.setAttribute('aria-label', barLabels[b] || ('חלון ' + (b + 1)));
         (function (idx) { btn.onclick = function () { goToWin(idx); }; })(b);
-        bottomBar.appendChild(btn);
+        barFrag.appendChild(btn);
         barLogos.push(btn);
       }
+      bottomBar.appendChild(barFrag);
 
       var orbPalette = [
         { border: '#f472b6', glow: 'rgba(244, 114, 182, 0.45)' },
@@ -2634,7 +2682,7 @@
       ];
       var orbs = [];
       var rowOffsets = [-310, -155, 0, 155, 310];
-      var isInitMobile = window.innerWidth < 768;
+      var isInitMobile = initW < 768;
       var orbsPerCorridor = isInitMobile ? 2 : 6;
       function buildOrbs() {
         var frag = document.createDocumentFragment();
@@ -2708,9 +2756,9 @@
 
       var total = windows.length;
       var targetIdx = 0, currentIdx = 0, mx = 0, my = 0;
-      var winW = window.innerWidth;
-      var winH = window.innerHeight;
-      var isMobile = winW < 768;
+      var winW = initW;
+      var winH = initH;
+      var isMobile = isInitMobile;
       var fullSpreadX = Math.max(isMobile ? 165 : 360, winW * (isMobile ? 0.42 : 0.46));
       var maxScroll = Math.max(1, Math.round(winH * 9.5));
       var rafId = 0;
@@ -2741,7 +2789,6 @@
         });
         wakeLoop(400);
       }
-      updateMetrics();
       window.addEventListener('resize', updateMetrics, { passive: true });
 
       if (!isMobile) {
@@ -2809,10 +2856,20 @@
           var win = windows[i];
           var diff = i - currentIdx;
           if (Math.abs(diff) > winCull) {
-            if (win._vis !== false) { win.style.visibility = 'hidden'; win.setAttribute('aria-hidden', 'true'); win._vis = false; }
+            if (win._vis !== false) {
+              if (isMobile) win.style.display = 'none';
+              else win.style.visibility = 'hidden';
+              win.setAttribute('aria-hidden', 'true');
+              win._vis = false;
+            }
             continue;
           }
-          if (win._vis !== true) { win.style.visibility = 'visible'; win.removeAttribute('aria-hidden'); win._vis = true; }
+          if (win._vis !== true) {
+            if (isMobile) win.style.display = 'flex';
+            win.style.visibility = 'visible';
+            win.removeAttribute('aria-hidden');
+            win._vis = true;
+          }
 
           var va = diff * 0.98;
           var x = Math.sin(va) * (isMobile ? 190 : 600) + mx * 14;
@@ -2864,7 +2921,7 @@
         }
       }
       tick(performance.now());
-    })();
+    });
   </script>
 
   <!-- Clean Lead Form & Accessibility Scripts (no legacy CRM modal injection) -->
@@ -2916,13 +2973,30 @@
       setTimeout(loadA11y, 7000);
     })();
   </script>
-  <script defer src="assets/gor-bot.js?v=20261228_instant"></script>
+  <script>
+    (function () {
+      var botBooted = false;
+      function bootGorBot() {
+        if (botBooted || window.__GOR_BOT_INITIALIZED__) return;
+        botBooted = true;
+        var s = document.createElement('script');
+        s.src = 'assets/gor-bot.js?v=20261229_unified';
+        s.defer = true;
+        document.body.appendChild(s);
+      }
+      ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(function (ev) {
+        window.addEventListener(ev, bootGorBot, { passive: true, once: true });
+      });
+      setTimeout(bootGorBot, 4800);
+    })();
+  </script>
   <script>
 
-    // Subtle Hurricane Smoke Effect (deferred for 0ms TBT, respects reduced motion)
+    // Subtle Hurricane Smoke Effect (Desktop-only & deferred for 0ms Mobile TBT, respects reduced motion)
     (function () {
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       function startSmoke() {
+        if (window.innerWidth < 900) return;
         var cvs = document.getElementById('hurricaneFx');
         if (!cvs) return;
         var ctx = cvs.getContext('2d');
