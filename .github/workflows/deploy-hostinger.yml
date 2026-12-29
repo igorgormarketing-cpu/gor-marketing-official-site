@@ -69,8 +69,8 @@ jobs:
 
       - name: Post-Deploy Live HTTP 200 Verification
         run: |
-          for url in "https://www.gormarketing.com/" "https://yanai-ins.co.il/"; do
-            code=$(curl -sS -o /dev/null -w "%{http_code}" "$url")
+          for url in "https://gormarketing.com/" "https://yanai-ins.co.il/"; do
+            code=$(curl -sSL -o /dev/null -w "%{http_code}" "$url")
             echo "$url -> HTTP $code"
             test "$code" -eq 200
           done
