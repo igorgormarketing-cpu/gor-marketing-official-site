@@ -439,11 +439,37 @@
     return { el: d, speakBtn: speakBtn };
   }
 
+  // Homepage-only once-per-session gate + blinking ready-mic CSS
+  var KOWALSKI_WELCOME_SESSION_KEY = 'gor_kowalski_welcomed_v1';
+  var isHomePath = (function () {
+    var p = (location.pathname || '/').replace(/\/+$/, '') || '/';
+    return p === '/' || p === '/index.html' || p === '/index';
+  })();
+  var alreadyWelcomedSession = false;
+  try { alreadyWelcomedSession = sessionStorage.getItem(KOWALSKI_WELCOME_SESSION_KEY) === '1'; } catch (_) {}
+  if (!isHomePath || alreadyWelcomedSession) {
+    welcomeSpoken = true;
+    welcomeDismissed = true;
+  }
+  (function injectReadyMicStyle() {
+    if (document.getElementById('gorMicReadyBlinkCSS')) return;
+    var s = document.createElement('style');
+    s.id = 'gorMicReadyBlinkCSS';
+    s.textContent = '@keyframes gorMicReadyPulse{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,0.85),0 0 18px rgba(16,185,129,0.9);transform:scale(1);}50%{box-shadow:0 0 0 12px rgba(16,185,129,0),0 0 26px rgba(52,211,153,1);transform:scale(1.1);}}#gor-bot-mic-btn.mic-ready-blink{background:linear-gradient(135deg,#10b981,#059669)!important;border-color:#6ee7b7!important;color:#fff!important;animation:gorMicReadyPulse 1.15s ease-in-out infinite!important;}';
+    document.head.appendChild(s);
+  })();
+
+  function setMicReadyBlink(on) {
+    if (!micBtn) return;
+    micBtn.classList.toggle('mic-ready-blink', !!on);
+    if (on) micBtn.title = '🎙️ אפשר להתחיל לדבר עכשיו — לחץ על המיקרופון!';
+  }
+
   // Initial warm welcome message inside chat
   var initialMsg = addMessage(GREETING_TEXT, 'bot', false);
 
   function playWelcomeAudio(manualTrigger) {
-    if (!manualTrigger && (welcomeSpoken || welcomeStarting || welcomeDismissed || !autoSpeak)) {
+    if (!manualTrigger && (!isHomePath || alreadyWelcomedSession || welcomeSpoken || welcomeStarting || welcomeDismissed || !autoSpeak)) {
       return Promise.resolve(false);
     }
     if (manualTrigger && !sharedAudio.paused && sharedAudio.src && sharedAudio.src.indexOf('kowalski-welcome') !== -1) {
@@ -454,6 +480,14 @@
 
     welcomeStarting = true;
     stopVoice();
+    setMicReadyBlink(false);
+
+    // Open the bottom-left bot drawer alongside the homepage welcome greeting
+    if (modal && !modal.classList.contains('active')) {
+      modal.classList.add('active');
+      if (trigger) trigger.setAttribute('aria-expanded', 'true');
+      if (bubble) bubble.classList.remove('show');
+    }
 
     if (!sharedAudio.src || sharedAudio.src.indexOf('kowalski-welcome') === -1) {
       sharedAudio.src = WELCOME_AUDIO_URL;
@@ -468,6 +502,8 @@
       if (bubSpeakBtn) bubSpeakBtn.textContent = '🔊 שמע שוב';
       var talkBtn = document.getElementById('gor-bot-bub-talk');
       if (talkBtn) talkBtn.textContent = '🎙️ לחץ כאן ודבר אליי עכשיו!';
+      // Blink the green microphone inside the open bottom-left drawer to signal user can speak now
+      setMicReadyBlink(true);
     };
     sharedAudio.onerror = function () {
       if (sharedAudio.src && sharedAudio.src.indexOf('netlify.app') === -1) {
@@ -492,6 +528,8 @@
       return p.then(function () {
         audioUnlocked = true;
         welcomeSpoken = true;
+        alreadyWelcomedSession = true;
+        try { sessionStorage.setItem(KOWALSKI_WELCOME_SESSION_KEY, '1'); } catch (_) {}
         welcomeStarting = false;
         detachGestureUnlock();
         return true;
@@ -1085,7 +1123,7 @@
     if (e.key === 'Escape' && modal.classList.contains('active')) toggleBot(false);
   });
 
-  micBtn.addEventListener('click', function () { startVoiceInput(); });
+  micBtn.addEventListener('click', function () { setMicReadyBlink(false); startVoiceInput(); });
   voiceStopBtn.addEventListener('click', function () { stopVoiceInput(false); });
 
   autoBtn.addEventListener('click', function () {
@@ -1107,8 +1145,8 @@
     contBtn.textContent = continuousVoice ? '🔄 רציף' : '⏸️ ידני';
   });
 
-  // Immediate 0ms welcome greeting on site entry — zero popup windows, instant audio + <50ms gesture fallback if browser blocks cold autoplay
-  if (!welcomeSpoken && !welcomeStarting && !welcomeDismissed && autoSpeak) {
+  // Homepage-only once-per-session welcome greeting
+  if (isHomePath && !alreadyWelcomedSession && !welcomeSpoken && !welcomeStarting && !welcomeDismissed && autoSpeak) {
     trigger.classList.add('speaking');
     playWelcomeAudio(false).then(function (played) {
       if (!played) trigger.classList.remove('speaking');
