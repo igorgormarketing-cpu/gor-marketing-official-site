@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOR MARKETING — 3 אפשרויות ספירלה לעמוד websites.html</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Heebo', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.22), transparent 44%),
+        radial-gradient(circle at 82% 80%, rgba(251, 191, 36, 0.14), transparent 44%),
+        linear-gradient(160deg, #060d22 0%, #0f2254 55%, #071029 100%);
+      color: #fff; min-height: 100vh; padding: 26px 18px 60px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .top {
+      text-align: center; margin-bottom: 24px;
+      background: rgba(12, 26, 66, 0.72); border: 1px solid rgba(125, 211, 252, 0.28);
+      border-radius: 20px; padding: 18px 20px; backdrop-filter: blur(16px);
+    }
+    .top h1 { font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 900; margin-bottom: 6px; }
+    .top h1 span { color: #38bdf8; }
+    .top p { color: #cbd5e1; font-size: 0.92rem; }
+    .tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .tab {
+      padding: 9px 18px; border-radius: 999px; border: 1px solid rgba(125,211,252,0.35);
+      background: rgba(255,255,255,0.06); color: #e2e8f0; font-family: inherit;
+      font-size: 0.85rem; font-weight: 800; cursor: pointer; transition: 0.18s ease;
+    }
+    .tab.on { background: #fff; color: #091433; border-color: #fff; box-shadow: 0 8px 24px rgba(56,189,248,0.28); }
+
+    .stage {
+      background: rgba(9, 19, 46, 0.82); border: 1.5px solid rgba(125, 211, 252, 0.28);
+      border-radius: 24px; padding: 24px; min-height: 490px; position: relative; overflow: hidden;
+    }
+    .opt { display: none; }
+    .opt.on { display: block; }
+    .opt-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .badge {
+      padding: 4px 12px; border-radius: 999px; background: rgba(251,191,36,0.18);
+      border: 1px solid rgba(251,191,36,0.45); color: #fde68a; font-size: 0.78rem; font-weight: 800;
+    }
+
+    /* Option 1: 3D Depth Spiral Stack (like homepage) */
+    .depth-stage {
+      position: relative; height: 380px; perspective: 1200px; display: flex; align-items: center; justify-content: center;
+    }
+    .d-win {
+      position: absolute; width: min(620px, 92%); border-radius: 22px; padding: 22px;
+      background: linear-gradient(155deg, rgba(20, 44, 108, 0.94), rgba(10, 22, 58, 0.96));
+      border: 1.5px solid rgba(125, 211, 252, 0.42);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+    .d-win h3 { font-size: 1.35rem; font-weight: 900; margin: 8px 0 6px; }
+    .d-win p { color: #cbd5e1; font-size: 0.9rem; margin-bottom: 12px; }
+    .d-ctrls { display: flex; justify-content: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .d-btn {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.08); color: #fff; font-family: inherit; font-weight: 700; cursor: pointer;
+    }
+    .d-btn.on { background: #38bdf8; color: #091433; border-color: #38bdf8; }
+
+    /* Option 2: Swinging Horizontal 3D Deck */
+    .swing-tray {
+      display: flex; gap: 18px; overflow-x: auto; padding: 24px 20px; perspective: 1100px;
+      scroll-snap-type: x mandatory; scrollbar-width: none;
+    }
+    .swing-tray::-webkit-scrollbar { display: none; }
+    .s-card {
+      flex: 0 0 280px; scroll-snap-align: center; border-radius: 22px; padding: 18px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.09), rgba(15,32,78,0.65));
+      border: 1px solid rgba(125,211,252,0.3); transition: transform 0.3s ease;
+    }
+    .s-card:hover { transform: translateY(-6px) rotateY(-6deg) scale(1.03); border-color: #fbbf24; }
+    .s-card h4 { font-size: 1.08rem; font-weight: 900; margin: 8px 0 6px; }
+    .s-card p { font-size: 0.82rem; color: #cbd5e1; }
+
+    /* Option 3: Split List + Rotating 3D Preview */
+    .split-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 20px; align-items: center; }
+    .split-list { display: grid; gap: 10px; }
+    .sp-item {
+      padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.05); cursor: pointer; transition: 0.18s ease;
+    }
+    .sp-item.on { background: rgba(56,189,248,0.2); border-color: #38bdf8; }
+    .sp-stage { perspective: 1000px; }
+    .sp-card {
+      border-radius: 22px; padding: 26px;
+      background: linear-gradient(145deg, rgba(22, 52, 128, 0.9), rgba(9, 20, 52, 0.96));
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
+      transform: rotateY(-5deg); transition: transform 0.4s ease;
+    }
+    .sp-card:hover { transform: rotateY(0deg); }
+    @media (max-width: 820px) { .split-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1>אפשרויות ספירלה לעמוד <span>websites.html</span> (מערכות ואתרים)</h1>
+      <p>בחר את הסגנון שהכי מתאים לך — כולם מבוססים על 4 הפרויקטים בעמוד (`GOR CRM`, `TWIN`, `AM BUILDING`, `HAKABLANIM`) + דף הזמנה</p>
+      <div class="tabs">
+        <button class="tab on" data-opt="1">אופציה 1: ספירלת עומק 3D (כמו בעמוד הראשי)</button>
+        <button class="tab" data-opt="2">אופציה 2: מגש ספירלה מתגלגל לצדדים (אינסופי)</button>
+        <button class="tab" data-opt="3">אופציה 3: רשימה + חלון 3D מסתובב</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <!-- Option 1 -->
+      <div class="opt on" id="opt1">
+        <div class="opt-meta">
+          <div><b style="font-size:1.05rem">ספירלת עומק 3D בגלילה (זהה לעמוד הבית)</b></div>
+          <span class="badge">מומלץ לאחידות מלאה עם דף הבית</span>
+        </div>
+        <div class="depth-stage" id="depthStage"></div>
+        <div class="d-ctrls" id="depthCtrls"></div>
+      </div>
+
+      <!-- Option 2 -->
+      <div class="opt" id="opt2">
+        <div class="opt-meta">
+          <div><b style="font-size:1.05rem">מגש הזזה ספירלי לצדדים (כמו ספירלת העובדים)</b></div>
+          <span class="badge">קליל ומהיר מאוד במובייל ובמחשב</span>
+        </div>
+        <div class="swing-tray" id="swingTray"></div>
+      </div>
+
+      <!-- Option 3 -->
+      <div class="opt" id="opt3">
+        <div class="opt-meta">
+          <div><b style="font-size:1.05rem">אינדקס פרויקטים + חלון תלת-ממד אינטראקטיבי</b></div>
+          <span class="badge">מעולה להצגה ללקוחות בשיחת מכירה</span>
+        </div>
+        <div class="split-grid">
+          <div class="split-list" id="splitList"></div>
+          <div class="sp-stage"><div class="sp-card" id="spCard"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      { n:'01', tag:'CRM & אוטומציה', title:'GOR CRM — ניהול לידים, לקוחות וצוות', desc:'מערכת Aero Glass לניהול מוקד לידרים, פורטל לקוחות, אוטומציות וואטסאפ ודוחות בזמן אמת.' },
+      { n:'02', tag:'PropTech חכם', title:'TWIN — מערכת ניהול בניינים, ועדים ודיירים', desc:'שליטה מלאה בכל דירה, קומה ותקלה, גבייה שקופה וניהול ספקים בבניין.' },
+      { n:'03', tag:'בנייה ותשתיות', title:'AM BUILDING — ניהול פרויקטי בנייה', desc:'סנכרון תוכניות, גאנט משימות, כתב כמויות ופיקוח שטח.' },
+      { n:'04', tag:'מכרזים וקבלנים', title:'HAKABLANIM — זירת מכרזים חכמה', desc:'השוואת כתבי כמויות, מכרזי בנייה וחוזים חכמים לקבלנים.' },
+      { n:'05', tag:'הזמנת מערכת', title:'בניית אתר או מערכת SaaS מותאמת אישית', desc:'פיתוח מקצה לקצה עם ציון 95–100 בגוגל, חיבור AI ו-Supabase.' }
+    ];
+
+    // Tabs
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+      document.querySelectorAll('.opt').forEach(x => x.classList.remove('on'));
+      t.classList.add('on');
+      document.getElementById('opt' + t.dataset.opt).classList.add('on');
+    }));
+
+    // Option 1 render & auto loop
+    let curDepth = 0;
+    const ds = document.getElementById('depthStage');
+    const dc = document.getElementById('depthCtrls');
+    ds.innerHTML = ITEMS.map((it, i) => `
+      <div class="d-win" data-di="${i}">
+        <span class="badge">${it.n} / ${it.tag}</span>
+        <h3>${it.title}</h3>
+        <p>${it.desc}</p>
+        <span style="color:#7dd3fc;font-size:0.82rem;font-weight:800">גולל או לחץ למעבר בספירלה ←</span>
+      </div>`).join('');
+    dc.innerHTML = ITEMS.map((it, i) => `<button class="d-btn${i===0?' on':''}" data-go="${i}">${it.n} · ${it.tag}</button>`).join('');
+
+    function renderDepth(idx) {
+      curDepth = idx;
+      dc.querySelectorAll('.d-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
+      ds.querySelectorAll('.d-win').forEach((w, i) => {
+        const diff = i - idx;
+        if (diff === 0) {
+          w.style.transform = 'translate3d(0, 0, 0) scale(1) rotateY(0deg)';
+          w.style.opacity = '1'; w.style.zIndex = 10;
+        } else {
+          const rot = Math.max(-22, Math.min(22, diff * 12));
+          const x = diff * 110;
+          const z = -Math.abs(diff) * 140;
+          w.style.transform = `translate3d(${x}px, ${Math.abs(diff)*12}px, ${z}px) scale(${Math.max(0.75, 1 - Math.abs(diff)*0.12)}) rotateY(${rot}deg)`;
+          w.style.opacity = Math.abs(diff) > 2 ? '0' : String(0.58 - Math.abs(diff)*0.15);
+          w.style.zIndex = 10 - Math.abs(diff);
+        }
+      });
+    }
+    dc.querySelectorAll('.d-btn').forEach(b => b.addEventListener('click', () => renderDepth(+b.dataset.go)));
+    renderDepth(0);
+    setInterval(() => { if (document.getElementById('opt1').classList.contains('on')) renderDepth((curDepth + 1) % ITEMS.length); }, 3500);
+
+    // Option 2 render
+    document.getElementById('swingTray').innerHTML = ITEMS.map(it => `
+      <div class="s-card">
+        <span class="badge">${it.n} / ${it.tag}</span>
+        <h4>${it.title}</h4>
+        <p>${it.desc}</p>
+      </div>`).join('');
+
+    // Option 3 render
+    const sl = document.getElementById('splitList');
+    const sc = document.getElementById('spCard');
+    sl.innerHTML = ITEMS.map((it, i) => `<div class="sp-item${i===0?' on':''}" data-si="${i}"><b>${it.n}. ${it.title}</b></div>`).join('');
+    function showSplit(i) {
+      const it = ITEMS[i];
+      sl.querySelectorAll('.sp-item').forEach((x, j) => x.classList.toggle('on', j === i));
+      sc.innerHTML = `<span class="badge">${it.n} / ${it.tag}</span><h3 style="margin:12px 0 8px;font-size:1.45rem">${it.title}</h3><p style="color:#cbd5e1;font-size:0.95rem">${it.desc}</p>`;
+    }
+    sl.querySelectorAll('.sp-item').forEach(x => x.addEventListener('click', () => showSplit(+x.dataset.si)));
+    showSplit(0);
+  </script>
+</body>
+</html>

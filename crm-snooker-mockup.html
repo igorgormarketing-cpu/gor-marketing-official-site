@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOR CRM — פיזיקת התנגשות סנוקר (אינטראקציה חיה)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Heebo', system-ui, sans-serif;
+      background: linear-gradient(155deg, #030714 0%, #091433 52%, #050918 100%);
+      color: #fff;
+      height: 100vh;
+      overflow: hidden;
+      user-select: none;
+    }
+    #fxCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;
+    }
+    .hud-bar {
+      position: fixed; top: 14px; left: 16px; right: 16px; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: rgba(8, 14, 30, 0.86); border: 1px solid rgba(56, 189, 248, 0.34);
+      border-radius: 16px; padding: 10px 16px; backdrop-filter: blur(18px);
+    }
+    .hud-bar h1 { font-size: 1.05rem; font-weight: 900; }
+    .hud-bar h1 span {
+      background: linear-gradient(135deg, #38bdf8, #fbbf24);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hud-bar p { font-size: 0.78rem; color: #cbd5e1; }
+    .hud-btns { display: flex; gap: 8px; }
+    .btn {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(56,189,248,0.45);
+      background: rgba(15, 28, 66, 0.85); color: #fff; font-family: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer;
+    }
+    .btn.glow { background: linear-gradient(135deg, #2563eb, #a855f7); border-color: #7dd3fc; }
+
+    #arena {
+      position: fixed; inset: 0; z-index: 10; perspective: 1500px; overflow: hidden;
+    }
+
+    .shockwave {
+      position: fixed; border-radius: 50%; pointer-events: none; z-index: 40;
+      border: 2.5px solid #fbbf24;
+      box-shadow: 0 0 32px rgba(251, 191, 36, 0.75);
+      transform: translate(-50%, -50%) scale(0.1);
+      animation: shockAnim 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shockAnim {
+      0% { width: 40px; height: 40px; opacity: 0.95; transform: translate(-50%, -50%) scale(0.4); }
+      100% { width: 520px; height: 520px; opacity: 0; transform: translate(-50%, -50%) scale(1.2); }
+    }
+
+    .card {
+      position: absolute; width: 270px; border-radius: 18px; padding: 13px 15px;
+      background: linear-gradient(155deg, rgba(16, 32, 78, 0.93), rgba(6, 12, 32, 0.97));
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.58), 0 0 20px rgba(56, 189, 248, 0.14);
+      backdrop-filter: blur(16px);
+      cursor: grab;
+      will-change: transform, opacity;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:active { cursor: grabbing; }
+    .card.cue {
+      border-color: #fbbf24;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.75), 0 0 42px rgba(251, 191, 36, 0.48);
+    }
+    .card.hit {
+      border-color: #f472b6;
+      box-shadow: 0 18px 42px rgba(244, 114, 182, 0.35);
+    }
+    .badge {
+      display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.67rem; font-weight: 800;
+      background: rgba(56, 189, 248, 0.22); border: 1px solid rgba(56, 189, 248, 0.5); color: #bae6fd; margin-bottom: 6px;
+    }
+    .badge.hot { background: rgba(251,113,133,0.22); border-color: rgba(251,113,133,0.5); color: #fecdd3; }
+    .badge.gold { background: rgba(251,191,36,0.22); border-color: rgba(251,191,36,0.5); color: #fde68a; }
+    .card h3 { font-size: 0.9rem; font-weight: 900; margin-bottom: 4px; }
+    .card p { font-size: 0.74rem; color: #cbd5e1; line-height: 1.38; margin-bottom: 8px; }
+    .card-acts { display: flex; gap: 6px; }
+    .c-btn {
+      padding: 5px 10px; border-radius: 999px; border: none; font-family: inherit;
+      font-size: 0.7rem; font-weight: 800; color: #fff; cursor: pointer;
+      background: linear-gradient(135deg, #2563eb, #a855f7);
+    }
+    .c-btn.wa { background: #10b981; }
+  </style>
+</head>
+<body>
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="hud-bar">
+    <div>
+      <h1>🎱 GOR CRM — <span>מוקאפ התנגשות סנוקר ב-3D</span></h1>
+      <p>לחץ על כל קובייה כדי שתזנק למרכז ותעיף את השאר לצדדים כמו כדור סנוקר — או גרור וזרוק קובייה ישירות לתוך האחרות!</p>
+    </div>
+    <div class="hud-btns">
+      <button class="btn glow" onclick="scatterAll()">💥 פזר הכל מהמרכז</button>
+      <button class="btn" onclick="resetFocus()">↻ שחרר לריחוף</button>
+    </div>
+  </div>
+
+  <div id="arena"></div>
+
+  <script>
+    const ITEMS = [
+      { badge:'01 / ליד חם 🔥', cls:'hot', title:'גבריאל כהן שיפוצים', desc:'ממתין לחיוג ראשוני • 054-4945737' },
+      { badge:'02 / יעד ו-ROI', cls:'gold', title:'92% מהיעד החודשי', desc:'₪48,500 תקציב מנוהל • 12 לקוחות' },
+      { badge:'03 / משימה דחופה ⚡', cls:'gold', title:'אישור סרטון Reels', desc:'אבישי העלה גרסה סופית ללקוח' },
+      { badge:'04 / מגמת לידים', cls:'', title:'+38% החודש', desc:'עלייה חדה בהמרות Google & Meta' },
+      { badge:'05 / לתשלום 💳', cls:'hot', title:'פלס שיפוצים – ₪4,800', desc:'חשבונית ריטיינר ממתינה לגבייה' },
+      { badge:'06 / גמר חשבון 🧾', cls:'gold', title:'א.מ בנייה – ₪6,200', desc:'הפרויקט הושלם — להפיק גמר חשבון' },
+      { badge:'07 / חבילה (14 יום) ⏳', cls:'', title:'קליניקת ד"ר לוי', desc:'עוד 9 ימים לסיום חבילת חצי שנה' },
+      { badge:'08 / הצעת שדרוג 🚀', cls:'gold', title:'אורן פרוג׳קט', desc:'בשל לחבילת 360° + בוט AI' },
+      { badge:'09 / מוצר חדש 🆕', cls:'', title:'שיווק ישיר 2024', desc:'אתר ישן — להציע CRM + קובלסקי' },
+      { badge:'10 / התראת מערכת 🔔', cls:'hot', title:'בדיקת פיקסל + SSL', desc:'אוגל מינץ • נדרש אימות שרת' },
+      { badge:'11 / יומן פגישות 📅', cls:'', title:'זום סגירה 17:30', desc:'שיחת סיכום הצעת מחיר עם מתן' },
+      { badge:'12 / קובלסקי AI 🤖', cls:'', title:'סריקת לידים חיה', desc:'2 פניות נכנסות ממתינות למענה' }
+    ];
+
+    const arena = document.getElementById('arena');
+    let W = window.innerWidth, H = window.innerHeight;
+    let cueId = -1;
+
+    // Physics state for each card
+    const bodies = ITEMS.map((item, i) => {
+      const cols = 4, row = Math.floor(i / cols), col = i % cols;
+      const x = (col - 1.5) * (W * 0.21) + (Math.random() - 0.5) * 60;
+      const y = (row - 1) * (H * 0.23) + (Math.random() - 0.5) * 50;
+      return {
+        i, x, y, z: (Math.random() - 0.5) * 200,
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: (Math.random() - 0.5) * 0.7,
+        hitTimer: 0,
+        dragging: false
+      };
+    });
+
+    arena.innerHTML = ITEMS.map((item, i) => `
+      <div class="card" data-i="${i}">
+        <span class="badge ${item.cls}">${item.badge}</span>
+        <h3>${item.title}</h3>
+        <p>${item.desc}</p>
+        <div class="card-acts">
+          <button class="c-btn" onclick="event.stopPropagation()">📞 חייג</button>
+          <button class="c-btn wa" onclick="event.stopPropagation()">💬 וואטסאפ</button>
+        </div>
+      </div>
+    `).join('');
+
+    const els = Array.from(arena.querySelectorAll('.card'));
+
+    function spawnShockwave(clientX, clientY) {
+      const sw = document.createElement('div');
+      sw.className = 'shockwave';
+      sw.style.left = clientX + 'px';
+      sw.style.top = clientY + 'px';
+      document.body.appendChild(sw);
+      setTimeout(() => sw.remove(), 600);
+    }
+
+    // Bring clicked card to center like a cue ball and blast neighbors outward!
+    function selectAsCueBall(idx) {
+      if (cueId === idx) { cueId = -1; return; }
+      cueId = idx;
+      const cue = bodies[idx];
+      spawnShockwave(W / 2, H / 2);
+
+      // Blast every other card away from center (and away from cue's path) like snooker balls!
+      bodies.forEach((b, j) => {
+        if (j === idx) {
+          b.vx = -b.x * 0.22;
+          b.vy = -b.y * 0.22;
+          return;
+        }
+        let dx = b.x;
+        let dy = b.y;
+        let dist = Math.hypot(dx, dy) || 1;
+        // Cards closer to the center get hit MUCH harder!
+        const force = dist < 260 ? 26 : dist < 440 ? 15 : 7;
+        b.vx += (dx / dist) * force + (Math.random() - 0.5) * 4;
+        b.vy += (dy / dist) * force + (Math.random() - 0.5) * 4;
+        b.hitTimer = 24;
+      });
+    }
+
+    window.scatterAll = function() {
+      cueId = -1;
+      spawnShockwave(W / 2, H / 2);
+      bodies.forEach(b => {
+        const dist = Math.hypot(b.x, b.y) || 1;
+        b.vx += (b.x / dist) * 28 + (Math.random() - 0.5) * 8;
+        b.vy += (b.y / dist) * 28 + (Math.random() - 0.5) * 8;
+        b.hitTimer = 22;
+      });
+    };
+
+    window.resetFocus = function() {
+      cueId = -1;
+      bodies.forEach(b => {
+        b.vx = (Math.random() - 0.5) * 2.2;
+        b.vy = (Math.random() - 0.5) * 2.2;
+      });
+    };
+
+    // Drag & Fling physics!
+    els.forEach((el, idx) => {
+      let startX = 0, startY = 0, lastX = 0, lastY = 0, moved = false;
+      el.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        const b = bodies[idx];
+        b.dragging = true;
+        moved = false;
+        startX = lastX = e.clientX;
+        startY = lastY = e.clientY;
+        el.setPointerCapture(e.pointerId);
+      });
+      el.addEventListener('pointermove', (e) => {
+        const b = bodies[idx];
+        if (!b.dragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        if (Math.hypot(e.clientX - startX, e.clientY - startY) > 6) moved = true;
+        b.x += dx;
+        b.y += dy;
+        b.vx = dx * 0.85;
+        b.vy = dy * 0.85;
+        lastX = e.clientX;
+        lastY = e.clientY;
+      });
+      el.addEventListener('pointerup', () => {
+        const b = bodies[idx];
+        b.dragging = false;
+        if (!moved) selectAsCueBall(idx);
+      });
+    });
+
+    function stepPhysics() {
+      W = window.innerWidth; H = window.innerHeight;
+      const boundX = W * 0.42, boundY = H * 0.37;
+
+      // 1. Update positions & cue-ball centering
+      bodies.forEach((b, i) => {
+        if (b.dragging) return;
+        if (cueId === i) {
+          // Cue ball glides smoothly to front center
+          b.x += (0 - b.x) * 0.14;
+          b.y += (0 - b.y) * 0.14;
+          b.vx *= 0.7; b.vy *= 0.7;
+        } else {
+          b.x += b.vx;
+          b.y += b.vy;
+          // Gentle ambient float + friction
+          b.vx *= 0.945;
+          b.vy *= 0.945;
+          b.vx += Math.sin(Date.now() * 0.0008 + i * 1.7) * 0.035;
+          b.vy += Math.cos(Date.now() * 0.0007 + i * 2.1) * 0.035;
+
+          // Wall bounce
+          if (b.x > boundX) { b.x = boundX; b.vx = -Math.abs(b.vx) * 0.75; }
+          if (b.x < -boundX) { b.x = -boundX; b.vx = Math.abs(b.vx) * 0.75; }
+          if (b.y > boundY) { b.y = boundY; b.vy = -Math.abs(b.vy) * 0.75; }
+          if (b.y < -boundY) { b.y = -boundY; b.vy = Math.abs(b.vy) * 0.75; }
+        }
+        if (b.hitTimer > 0) b.hitTimer--;
+      });
+
+      // 2. Real Card-to-Card Snooker Collision!
+      const minDistX = 240, minDistY = 148;
+      for (let i = 0; i < bodies.length; i++) {
+        for (let j = i + 1; j < bodies.length; j++) {
+          const a = bodies[i], b = bodies[j];
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const overlapX = minDistX - Math.abs(dx);
+          const overlapY = minDistY - Math.abs(dy);
+          if (overlapX > 0 && overlapY > 0) {
+            // Push apart along the axis of impact & transfer momentum!
+            const nx = dx >= 0 ? 1 : -1;
+            const ny = dy >= 0 ? 1 : -1;
+            if (overlapX < overlapY) {
+              const push = overlapX * 0.5;
+              if (cueId !== i && !a.dragging) { a.x -= nx * push; a.vx -= nx * 1.4; }
+              if (cueId !== j && !b.dragging) { b.x += nx * push; b.vx += nx * 1.4; }
+            } else {
+              const push = overlapY * 0.5;
+              if (cueId !== i && !a.dragging) { a.y -= ny * push; a.vy -= ny * 1.4; }
+              if (cueId !== j && !b.dragging) { b.y += ny * push; b.vy += ny * 1.4; }
+            }
+            // Momentum transfer when dragging/moving fast
+            const speedA = Math.hypot(a.vx, a.vy), speedB = Math.hypot(b.vx, b.vy);
+            if (speedA > 3 || speedB > 3) {
+              const dist = Math.hypot(dx, dy) || 1;
+              if (cueId !== j && !b.dragging) { b.vx += (dx / dist) * 2.6; b.vy += (dy / dist) * 2.6; b.hitTimer = 14; }
+              if (cueId !== i && !a.dragging) { a.vx -= (dx / dist) * 2.6; a.vy -= (dy / dist) * 2.6; a.hitTimer = 14; }
+            }
+          }
+        }
+      }
+
+      // 3. Render transforms
+      bodies.forEach((b, i) => {
+        const el = els[i];
+        const isCue = (cueId === i);
+        const z = isCue ? 180 : b.z;
+        const sc = isCue ? 1.12 : (0.86 + ((z + 100) / 200) * 0.14);
+        const tiltY = Math.max(-14, Math.min(14, b.vx * 1.2));
+        const tiltX = Math.max(-10, Math.min(10, -b.vy * 1.0));
+        el.style.left = '50%';
+        el.style.top = '50%';
+        el.style.transform = `translate(-50%,-50%) translate3d(${b.x.toFixed(1)}px,${b.y.toFixed(1)}px,${z.toFixed(0)}px) scale(${sc.toFixed(3)}) rotateY(${tiltY.toFixed(1)}deg) rotateX(${tiltX.toFixed(1)}deg)`;
+        el.style.zIndex = isCue ? 95 : (b.dragging ? 90 : Math.round(30 + (z + 100) * 0.15));
+        el.classList.toggle('cue', isCue);
+        el.classList.toggle('hit', !isCue && b.hitTimer > 0);
+      });
+
+      requestAnimationFrame(stepPhysics);
+    }
+
+    // Corner-to-corner AI Neural Network background
+    const cv = document.getElementById('fxCanvas');
+    const ctx = cv.getContext('2d');
+    const pts = Array.from({ length: 75 }, (_, i) => ({
+      x: Math.random(), y: Math.random(),
+      vx: (Math.random() - 0.5) * 0.001, vy: (Math.random() - 0.5) * 0.001,
+      hue: i % 3 === 0 ? '56,189,248' : i % 3 === 1 ? '168,85,247' : '251,191,36'
+    }));
+    function drawFx() {
+      cv.width = window.innerWidth; cv.height = window.innerHeight;
+      const w = cv.width, h = cv.height;
+      ctx.clearRect(0, 0, w, h);
+      pts.forEach((p, idx) => {
+        p.x = (p.x + p.vx + 1) % 1; p.y = (p.y + p.vy + 1) % 1;
+        const px = p.x * w, py = p.y * h;
+        ctx.beginPath(); ctx.arc(px, py, 2.3, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${p.hue},0.75)`; ctx.fill();
+        for (let j = idx + 1; j < pts.length; j++) {
+          const q = pts[j];
+          const d = Math.hypot(q.x * w - px, q.y * h - py);
+          if (d < 210) {
+            ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(q.x * w, q.y * h);
+            ctx.strokeStyle = `rgba(56,189,248,${((1 - d / 210) * 0.34).toFixed(2)})`;
+            ctx.stroke();
+          }
+        }
+      });
+      requestAnimationFrame(drawFx);
+    }
+
+    requestAnimationFrame(stepPhysics);
+    requestAnimationFrame(drawFx);
+  </script>
+</body>
+</html>

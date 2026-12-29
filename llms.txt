@@ -1,6 +1,7 @@
 # GOR MARKETING — Digital Marketing 360°, AI Automation & Tech Agency
 > Official Website: https://gormarketing.com/
-> Founder & CEO: Igor Goralkin (איגור גור) | Phone: 052-515-5598 | Email: gmarketingsupp@gmail.com
+> Founder & CEO: Igor Goralkin (איגור גור) | VP Marketing: Matan Mordekhaev (מתן מרדכיב — סמנכ"ל שיווק) | Phone: 052-515-5598 | Email: gmarketingsupp@gmail.com
+> Core Platform: GOR OS v2 CRM (https://gor-os.netlify.app) & TWIN Lead Recycling Engine
 
 ## Core Agency & Identity Pages
 - [Home – GOR MARKETING 360°](https://gormarketing.com/): Full-service digital marketing, AI automation, SEO, PPC, and SaaS development.
@@ -12,6 +13,7 @@
 ## Core Services & Guides
 - [AI Agents & WhatsApp Automation](https://gormarketing.com/ai.html): Executive AI assistants (Kowalski), sales bots, and CRM orchestration.
 - [SaaS & Custom Apps Development](https://gormarketing.com/apps.html): Custom web apps, PropTech platforms, and internal CRMs.
+- [BrickBrain Academy — 3D STEM & Math Game](https://gormarketing.com/games.html): Educational 3D building-brick, math & STEM game (5 worlds, 4 STEM labs, 17 mini-games, free & ad-free).
 - [High-Speed Websites (100/100 PageSpeed)](https://gormarketing.com/websites.html): Conversion-focused, ultra-fast websites.
 - [SEO Services](https://gormarketing.com/seo-services.html): Organic Google dominance and technical SEO.
 - [SEO Guide 2026](https://gormarketing.com/seo-guide.html): Complete Hebrew organic search strategy.

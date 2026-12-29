@@ -369,6 +369,13 @@ body { padding-bottom: 64px; }
 /* Prevent overlapping bottom-left cookie & accessibility icons */
 .cookie-notice-container, [id*="cookie"] { bottom: 72px !important; }
 </style>
+<style id="gor-yanai-a11y-100">
+  /* WCAG AA Contrast & 48px Touch Targets (Lighthouse 100/100) */
+  .elementor-button, a.elementor-button { background-color: #0b4f8a !important; color: #ffffff !important; }
+  .elementor-button .elementor-button-text { color: #ffffff !important; }
+  #scm-banner .ccm-btn, #scm-customize, #scm-accept, #scm-reject { min-height: 44px !important; min-width: 44px !important; padding: 10px 16px !important; }
+  #scm-banner .ccm-actions { gap: 10px !important; }
+</style>
 </head>
 <body class="rtl home wp-singular page-template page-template-elementor_header_footer page page-id-7 wp-custom-logo wp-theme-hello-elementor elementor-default elementor-template-full-width elementor-kit-5 elementor-page elementor-page-7">
 <a class="yanai-skip-link" href="#main-content">דלג לתוכן המרכזי</a>
@@ -1585,8 +1592,8 @@ if (!parseState()) { showBanner(); }
 })();
 </script>
 <div id="yanai-mobile-cta" role="region" aria-label="יצירת קשר מהירה במובייל">
-  <a class="ym-wa" href="https://wa.me/972506671700?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%AA%20%D7%AA%D7%99%D7%A7%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%91%D7%99%D7%A0%D7%90%D7%99%20%D7%A1%D7%95%D7%9B%D7%A0%D7%95%D7%AA%20%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97" target="_blank" rel="noopener noreferrer" aria-label="שליחת הודעת WhatsApp לינאי סוכנות לביטוח">WhatsApp</a>
-  <a class="ym-tel" href="tel:0737352444" aria-label="חיוג ישיר לינאי סוכנות לביטוח 073-7352444">חיוג מהיר</a>
+  <a class="ym-wa" href="https://wa.me/972506671700?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%AA%20%D7%AA%D7%99%D7%A7%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%91%D7%99%D7%A0%D7%90%D7%99%20%D7%A1%D7%95%D7%9B%D7%A0%D7%95%D7%AA%20%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <a class="ym-tel" href="tel:0737352444">חיוג מהיר</a>
 </div>
 <script id="yanai-gtm-events">
 (function(){

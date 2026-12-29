@@ -3,1382 +3,1569 @@
 <head>
     <meta charset="UTF-8">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>מחשבוני GOR MARKETING — השוואת 4 דוגמאות עיצוב ופריסה</title>
-	<meta name="description" content="מחשבוני ROI וצמיחה עסקית של GOR MARKETING – סימולטור חכם לחישוב החזר השקעה, עלות ליד והכנסה צפויה בקמפיינים דיגיטליים." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>מדד איכות האתר ושמש המוצרים | GOR MARKETING</title>
+    <meta name="description" content="בחרו לפי העין את רמת האתר מבית GOR MARKETING, שחקו עם שמש המוצרים האינטראקטיבית וקבלו הצעת מחיר והחזר השקעה (ROI) במסך אחד ברור." />
     <link rel="stylesheet" href="styles.min.css?v=135_bento_fix">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/gor-pro-theme.css?v=20261220_08">
     <style>
         :root {
-            --bg-deep: #06070a;
-            --card-glass: rgba(14, 18, 28, 0.85);
-            --card-border: rgba(255, 193, 7, 0.25);
+            --bg-deep: #060810;
+            --card-glass: rgba(14, 20, 34, 0.9);
+            --card-border: rgba(255, 255, 255, 0.12);
             --gold: #ffd700;
-            --emerald: #00ff88;
-            --cyan: #00f0ff;
+            --amber: #f59e0b;
+            --emerald: #10b981;
+            --cyan: #38bdf8;
+            --soft-text: #cbd5e1;
+            --muted-text: #94a3b8;
         }
 
         body {
-            background: radial-gradient(circle at 50% 0%, #151c33 0%, #06070a 70%) !important;
-            color: #fff;
+            background: radial-gradient(circle at 50% 0%, #172038 0%, #060810 72%) !important;
+            color: #ffffff;
             font-family: 'Heebo', sans-serif;
             margin: 0;
-            padding: 0;
+            padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
             min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.5;
         }
 
-        .showcase-header {
-            text-align: center;
-            padding: 35px 20px 20px;
-            max-width: 900px;
+        .gor-skip-link {
+            position: absolute;
+            top: -120px;
+            right: 16px;
+            z-index: 9999;
+            background: #0f172a;
+            color: #ffffff !important;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 2px solid var(--gold);
+        }
+        .gor-skip-link:focus { top: 12px; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
+
+        .studio-shell {
+            max-width: 1320px;
             margin: 0 auto;
+            padding: 16px clamp(12px, 2.5vw, 26px) 32px;
         }
 
-        .showcase-title {
-            font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+        /* Compact Top Bar */
+        .studio-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+            padding: 10px 16px;
+            background: rgba(12, 17, 30, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            backdrop-filter: blur(12px);
+        }
+
+        .studio-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .studio-brand h1 {
+            margin: 0;
+            font-size: clamp(1.05rem, 2vw, 1.38rem);
             font-weight: 900;
-            margin-bottom: 10px;
-            background: linear-gradient(135deg, #fff 30%, var(--gold) 100%);
+            background: linear-gradient(135deg, #fff 35%, var(--gold) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .showcase-desc {
-            color: #94a3b8;
-            font-size: 1.05rem;
-            line-height: 1.6;
-        }
-
-        /* Top Concept Switcher Bar */
-        .concept-nav-bar {
-            position: sticky;
-            top: 15px;
-            z-index: 1000;
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            padding: 10px;
-            background: rgba(6, 7, 10, 0.92);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 215, 0, 0.3);
-            border-radius: 50px;
-            max-width: 960px;
-            margin: 0 auto 35px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        .concept-btn {
-            background: transparent;
+        .studio-mode-tabs {
+            display: inline-flex;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px;
+            border-radius: 999px;
             border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mode-tab {
+            border: none;
+            background: transparent;
             color: #cbd5e1;
-            padding: 10px 18px;
-            border-radius: 30px;
-            font-size: 0.95rem;
-            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.9rem;
             cursor: pointer;
-            transition: all 0.25s ease;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            font-family: inherit;
+            gap: 7px;
+            transition: background 0.18s ease, color 0.18s ease;
         }
 
-        .concept-btn:hover {
-            color: #fff;
-            border-color: var(--gold);
-            background: rgba(255, 215, 0, 0.08);
+        .mode-tab.active {
+            background: linear-gradient(135deg, var(--gold), var(--amber));
+            color: #090d16;
+            box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
         }
 
-        .concept-btn.active {
-            background: linear-gradient(135deg, #ffd700, #ff9800);
-            color: #000;
-            border-color: #ffd700;
-            box-shadow: 0 0 18px rgba(255, 215, 0, 0.4);
-        }
-
-        .concept-view {
-            display: none;
-            max-width: 1100px;
-            margin: 0 auto 60px;
-            padding: 0 20px;
-            animation: fadeIn 0.35s ease;
-        }
-
-        .concept-view.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .concept-info-banner {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 18px 24px;
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        .concept-info-title {
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: var(--gold);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .concept-info-tags {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .tag-pill {
-            background: rgba(0, 255, 136, 0.12);
-            color: var(--emerald);
-            border: 1px solid rgba(0, 255, 136, 0.3);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.82rem;
+        .pkg-shortcut {
+            color: #7dd3fc;
+            font-size: 0.85rem;
             font-weight: 700;
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            background: rgba(56, 189, 248, 0.1);
+            white-space: nowrap;
         }
 
-        /* ==========================================================================
-           CONCEPT 1: Minimalist Executive Card
-           ========================================================================== */
-        .c1-card {
-            max-width: 680px;
-            margin: 0 auto;
-            background: rgba(13, 17, 27, 0.95);
-            border: 1px solid rgba(255, 215, 0, 0.35);
-            border-radius: 24px;
-            padding: 32px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 30px rgba(255, 215, 0, 0.1);
+        /* Pre-recorded Zero-API Guide Bubble */
+        @keyframes botSpotlightBounce {
+            0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.85), 0 0 26px rgba(255, 215, 0, 0.65); }
+            50% { transform: translateY(-6px) scale(1.06); box-shadow: 0 0 0 5px rgba(255, 215, 0, 1), 0 0 38px rgba(255, 215, 0, 0.9); }
+        }
+        .bot-spotlight {
+            animation: botSpotlightBounce 0.9s ease-in-out infinite !important;
+            border-color: var(--gold) !important;
             position: relative;
-            overflow: hidden;
+            z-index: 20 !important;
         }
 
-        .c1-card::before {
-            content: '';
-            position: absolute;
-            top: -100px;
-            right: -100px;
-            width: 250px;
-            height: 250px;
-            background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .c1-header {
-            text-align: center;
-            margin-bottom: 28px;
-        }
-
-        .c1-title {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: #fff;
-            margin-bottom: 6px;
-        }
-
-        .c1-sub {
-            color: #94a3b8;
-            font-size: 0.92rem;
-        }
-
-        .c1-channel-pills {
-            display: flex;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 5px;
+        .guide-banner {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(99, 102, 241, 0.12));
+            border: 1px solid rgba(56, 189, 248, 0.38);
             border-radius: 16px;
-            margin-bottom: 24px;
-            gap: 4px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .c1-ch-btn {
-            flex: 1;
-            background: transparent;
-            border: none;
-            color: #94a3b8;
-            padding: 10px 6px;
-            border-radius: 12px;
-            font-size: 0.88rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-            text-align: center;
-            font-family: inherit;
-        }
-
-        .c1-ch-btn.active {
-            background: #1e293b;
-            color: #fff;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-            border: 1px solid rgba(255, 215, 0, 0.3);
-        }
-
-        .c1-input-group {
-            margin-bottom: 22px;
-        }
-
-        .c1-label-row {
+            padding: 12px 16px;
+            margin-bottom: 14px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 10px;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
         }
-
-        .c1-label {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: #e2e8f0;
-        }
-
-        .c1-val-badge {
-            font-size: 1.15rem;
-            font-weight: 900;
-            color: var(--gold);
-            background: rgba(255, 215, 0, 0.1);
-            padding: 3px 12px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 215, 0, 0.2);
-        }
-
-        .c1-range {
-            width: 100%;
-            height: 8px;
-            background: #1e293b;
-            border-radius: 6px;
-            outline: none;
-            -webkit-appearance: none;
-            cursor: pointer;
-        }
-
-        .c1-range::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 22px;
-            height: 22px;
+        .guide-banner.hidden { display: none; }
+        .guide-avatar {
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
-            background: var(--gold);
-            cursor: pointer;
-            box-shadow: 0 0 12px var(--gold);
-        }
-
-        .c1-results-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin: 26px 0 20px;
-        }
-
-        .c1-res-tile {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            padding: 16px 12px;
-            text-align: center;
-        }
-
-        .c1-res-tile.highlight {
-            background: rgba(0, 255, 136, 0.06);
-            border-color: rgba(0, 255, 136, 0.35);
-        }
-
-        .c1-res-lbl {
-            font-size: 0.78rem;
-            color: #94a3b8;
-            margin-bottom: 6px;
-        }
-
-        .c1-res-val {
-            font-size: 1.25rem;
-            font-weight: 900;
-            color: #fff;
-        }
-
-        .c1-res-val.gold { color: var(--gold); }
-        .c1-res-val.emerald { color: var(--emerald); }
-
-        .c1-cta-btn {
+            background: linear-gradient(135deg, var(--gold), var(--amber));
+            color: #090d16;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            width: 100%;
-            background: linear-gradient(135deg, #00ff88, #059669);
-            color: #000;
-            font-weight: 900;
-            font-size: 1.05rem;
-            padding: 16px;
-            border-radius: 16px;
-            text-decoration: none;
-            transition: all 0.25s;
-            box-shadow: 0 8px 25px rgba(0, 255, 136, 0.3);
-            border: none;
-            cursor: pointer;
+            font-size: 1.25rem;
+            flex-shrink: 0;
         }
-
-        .c1-cta-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(0, 255, 136, 0.45);
-        }
-
-        /* ==========================================================================
-           CONCEPT 2: Step-by-Step Interactive Wizard
-           ========================================================================== */
-        .c2-wizard-card {
-            max-width: 660px;
-            margin: 0 auto;
-            background: rgba(13, 17, 27, 0.95);
-            border: 1px solid rgba(0, 240, 255, 0.3);
-            border-radius: 24px;
-            padding: 32px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-        }
-
-        .c2-progress-bar {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 28px;
-        }
-
-        .c2-step-seg {
+        .guide-speech {
             flex: 1;
-            height: 5px;
-            background: #1e293b;
-            border-radius: 4px;
-            transition: all 0.3s;
-        }
-
-        .c2-step-seg.done { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
-
-        .c2-step-view { display: none; }
-        .c2-step-view.active { display: block; animation: fadeIn 0.3s ease; }
-
-        .c2-step-header {
-            text-align: center;
-            margin-bottom: 24px;
-        }
-
-        .c2-step-num {
-            color: var(--cyan);
-            font-weight: 800;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 4px;
-        }
-
-        .c2-step-title {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: #fff;
-        }
-
-        .c2-chip-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .c2-chip-btn {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-width: 240px;
+            font-size: 0.88rem;
             color: #e2e8f0;
-            padding: 16px;
-            border-radius: 16px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s;
+        }
+        .guide-speech strong { color: var(--gold); }
+        .guide-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .guide-voice-btn {
+            background: rgba(255, 215, 0, 0.16);
+            border: 1px solid rgba(255, 215, 0, 0.45);
+            color: var(--gold);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            font-weight: 800;
             font-family: inherit;
+            cursor: pointer;
+        }
+        .guide-close-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: #cbd5e1;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 900;
         }
 
-        .c2-chip-btn:hover {
-            border-color: var(--cyan);
-            background: rgba(0, 240, 255, 0.05);
+        .platform-top-icons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
         }
-
-        .c2-chip-btn.selected {
-            background: rgba(0, 240, 255, 0.12);
+        .pt-icon-btn {
+            background: rgba(15, 23, 42, 0.86);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 11px 8px;
+            color: #e2e8f0;
+            font-family: inherit;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .pt-icon-btn:hover { transform: translateY(-2px); border-color: var(--cyan); }
+        .pt-icon-btn.active {
+            background: linear-gradient(155deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.18));
             border-color: var(--cyan);
             color: #fff;
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+            box-shadow: 0 8px 22px rgba(56, 189, 248, 0.22);
+        }
+        .pt-icon-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+        .pt-icon-name { font-weight: 800; font-size: 0.86rem; }
+        .pt-icon-sub { font-size: 0.72rem; color: var(--muted-text); }
+
+        @media (max-width: 720px) {
+            .platform-top-icons { grid-template-columns: repeat(2, 1fr); }
+            .pt-icon-btn:last-child { grid-column: span 2; }
         }
 
-        .c2-chip-val {
-            font-size: 1.3rem;
-            font-weight: 900;
-            margin-bottom: 4px;
-            color: var(--cyan);
+        /* Packages Mode Grid */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+        .pkg-card {
+            background: var(--card-glass);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .pkg-card.featured {
+            border-color: rgba(255, 215, 0, 0.55);
+            background: linear-gradient(170deg, rgba(25, 34, 58, 0.95), rgba(10, 14, 24, 0.98));
+        }
+        .pkg-card h3 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; color: #fff; }
+        .pkg-price { font-size: 1.35rem; font-weight: 900; color: var(--gold); margin-bottom: 6px; }
+        .pkg-price small { font-size: 0.78rem; color: var(--muted-text); font-weight: 600; }
+        .pkg-ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 5px; font-size: 0.82rem; color: #cbd5e1; }
+        .pkg-ul li i { color: var(--emerald); margin-left: 6px; }
+        .pkg-pick-btn {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: #fff;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.88rem;
+        }
+        .pkg-pick-btn.gold { background: linear-gradient(135deg, var(--gold), var(--amber)); color: #090d16; }
+
+        .view-panel { display: none; }
+        .view-panel.active { display: block; }
+
+        /* ================= VIEW 1: QUALITY METER (NO SCROLL) ================= */
+        .quality-compact-bar {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
         }
 
-        .c2-chip-desc {
+        .q-tab {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 10px 8px;
+            color: #e2e8f0;
+            cursor: pointer;
+            text-align: center;
+            font-family: inherit;
+            transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+        }
+        .q-tab:hover { transform: translateY(-2px); border-color: rgba(255, 215, 0, 0.5); }
+        .q-tab.active {
+            background: linear-gradient(160deg, rgba(255, 215, 0, 0.2), rgba(245, 158, 11, 0.08));
+            border-color: var(--gold);
+            color: #fff;
+        }
+        .q-tab-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            font-weight: 800;
             font-size: 0.82rem;
-            color: #94a3b8;
+            margin-left: 4px;
+        }
+        .q-tab.active .q-tab-num { background: var(--gold); color: #090d16; }
+        .q-tab-name { font-weight: 800; font-size: 0.9rem; }
+        .q-tab-hint { display: block; font-size: 0.74rem; color: var(--muted-text); margin-top: 2px; }
+
+        .quality-stage {
+            display: grid;
+            grid-template-columns: 1.35fr 0.95fr;
+            gap: 18px;
+            align-items: stretch;
         }
 
-        .c2-nav-actions {
+        .browser-frame {
+            background: #0d1322;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
+        }
+        .browser-bar {
+            background: #141c2f;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .browser-dots { display: flex; gap: 6px; }
+        .browser-dots span { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+        .browser-dots span:nth-child(1) { background: #ef4444; }
+        .browser-dots span:nth-child(2) { background: #f59e0b; }
+        .browser-dots span:nth-child(3) { background: #10b981; }
+
+        .browser-url {
+            background: rgba(255, 255, 255, 0.06);
+            color: #cbd5e1;
+            font-size: 0.76rem;
+            padding: 3px 12px;
+            border-radius: 999px;
+            flex: 1;
+            max-width: 260px;
+            text-align: center;
+        }
+        .device-toggle {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 999px;
+            padding: 2px;
+        }
+        .device-btn {
+            border: none;
+            background: transparent;
+            color: #94a3b8;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+        }
+        .device-btn.active { background: var(--cyan); color: #06070a; }
+
+        .mockup-viewport {
+            padding: 14px;
+            background: #080c16;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+        }
+        .mockup-canvas {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+        }
+        .mockup-canvas.mobile-view {
+            max-width: 300px;
+            border: 3px solid #2a344b;
+            border-radius: 20px;
+        }
+
+        .level-info-card {
+            background: var(--card-glass);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .level-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--emerald);
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+        .level-info-card h2 { margin: 0 0 6px; font-size: 1.28rem; font-weight: 800; color: #fff; }
+        .level-desc { color: var(--soft-text); font-size: 0.92rem; margin: 0 0 10px; }
+        .level-bullets { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 7px; }
+        .level-bullets li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.88rem; color: #e2e8f0; }
+        .level-bullets li i { color: var(--emerald); margin-top: 4px; flex-shrink: 0; }
+
+        .level-price-box {
+            background: rgba(255, 215, 0, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.28);
+            border-radius: 12px;
+            padding: 10px 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
-            margin-top: 24px;
         }
+        .level-price-val { font-size: 1.2rem; font-weight: 900; color: var(--gold); }
 
-        .c2-btn-back {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #cbd5e1;
-            padding: 12px 24px;
+        .btn-primary-warm {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 13px 16px;
             border-radius: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            font-family: inherit;
-        }
-
-        .c2-btn-next {
-            flex: 1;
-            background: linear-gradient(135deg, #00f0ff, #0081fb);
-            color: #000;
             border: none;
-            padding: 14px;
-            border-radius: 12px;
+            background: linear-gradient(135deg, #ffd700 0%, #f59e0b 100%);
+            color: #090d16;
             font-weight: 900;
             font-size: 1rem;
             cursor: pointer;
             font-family: inherit;
         }
 
-        /* ==========================================================================
-           CONCEPT 3: Bento Grid Dashboard Pro
-           ========================================================================== */
-        .c3-bento-container {
+        /* Mockup Theme Styles */
+        .mk-wrap { width: 100%; height: 100%; display: flex; flex-direction: column; font-size: 0.78rem; }
+        .mk-nav { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; font-weight: 700; }
+        .mk-links { display: flex; gap: 8px; font-size: 0.68rem; opacity: 0.85; }
+        .mobile-view .mk-links { display: none; }
+        .mk-hero { padding: 14px; text-align: center; }
+        .mk-hero h4 { margin: 0 0 5px; font-size: 1rem; }
+        .mk-hero p { margin: 0 auto 10px; max-width: 88%; opacity: 0.85; font-size: 0.74rem; }
+        .mk-btn { display: inline-block; padding: 5px 12px; border-radius: 999px; font-weight: 800; font-size: 0.7rem; }
+        .mk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px 12px 14px; margin-top: auto; }
+        .mobile-view .mk-grid { grid-template-columns: 1fr; }
+        .mk-box { border-radius: 9px; padding: 8px; text-align: center; }
+
+        /* ================= VIEW 2: VISUAL SUN DASHBOARD (SINGLE SCREEN) ================= */
+        .dashboard-grid {
             display: grid;
-            grid-template-columns: 340px 1fr;
-            gap: 20px;
-            max-width: 1020px;
-            margin: 0 auto;
+            grid-template-columns: 1.38fr 0.82fr;
+            gap: 18px;
+            align-items: stretch;
         }
 
-        @media (max-width: 900px) {
-            .c3-bento-container { grid-template-columns: 1fr; }
-        }
-
-        .c3-controls-card {
-            background: rgba(13, 17, 27, 0.95);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 20px;
-            padding: 24px;
-        }
-
-        .c3-bento-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 14px;
-        }
-
-        .c3-tile {
-            background: rgba(13, 17, 27, 0.95);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 18px;
-            padding: 20px;
-            position: relative;
-            overflow: hidden;
+        .sun-studio-card {
+            background: radial-gradient(circle at 50% 45%, rgba(28, 41, 70, 0.92), rgba(8, 12, 22, 0.97));
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: 22px;
+            padding: 16px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
         }
 
-        .c3-tile.hero {
-            grid-column: span 2;
-            background: linear-gradient(135deg, rgba(0, 255, 136, 0.08), rgba(13, 17, 27, 0.95));
-            border-color: rgba(0, 255, 136, 0.35);
+        .platform-hub-pills {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .hub-pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 8px 6px;
+            color: #cbd5e1;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.18s ease;
+        }
+        .hub-pill.active {
+            background: linear-gradient(150deg, rgba(56, 189, 248, 0.24), rgba(99, 102, 241, 0.2));
+            border-color: var(--cyan);
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(56, 189, 248, 0.22);
+        }
+        .hub-pill span { display: block; font-size: 1.1rem; margin-bottom: 2px; }
+
+        /* Glowing Orbital Sun */
+        .sun-orbit-stage {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
         }
 
-        .c3-tile-lbl {
-            font-size: 0.85rem;
-            color: #94a3b8;
-            font-weight: 600;
+        .orbit-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px dashed rgba(56, 189, 248, 0.22);
+            pointer-events: none;
+        }
+        .orbit-ring.r1 { width: 230px; height: 230px; }
+        .orbit-ring.r2 { width: 340px; height: 340px; border-color: rgba(255, 215, 0, 0.16); }
+
+        .sun-rays-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        @keyframes pulseSun {
+            0%, 100% { box-shadow: 0 0 28px rgba(255, 215, 0, 0.42), 0 0 60px rgba(245, 158, 11, 0.2); }
+            50% { box-shadow: 0 0 42px rgba(255, 215, 0, 0.65), 0 0 85px rgba(245, 158, 11, 0.35); }
+        }
+
+        .sun-core {
+            position: relative;
+            z-index: 4;
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #fff3b0, #ffd700 45%, #f59e0b 100%);
+            color: #090d16;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            font-weight: 900;
+            animation: pulseSun 3.2s ease-in-out infinite;
+        }
+        .sun-core-icon { font-size: 1.7rem; line-height: 1; margin-bottom: 4px; }
+        .sun-core-title { font-size: 0.92rem; line-height: 1.15; }
+        .sun-core-sub { font-size: 0.68rem; font-weight: 700; opacity: 0.85; margin-top: 2px; }
+
+        /* Visual Planet Nodes */
+        .planet-node {
+            position: absolute;
+            z-index: 5;
+            width: 196px;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 16px;
+            padding: 9px 11px;
+            color: #fff;
+            cursor: pointer;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: right;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .planet-node:hover {
+            transform: scale(1.04);
+            border-color: var(--cyan);
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.22);
+        }
+        .planet-node.added {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(15, 23, 42, 0.96));
+            border-color: var(--emerald);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25);
+        }
+        .planet-badge-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: rgba(56, 189, 248, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .planet-node.added .planet-badge-icon {
+            background: rgba(16, 185, 129, 0.25);
+        }
+        .planet-title { font-weight: 800; font-size: 0.84rem; display: block; line-height: 1.2; }
+        .planet-why { font-size: 0.72rem; color: #7dd3fc; display: block; margin-top: 2px; }
+        .planet-price { font-size: 0.74rem; font-weight: 800; color: var(--gold); display: inline-block; margin-top: 2px; }
+        .planet-check {
+            margin-right: auto;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            flex-shrink: 0;
+        }
+        .planet-node.added .planet-check {
+            background: var(--emerald);
+            border-color: var(--emerald);
+            color: #060810;
+            font-weight: 900;
+        }
+
+        .p-pos-0 { top: 14px; right: 16px; }
+        .p-pos-1 { top: 14px; left: 16px; }
+        .p-pos-2 { bottom: 14px; right: 16px; }
+        .p-pos-3 { bottom: 14px; left: 16px; }
+
+        /* Visual Explain Strip under Sun */
+        .visual-explain-strip {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .visual-explain-text {
+            font-size: 0.86rem;
+            color: #e2e8f0;
             display: flex;
             align-items: center;
             gap: 8px;
-            margin-bottom: 8px;
         }
-
-        .c3-tile-val {
-            font-size: 1.6rem;
-            font-weight: 900;
-            color: #fff;
+        .campaign-mini-switch {
+            display: inline-flex;
+            gap: 6px;
+            align-items: center;
         }
-
-        .c3-tile-sub {
-            font-size: 0.8rem;
-            color: #64748b;
-            margin-top: 6px;
-        }
-
-        /* ==========================================================================
-           CONCEPT 4: Quick Target Dial & Compare Slider
-           ========================================================================== */
-        .c4-container {
-            max-width: 820px;
-            margin: 0 auto;
-            background: rgba(13, 17, 27, 0.95);
-            border: 1px solid rgba(255, 215, 0, 0.3);
-            border-radius: 24px;
-            padding: 32px;
-        }
-
-        .c4-stages-row {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            margin-bottom: 26px;
-        }
-
-        @media (max-width: 650px) {
-            .c4-stages-row { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        .c4-stage-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            padding: 14px 10px;
-            text-align: center;
+        .camp-mini-btn {
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+            border-radius: 999px;
+            padding: 5px 10px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            font-family: inherit;
             cursor: pointer;
-            transition: all 0.2s;
         }
-
-        .c4-stage-card:hover { border-color: var(--gold); }
-
-        .c4-stage-card.active {
-            background: rgba(255, 215, 0, 0.1);
-            border-color: var(--gold);
-            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
-        }
-
-        .c4-stage-name {
-            font-size: 0.88rem;
-            font-weight: 800;
+        .camp-mini-btn.active {
+            background: rgba(16, 185, 129, 0.22);
+            border-color: var(--emerald);
             color: #fff;
+        }
+
+        /* Right Side: Compact Quote + Tags + ROI */
+        .quote-panel {
+            background: linear-gradient(170deg, rgba(20, 28, 48, 0.96), rgba(10, 14, 24, 0.98));
+            border: 1px solid rgba(255, 215, 0, 0.32);
+            border-radius: 22px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .chosen-tags-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            min-height: 34px;
+        }
+        .chosen-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #e0f2fe;
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+        .chosen-tag button {
+            background: none;
+            border: none;
+            color: #7dd3fc;
+            cursor: pointer;
+            font-weight: 900;
+            padding: 0;
+            font-size: 0.85rem;
+        }
+
+        .promo-nudge-box {
+            display: none;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            border-radius: 12px;
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .promo-nudge-box.show { display: flex; }
+        .promo-nudge-btn {
+            background: var(--emerald);
+            color: #060810;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-weight: 900;
+            font-family: inherit;
+            cursor: pointer;
+            font-size: 0.76rem;
+            white-space: nowrap;
+        }
+
+        .roi-mini-box {
+            background: rgba(255, 215, 0, 0.06);
+            border: 1px solid rgba(255, 215, 0, 0.24);
+            border-radius: 14px;
+            padding: 10px 12px;
+        }
+        .roi-mini-title {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+        .roi-slider-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #cbd5e1;
             margin-bottom: 2px;
         }
-
-        .c4-stage-leads {
-            font-size: 0.8rem;
-            color: var(--gold);
-            font-weight: 700;
-        }
-
-        .c4-compare-table {
+        .roi-range {
             width: 100%;
-            border-collapse: collapse;
-            margin: 22px 0;
-            background: rgba(255, 255, 255, 0.02);
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            accent-color: var(--cyan);
+            height: 6px;
+            margin-bottom: 6px;
         }
 
-        .c4-compare-table th,
-        .c4-compare-table td {
-            padding: 12px 16px;
-            text-align: right;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            font-size: 0.9rem;
+        .totals-strip {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
         }
-
-        .c4-compare-table th {
+        .total-pill {
             background: rgba(255, 255, 255, 0.04);
-            color: #94a3b8;
-            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 8px 10px;
+            text-align: center;
         }
+        .total-pill span { display: block; font-size: 0.74rem; color: var(--muted-text); }
+        .total-pill strong { font-size: 1.05rem; color: #fff; }
 
-        .c4-compare-table tr:hover {
-            background: rgba(255, 215, 0, 0.04);
+        .roi-return-banner {
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.38);
+            border-radius: 12px;
+            padding: 9px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
+        .roi-return-banner span { font-size: 0.8rem; color: #a7f3d0; }
+        .roi-return-banner strong { font-size: 1.25rem; color: #34d399; font-weight: 900; }
 
-        .c4-compare-table tr.best {
-            background: rgba(0, 255, 136, 0.06);
-            font-weight: 700;
-        }
-
-        .c4-badge-rec {
-            background: var(--gold);
-            color: #000;
-            font-size: 0.72rem;
+        .btn-whatsapp-warm {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            color: #ffffff;
             font-weight: 900;
-            padding: 2px 8px;
-            border-radius: 10px;
-            margin-right: 6px;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        @media (max-width: 1024px) {
+            .quality-stage, .dashboard-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 720px) {
+            .quality-compact-bar, .platform-hub-pills { grid-template-columns: repeat(2, 1fr); }
+            .q-tab:last-child, .hub-pill:last-child { grid-column: span 2; }
+            .sun-orbit-stage {
+                height: auto;
+                flex-direction: column;
+                gap: 10px;
+                padding: 10px 0;
+            }
+            .orbit-ring, .sun-rays-svg { display: none; }
+            .planet-node { position: static; width: 100%; }
         }
     </style>
-<style id="gor-a11y-focus">
-  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
-    outline: 3px solid #38bdf8 !important;
-    outline-offset: 2px !important;
-  }
-  .gor-skip-link {
-    position: absolute; top: -120px; right: 16px; z-index: 100000;
-    background: #0f172a; color: #ffffff !important; padding: 10px 16px;
-    border-radius: 6px; font-weight: 700; text-decoration: none;
-  }
-  .gor-skip-link:focus { top: 12px; }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
-  }
-</style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "דף הבית", "item": "https://www.gormarketing.com/" },
-    { "@type": "ListItem", "position": 2, "name": "מחשבוני GOR MARKETING — השוואת 4 דוגמאות עיצוב ופריסה", "item": "https://www.gormarketing.com/calculator-showcase.html" }
-  ]
-}
-</script>
-    <link rel="stylesheet" href="assets/gor-pro-theme.css?v=20261220_08">
 </head>
 <body>
-<main id="main-content" tabindex="-1">
-    <!-- Ambient Dynamic Background Lighting -->
-    <div class="cursor-spotlight" aria-hidden="true"></div>
+<a href="#main-content" class="gor-skip-link">דלג לתוכן המרכזי</a>
 
-    <div class="showcase-header">
-        <h1 class="showcase-title">מחשבוני GOR MARKETING — 4 דוגמאות עיצוב ופריסה</h1>
-<figure class="gor-ue5-visual" style="margin: 24px auto; max-width: 1100px; text-align: center;">
-  <img src="assets/pro/win7_roi.jpg" alt="מחשבוני ROI וצמיחה עסקית מבוססי דאטה – GOR MARKETING" width="1344" height="756" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,0.45);border:1px solid rgba(56,189,248,0.22);aspect-ratio:16/9;object-fit:cover;" />
-</figure>
-        <p class="showcase-desc">בחר באחת מ-4 הדוגמאות שלהלן כדי לבחון בזמן אמת את הנראות, המבנה, הפריסה וחוויית המשתמש:</p>
+<main id="main-content" tabindex="-1" class="studio-shell">
+    <!-- Zero-API Pre-recorded Bot Guide Speech (Always at Top) -->
+    <div class="guide-banner" id="guide-banner" role="region" aria-label="הסבר פתיחה">
+        <div class="guide-avatar" aria-hidden="true">🤖</div>
+        <div class="guide-speech" id="guide-speech-box">
+            <strong>שלום! ברוכים הבאים לפלטפורמת ה-ROI שפיתחנו עבורכם ב-GOR MARKETING:</strong>
+            כאן תראו בשקיפות מה העלות, מה קשור למה, ואיך עובד גם <strong>רגנרטור הלידים (אפליקציית Win)</strong> שמזכה אתכם ב-<strong>₪100 קיזוז נקי</strong> על ליד שהחזרתם ונסגר אצל אחר. לחצו על ״הפעל הסבר״ לסיור מלא.
+        </div>
+        <div class="guide-actions">
+            <button type="button" class="guide-voice-btn" id="guide-voice-btn" onclick="speakPreRecordedGuide()">
+                🔊 הפעל הסבר (ללא טוקנים)
+            </button>
+            <button type="button" class="guide-voice-btn" id="guide-mute-btn" onclick="muteGuideBot()" style="border-color:rgba(255,255,255,0.25); background:rgba(255,255,255,0.06); color:#cbd5e1;">
+                🔇 השתק בוט
+            </button>
+            <button type="button" class="guide-close-btn" aria-label="סגור הסבר" onclick="toggleGuide(false)">×</button>
+        </div>
     </div>
 
-    <!-- Concept Switcher Bar -->
-    <div class="concept-nav-bar" role="tablist">
-        <button class="concept-btn active" onclick="switchConcept(1)">
-            <i class="fas fa-gem"></i> דוגמה 1: מינימליסטי יוקרתי
+    <!-- Compact Header Bar -->
+    <header class="studio-topbar">
+        <div class="studio-brand">
+            <h1>GOR MARKETING — בחירת מערכת ובניית חבילה</h1>
+        </div>
+        <div class="studio-mode-tabs" role="tablist">
+            <button type="button" class="mode-tab active" id="tab-btn-sun" onclick="switchStudioTab('sun')">
+                <i class="fas fa-sun"></i> 1. שמש המוצרים
+            </button>
+            <button type="button" class="mode-tab" id="tab-btn-packages" onclick="switchStudioTab('packages')">
+                <i class="fas fa-box-open"></i> 2. חבילות מוכנות
+            </button>
+            <button type="button" class="mode-tab" id="tab-btn-quality" onclick="switchStudioTab('quality')">
+                <i class="fas fa-eye"></i> 3. איכות האתר (מוקאפ)
+            </button>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button type="button" class="pkg-shortcut" onclick="toggleGuide(true)" style="cursor:pointer;">
+                <i class="fas fa-robot"></i> מדריך המערכת
+            </button>
+            <button type="button" class="pkg-shortcut" onclick="openKowalskiOnDemand()" style="cursor:pointer; border-color:rgba(16,185,129,0.45); background:rgba(16,185,129,0.12); color:#6ee7b7;">
+                <i class="fas fa-comments"></i> דבר עם קובלסקי
+            </button>
+        </div>
+    </header>
+
+    <!-- Beautiful Top Platform Icons Bar -->
+    <nav class="platform-top-icons" aria-label="בחירת פלטפורמה">
+        <button type="button" class="pt-icon-btn active" data-hub="youtube" onclick="pickTopPlatform('youtube')">
+            <span class="pt-icon-circle" style="background:rgba(239,68,68,0.18); color:#f87171;"><i class="fab fa-youtube"></i></span>
+            <span class="pt-icon-name">יוטיוב ווידאו</span>
+            <span class="pt-icon-sub">צילום, עריכה וסאונד</span>
         </button>
-        <button class="concept-btn" onclick="switchConcept(2)">
-            <i class="fas fa-list-check"></i> דוגמה 2: אשף שלבים מודרך (Wizard)
+        <button type="button" class="pt-icon-btn" data-hub="google" onclick="pickTopPlatform('google')">
+            <span class="pt-icon-circle" style="background:rgba(56,189,248,0.18); color:#38bdf8;"><i class="fab fa-google"></i></span>
+            <span class="pt-icon-name">גוגל ומפות</span>
+            <span class="pt-icon-sub">SEO, GMB וקמפיינים</span>
         </button>
-        <button class="concept-btn" onclick="switchConcept(3)">
-            <i class="fas fa-cubes"></i> דוגמה 3: דשבורד בנטו חכם (Bento Pro)
+        <button type="button" class="pt-icon-btn" data-hub="meta" onclick="pickTopPlatform('meta')">
+            <span class="pt-icon-circle" style="background:rgba(236,72,153,0.18); color:#f472b6;"><i class="fab fa-instagram"></i></span>
+            <span class="pt-icon-name">מטא (FB / IG)</span>
+            <span class="pt-icon-sub">תוכן, מודעות ולידים</span>
         </button>
-        <button class="concept-btn" onclick="switchConcept(4)">
-            <i class="fas fa-sliders"></i> דוגמה 4: חוגת צמיחה והשוואת ערוצים
+        <button type="button" class="pt-icon-btn" data-hub="site" onclick="pickTopPlatform('site')">
+            <span class="pt-icon-circle" style="background:rgba(255,215,0,0.18); color:#ffd700;"><i class="fas fa-globe"></i></span>
+            <span class="pt-icon-name">בניית אתר</span>
+            <span class="pt-icon-sub">אחסון, דומיין ותחזוקה</span>
         </button>
-    </div>
+        <button type="button" class="pt-icon-btn" data-hub="ai" onclick="pickTopPlatform('ai')">
+            <span class="pt-icon-circle" style="background:rgba(16,185,129,0.18); color:#34d399;"><i class="fas fa-brain"></i></span>
+            <span class="pt-icon-name">AI, ניהול ו-CRM</span>
+            <span class="pt-icon-sub">בוטים וניהול מרחוק</span>
+        </button>
+    </nav>
 
-    <!-- ==========================================================================
-         VIEW 1: Minimalist Executive Card
-         ========================================================================== -->
-    <div class="concept-view active" id="view-concept-1">
-        <div class="concept-info-banner">
-            <div>
-                <div class="concept-info-title"><i class="fas fa-gem"></i> דוגמה 1: כרטיס מנהלים מינימליסטי (Minimalist Executive Card)</div>
-                <div style="font-size: 0.88rem; color: #94a3b8; margin-top: 4px;">כרטיס יוקרתי וממוקד בסגנון Apple / Linear. אפס עומס, פריסה קומפקטית והבנה מיידית תוך 3 שניות.</div>
-            </div>
-            <div class="concept-info-tags">
-                <span class="tag-pill">קומפקטי ומהיר</span>
-                <span class="tag-pill">חוויית מובייל מושלמת</span>
-                <span class="tag-pill">ללא כפתורים מיותרים</span>
-            </div>
-        </div>
+    <!-- PANEL 1 (DEFAULT): VISUAL SUN DASHBOARD -->
+    <section class="view-panel active" id="panel-sun" aria-label="שמש המוצרים והצעת המחיר">
+        <div class="dashboard-grid">
+            <div class="sun-studio-card">
+                <div class="sun-orbit-stage">
+                    <div class="orbit-ring r1" aria-hidden="true"></div>
+                    <div class="orbit-ring r2" aria-hidden="true"></div>
+                    <svg class="sun-rays-svg" viewBox="0 0 800 360" preserveAspectRatio="none" aria-hidden="true">
+                        <line x1="400" y1="180" x2="660" y2="55" stroke="rgba(56,189,248,0.5)" stroke-width="2" stroke-dasharray="6 5"/>
+                        <line x1="400" y1="180" x2="140" y2="55" stroke="rgba(56,189,248,0.5)" stroke-width="2" stroke-dasharray="6 5"/>
+                        <line x1="400" y1="180" x2="660" y2="305" stroke="rgba(56,189,248,0.5)" stroke-width="2" stroke-dasharray="6 5"/>
+                        <line x1="400" y1="180" x2="140" y2="305" stroke="rgba(56,189,248,0.5)" stroke-width="2" stroke-dasharray="6 5"/>
+                    </svg>
 
-        <div class="c1-card">
-            <div class="c1-header">
-                <div class="c1-title">מחשבון יעד ותקציב שיווק</div>
-                <div class="c1-sub">הגדר יעד חודשי וקבל צפי תקציב, מחזור ורווח ריאליים</div>
-            </div>
-
-            <!-- Segmented Top Channels -->
-            <div class="c1-channel-pills">
-                <button type="button" class="c1-ch-btn active" onclick="c1SetChannel('omnichannel', this)">מערך 360° משולב</button>
-                <button type="button" class="c1-ch-btn" onclick="c1SetChannel('google_ads', this)">גוגל ממומן</button>
-                <button type="button" class="c1-ch-btn" onclick="c1SetChannel('meta_ads', this)">מטא (FB/IG)</button>
-                <button type="button" class="c1-ch-btn" onclick="c1SetChannel('google_seo', this)">קידום אורגני SEO</button>
-            </div>
-
-            <!-- Input 1: Leads Goal -->
-            <div class="c1-input-group">
-                <div class="c1-label-row">
-                    <span class="c1-label"><i class="fas fa-bullseye" style="color: var(--emerald);"></i> יעד פניות/לידים בחודש:</span>
-                    <span class="c1-val-badge" id="c1-leads-val">100 לידים</span>
+                    <div class="sun-core" id="sun-core"></div>
+                    <div id="sun-planets"></div>
                 </div>
-                <input type="range" class="c1-range" id="c1-leads-slider" min="10" max="500" step="5" value="100" oninput="c1Calculate()" aria-label="כמות לידים חודשית">
-            </div>
 
-            <!-- Input 2: Deal Value -->
-            <div class="c1-input-group">
-                <div class="c1-label-row">
-                    <span class="c1-label"><i class="fas fa-tag" style="color: var(--gold);"></i> שווי ממוצע לעסקה סגורה:</span>
-                    <span class="c1-val-badge" id="c1-deal-val">₪6,000</span>
-                </div>
-                <input type="range" class="c1-range" id="c1-deal-slider" min="1000" max="30000" step="500" value="6000" oninput="c1Calculate()" aria-label="שווי עסקה ממוצע בשקלים">
-            </div>
-
-            <!-- Results Summary Grid -->
-            <div class="c1-results-grid">
-                <div class="c1-res-tile highlight">
-                    <div class="c1-res-lbl">תקציב חודשי נדרש</div>
-                    <div class="c1-res-val emerald" id="c1-res-budget">₪7,200</div>
-                </div>
-                <div class="c1-res-tile">
-                    <div class="c1-res-lbl">צפי מחזור הכנסות</div>
-                    <div class="c1-res-val" id="c1-res-revenue">₪78,000</div>
-                </div>
-                <div class="c1-res-tile">
-                    <div class="c1-res-lbl">צפי תרומה לרווח</div>
-                    <div class="c1-res-val gold" id="c1-res-profit">₪31,800</div>
+                <!-- Parallel Bot Explanation Inside Sun -->
+                <div class="visual-explain-strip">
+                    <div class="visual-explain-text" id="visual-explain-text">
+                        <span style="font-size:1.15rem;">🤖</span>
+                        <span id="sun-bot-explain">בחרו מוצר מסביב לשמש כדי לראות מה הוא עושה ולצרף אותו להצעה.</span>
+                    </div>
+                    <div class="campaign-mini-switch" id="campaign-mini-switch" style="display:none;">
+                        <span style="font-size:0.76rem; color:var(--muted-text);">ניהול קמפיין:</span>
+                        <button type="button" class="camp-mini-btn active" id="cm-managed" onclick="setCampaignMode('managed')">20% ניהול שלנו</button>
+                        <button type="button" class="camp-mini-btn" id="cm-self" onclick="setCampaignMode('self')">הדלקה/כיבוי עצמי</button>
+                    </div>
                 </div>
             </div>
 
-            <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 10px 16px; border-radius: 12px; margin-bottom: 20px; font-size: 0.85rem; color: #94a3b8;">
-                <span><i class="fas fa-chart-line" style="color: var(--emerald);"></i> תשואה על השקעה (ROAS): <strong id="c1-res-roas" style="color:#fff;">1,083%</strong></span>
-                <span><i class="fas fa-handshake" style="color: var(--gold);"></i> צפי סגירות: <strong id="c1-res-deals" style="color:#fff;">13 עסקאות (13%)</strong></span>
-            </div>
-
-            <a href="https://wa.me/972525155598" target="_blank" class="c1-cta-btn" id="c1-cta" rel="noopener noreferrer">
-                <i class="fab fa-whatsapp" style="font-size: 1.3rem;"></i> קבל תוכנית פעולה לערוץ זה בוואטסאפ
-            </a>
-        </div>
-    </div>
-
-    <!-- ==========================================================================
-         VIEW 2: Step-by-Step Interactive Wizard
-         ========================================================================== */
-    -->
-    <div class="concept-view" id="view-concept-2">
-        <div class="concept-info-banner">
-            <div>
-                <div class="concept-info-title"><i class="fas fa-list-check"></i> דוגמה 2: אשף שלבים מודרך (Step-by-Step Interactive Wizard)</div>
-                <div style="font-size: 0.88rem; color: #94a3b8; margin-top: 4px;">חוויית שאלון מודרך (בסגנון Typeform / Fintech). מציג שאלה אחת בכל שלב ומספק תוצאה מותאמת אישית ללא כל עומס.</div>
-            </div>
-            <div class="concept-info-tags">
-                <span class="tag-pill">המרה מקסימלית</span>
-                <span class="tag-pill">הדרגתי וידידותי</span>
-                <span class="tag-pill">אפס בלבול</span>
-            </div>
-        </div>
-
-        <div class="c2-wizard-card">
-            <!-- Progress Bar -->
-            <div class="c2-progress-bar">
-                <div class="c2-step-seg done" id="c2-seg-1"></div>
-                <div class="c2-step-seg" id="c2-seg-2"></div>
-                <div class="c2-step-seg" id="c2-seg-3"></div>
-                <div class="c2-step-seg" id="c2-seg-4"></div>
-            </div>
-
-            <!-- Step 1: Leads Goal -->
-            <div class="c2-step-view active" id="c2-step-1">
-                <div class="c2-step-header">
-                    <div class="c2-step-num">שלב 1 מתוך 3</div>
-                    <div class="c2-step-title">כמה פניות / לידים תרצה לקבל בחודש?</div>
-                </div>
-                <div class="c2-chip-grid">
-                    <div class="c2-chip-btn" onclick="c2SelectLeads(25, this)">
-                        <div class="c2-chip-val">25 לידים</div>
-                        <div class="c2-chip-desc">הזנקה ראשונית לעסק קטן</div>
+            <!-- Side Panel: Tags, Promo Tip, ROI & WhatsApp -->
+            <aside class="quote-panel" aria-label="סיכום הצעה ו-ROI">
+                <div>
+                    <div style="font-size:0.86rem; font-weight:800; color:#fff; margin-bottom:6px;">
+                        <i class="fas fa-tags" style="color:var(--cyan); margin-left:5px;"></i> מה בחרתם להצעה:
                     </div>
-                    <div class="c2-chip-btn" onclick="c2SelectLeads(50, this)">
-                        <div class="c2-chip-val">50 לידים</div>
-                        <div class="c2-chip-desc">צמיחה יציבה וזרימה שוטפת</div>
-                    </div>
-                    <div class="c2-chip-btn selected" onclick="c2SelectLeads(100, this)">
-                        <div class="c2-chip-val">100 לידים</div>
-                        <div class="c2-chip-desc">שליטה ענפית ונפח מסיבי</div>
-                    </div>
-                    <div class="c2-chip-btn" onclick="c2SelectLeads(250, this)">
-                        <div class="c2-chip-val">250 לידים</div>
-                        <div class="c2-chip-desc">Scale מואץ למותגים מובילים</div>
-                    </div>
-                </div>
-                <div class="c2-nav-actions">
-                    <button type="button" class="c2-btn-next" onclick="c2GoToStep(2)">המשך לשלב הבא ←</button>
-                </div>
-            </div>
-
-            <!-- Step 2: Deal Value -->
-            <div class="c2-step-view" id="c2-step-2">
-                <div class="c2-step-header">
-                    <div class="c2-step-num">שלב 2 מתוך 3</div>
-                    <div class="c2-step-title">מהו השווי הממוצע של עסקה אצלך?</div>
-                </div>
-                <div class="c2-chip-grid">
-                    <div class="c2-chip-btn" onclick="c2SelectDeal(1500, this)">
-                        <div class="c2-chip-val">₪1,500</div>
-                        <div class="c2-chip-desc">שירות שוטף / מוצר בסיסי</div>
-                    </div>
-                    <div class="c2-chip-btn" onclick="c2SelectDeal(3000, this)">
-                        <div class="c2-chip-val">₪3,000</div>
-                        <div class="c2-chip-desc">שירות מקצועי ממוצע</div>
-                    </div>
-                    <div class="c2-chip-btn selected" onclick="c2SelectDeal(6000, this)">
-                        <div class="c2-chip-val">₪6,000</div>
-                        <div class="c2-chip-desc">פרויקט / עסקת שירות בינונית</div>
-                    </div>
-                    <div class="c2-chip-btn" onclick="c2SelectDeal(15000, this)">
-                        <div class="c2-chip-val">₪15,000+</div>
-                        <div class="c2-chip-desc">עסקת פרימיום / High Ticket</div>
-                    </div>
-                </div>
-                <div class="c2-nav-actions">
-                    <button type="button" class="c2-btn-back" onclick="c2GoToStep(1)">→ חזור</button>
-                    <button type="button" class="c2-btn-next" onclick="c2GoToStep(3)">המשך לשלב הבא ←</button>
-                </div>
-            </div>
-
-            <!-- Step 3: Channel Select -->
-            <div class="c2-step-view" id="c2-step-3">
-                <div class="c2-step-header">
-                    <div class="c2-step-num">שלב 3 מתוך 3</div>
-                    <div class="c2-step-title">בחר את ערוץ השיווק המועדף עליך:</div>
-                </div>
-                <div class="c2-chip-grid">
-                    <div class="c2-chip-btn selected" onclick="c2SelectChannel('omnichannel', this)">
-                        <div class="c2-chip-val" style="color: var(--emerald); font-size: 1.1rem;"><i class="fas fa-cubes"></i> מערך 360° משולב</div>
-                        <div class="c2-chip-desc">גוגל + מטא + סוכני AI (מומלץ)</div>
-                    </div>
-                    <div class="c2-chip-btn" onclick="c2SelectChannel('google_ads', this)">
-                        <div class="c2-chip-val" style="color: #ea4335; font-size: 1.1rem;"><i class="fab fa-google"></i> גוגל ממומן</div>
-                        <div class="c2-chip-desc">לקוחות שמחפשים לקנות עכשיו</div>
-                    </div>
-                    <div class="c2-chip-btn" onclick="c2SelectChannel('meta_ads', this)">
-                        <div class="c2-chip-val" style="color: #0081fb; font-size: 1.1rem;"><i class="fab fa-facebook"></i> מטא (פייסבוק/אינסטגרם)</div>
-                        <div class="c2-chip-desc">חשיפה רחבה וטירגוט מדויק</div>
-                    </div>
-                    <div class="c2-chip-btn" onclick="c2SelectChannel('google_seo', this)">
-                        <div class="c2-chip-val" style="color: #34a853; font-size: 1.1rem;"><i class="fas fa-magnifying-glass-chart"></i> קידום אורגני SEO</div>
-                        <div class="c2-chip-desc">נכס מניב ללא תשלום לקליק</div>
-                    </div>
-                </div>
-                <div class="c2-nav-actions">
-                    <button type="button" class="c2-btn-back" onclick="c2GoToStep(2)">→ חזור</button>
-                    <button type="button" class="c2-btn-next" style="background: linear-gradient(135deg, #00ff88, #059669);" onclick="c2GoToStep(4)">חשב תחזית מלאה ✨</button>
-                </div>
-            </div>
-
-            <!-- Step 4: Results Reveal -->
-            <div class="c2-step-view" id="c2-step-4">
-                <div class="c2-step-header">
-                    <div class="c2-step-num" style="color: var(--emerald);">התחזית המותאמת שלך מוכנה!</div>
-                    <div class="c2-step-title" id="c2-summary-title">יעד 100 לידים במערך 360°</div>
+                    <div class="chosen-tags-wrap" id="chosen-tags-wrap"></div>
                 </div>
 
-                <div style="background: rgba(0, 255, 136, 0.08); border: 1px solid rgba(0, 255, 136, 0.3); border-radius: 18px; padding: 20px; text-align: center; margin-bottom: 20px;">
-                    <div style="font-size: 0.88rem; color: #94a3b8; margin-bottom: 4px;">תקציב פרסום חודשי נדרש:</div>
-                    <div style="font-size: 2rem; font-weight: 900; color: var(--emerald);" id="c2-res-budget">₪7,200</div>
-                    <div style="font-size: 0.82rem; color: #cbd5e1; margin-top: 4px;" id="c2-res-cpl">עלות משוערת: ₪72 לפנייה</div>
+                <div class="promo-nudge-box" id="promo-nudge-box">
+                    <span>💡 אפשר לארוז ב<strong>מעטפת 360°</strong> (SEO+GMB+יוטיוב+אתר) ב-₪3,200/ח׳!</span>
+                    <button type="button" class="promo-nudge-btn" onclick="applyPromoBundle()">ארוז למבצע</button>
                 </div>
 
-                <div class="c1-results-grid" style="margin-bottom: 20px;">
-                    <div class="c1-res-tile">
-                        <div class="c1-res-lbl">צפי עסקאות</div>
-                        <div class="c1-res-val gold" id="c2-res-deals">13 עסקאות</div>
+                <div class="roi-mini-box">
+                    <div class="roi-mini-title"><i class="fas fa-lightbulb"></i> מה זה ROI? כמה שמים מול כמה חוזר:</div>
+                    <div class="roi-slider-line">
+                        <label for="goal-clients">לקוחות חדשים בחודש</label>
+                        <strong id="goal-clients-val" style="color:var(--cyan);">12 לקוחות</strong>
                     </div>
-                    <div class="c1-res-tile">
-                        <div class="c1-res-lbl">מחזור צפוי</div>
-                        <div class="c1-res-val" id="c2-res-rev">₪78,000</div>
+                    <input type="range" id="goal-clients" class="roi-range" min="3" max="50" step="1" value="12" oninput="recalcQuote()">
+                    <div class="roi-slider-line">
+                        <label for="goal-value">שווי לקוח ממוצע</label>
+                        <strong id="goal-value-val" style="color:var(--cyan);">₪1,500</strong>
                     </div>
-                    <div class="c1-res-tile">
-                        <div class="c1-res-lbl">תשואת ROAS</div>
-                        <div class="c1-res-val emerald" id="c2-res-roas">1,083%</div>
+                    <input type="range" id="goal-value" class="roi-range" min="300" max="15000" step="100" value="1500" oninput="recalcQuote()">
+                </div>
+
+                <div class="totals-strip">
+                    <div class="total-pill">
+                        <span>הקמה חד-פעמית</span>
+                        <strong id="sum-onetime">₪0</strong>
+                    </div>
+                    <div class="total-pill">
+                        <span>ליווי חודשי</span>
+                        <strong id="sum-monthly">₪0</strong>
                     </div>
                 </div>
 
-                <div class="c2-nav-actions">
-                    <button type="button" class="c2-btn-back" onclick="c2GoToStep(1)">⟲ התחל מחדש</button>
-                    <a href="https://wa.me/972525155598" target="_blank" class="c2-btn-next" style="display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; background: linear-gradient(135deg, #00ff88, #059669);" id="c2-cta" rel="noopener noreferrer">
-                        <i class="fab fa-whatsapp"></i> קבל תוכנית עבודה בוואטסאפ
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==========================================================================
-         VIEW 3: Bento Grid Dashboard Pro
-         ========================================================================== -->
-    <div class="concept-view" id="view-concept-3">
-        <div class="concept-info-banner">
-            <div>
-                <div class="concept-info-title"><i class="fas fa-cubes"></i> דוגמה 3: דשבורד בנטו מודולרי (Bento Grid Dashboard Pro)</div>
-                <div style="font-size: 0.88rem; color: #94a3b8; margin-top: 4px;">עיצוב Bento מודרני בסגנון Vercel / Raycast. חלוקה מודולרית לכרטיסים מוארים עם היררכיה חזותית מושלמת.</div>
-            </div>
-            <div class="concept-info-tags">
-                <span class="tag-pill">תצוגת דשבורד יוקרתית</span>
-                <span class="tag-pill">חלוקה לנושאים</span>
-                <span class="tag-pill">אינדיקטורים חיים</span>
-            </div>
-        </div>
-
-        <div class="c3-bento-container">
-            <!-- Left Controls -->
-            <div class="c3-controls-card">
-                <div style="font-size: 1.15rem; font-weight: 800; color: #fff; margin-bottom: 18px; display:flex; align-items:center; gap:8px;">
-                    <i class="fas fa-sliders" style="color: var(--cyan);"></i> הגדרות יעד
+                <div class="roi-return-banner">
+                    <span>הכנסה חודשית משוערת:</span>
+                    <strong id="sum-revenue">₪18,000</strong>
                 </div>
 
-                <div style="margin-bottom: 18px;">
-                    <label style="font-size: 0.85rem; color: #94a3b8; display: block; margin-bottom: 6px;">ערוץ שיווק:</label>
-                    <select id="c3-channel-select" onchange="c3Calculate()" style="width: 100%; background: #1e293b; border: 1px solid rgba(255,255,255,0.15); color: #fff; padding: 10px; border-radius: 12px; font-family: inherit; font-size: 0.9rem;" aria-label="בחירת ערוץ שיווק">
-                        <option value="omnichannel">🚀 מערך 360° משולב (Omnichannel)</option>
-                        <option value="google_ads">🎯 גוגל חיפוש וממומן (Google Ads)</option>
-                        <option value="meta_ads">📢 מטא (Facebook & Instagram)</option>
-                        <option value="tiktok_ads">📱 טיקטוק ממומן (TikTok Ads)</option>
-                        <option value="google_seo">📈 קידום אורגני (SEO Top Rank)</option>
-                        <option value="youtube">🎬 פרסום וידאו ביוטיוב</option>
-                    </select>
-                </div>
-
-                <div style="margin-bottom: 18px;">
-                    <div style="display:flex; justify-content:space-between; margin-bottom: 6px;">
-                        <span style="font-size: 0.85rem; color: #94a3b8;">יעד לידים/פניות:</span>
-                        <strong id="c3-leads-disp" style="color: var(--emerald);">100</strong>
-                    </div>
-                    <input type="range" class="c1-range" id="c3-leads-slider" min="10" max="500" step="5" value="100" oninput="c3Calculate()" aria-label="כמות לידים חודשית לערוץ">
-                </div>
-
-                <div style="margin-bottom: 22px;">
-                    <div style="display:flex; justify-content:space-between; margin-bottom: 6px;">
-                        <span style="font-size: 0.85rem; color: #94a3b8;">שווי ממוצע לעסקה:</span>
-                        <strong id="c3-deal-disp" style="color: var(--gold);">₪6,000</strong>
-                    </div>
-                    <input type="range" class="c1-range" id="c3-deal-slider" min="1000" max="30000" step="500" value="6000" oninput="c3Calculate()" aria-label="שווי עסקה ממוצע לערוץ">
-                </div>
-
-                <div style="background: rgba(0, 240, 255, 0.06); border: 1px solid rgba(0, 240, 255, 0.2); border-radius: 12px; padding: 12px; font-size: 0.8rem; color: #cbd5e1; line-height: 1.4;">
-                    <i class="fas fa-robot" style="color: var(--cyan);"></i> כולל מאיץ סוכני AI ו-GOR CRM למענה תוך 60 שניות.
-                </div>
-            </div>
-
-            <!-- Right Bento Matrix -->
-            <div class="c3-bento-grid">
-                <!-- Bento 1: Hero Budget Tile -->
-                <div class="c3-tile hero">
-                    <div>
-                        <div class="c3-tile-lbl"><i class="fas fa-wallet" style="color: var(--emerald);"></i> תקציב פרסום חודשי נדרש להשגת היעד:</div>
-                        <div class="c3-tile-val" style="color: var(--emerald);" id="c3-res-budget">₪7,200</div>
-                    </div>
-                    <div class="c3-tile-sub" id="c3-res-cpl">לפי עלות משוערת של ₪72 לליד בערוץ הנבחר</div>
-                </div>
-
-                <!-- Bento 2: Deals & Sales -->
-                <div class="c3-tile">
-                    <div>
-                        <div class="c3-tile-lbl"><i class="fas fa-handshake" style="color: var(--gold);"></i> עסקאות סגורות</div>
-                        <div class="c3-tile-val" style="color: var(--gold);" id="c3-res-deals">13 עסקאות</div>
-                    </div>
-                    <div class="c3-tile-sub">יחס סגירה משוער של 13%</div>
-                </div>
-
-                <!-- Bento 3: Projected Revenue -->
-                <div class="c3-tile">
-                    <div>
-                        <div class="c3-tile-lbl"><i class="fas fa-chart-line" style="color: var(--cyan);"></i> מחזור הכנסות ברוטו</div>
-                        <div class="c3-tile-val" id="c3-res-rev">₪78,000</div>
-                    </div>
-                    <div class="c3-tile-sub" id="c3-res-roas">תשואת ROAS של 1,083% (פי 10.8)</div>
-                </div>
-
-                <!-- Bento 4: Net Profit Contribution -->
-                <div class="c3-tile">
-                    <div>
-                        <div class="c3-tile-lbl"><i class="fas fa-piggy-bank" style="color: #a855f7;"></i> תרומה לרווח נקי</div>
-                        <div class="c3-tile-val" style="color: #c084fc;" id="c3-res-profit">₪31,800</div>
-                    </div>
-                    <div class="c3-tile-sub">בהנחת 50% רווח גולמי בניכוי שיווק</div>
-                </div>
-
-                <!-- Bento 5: Time Saved & Efficiency -->
-                <div class="c3-tile">
-                    <div>
-                        <div class="c3-tile-lbl"><i class="fas fa-clock" style="color: #f59e0b;"></i> חיסכון זמן עבודה</div>
-                        <div class="c3-tile-val" style="color: #fbbf24;" id="c3-res-time">65 שעות/חודש</div>
-                    </div>
-                    <div class="c3-tile-sub">בזכות אוטומציות וסוכני AI</div>
-                </div>
-
-                <!-- Bento 6: CTA Tile -->
-                <div class="c3-tile hero" style="background: rgba(255,255,255,0.03); border-color: rgba(255,215,0,0.3); padding: 16px;">
-                    <a href="https://wa.me/972525155598" target="_blank" class="c1-cta-btn" id="c3-cta" rel="noopener noreferrer">
-                        <i class="fab fa-whatsapp"></i> קבל תוכנית צמיחה בוואטסאפ
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==========================================================================
-         VIEW 4: Quick Target Dial & Compare Slider
-         ========================================================================== -->
-    <div class="concept-view" id="view-concept-4">
-        <div class="concept-info-banner">
-            <div>
-                <div class="concept-info-title"><i class="fas fa-sliders"></i> דוגמה 4: חוגת צמיחה מהירה והשוואת ערוצים (Growth Dial & Comparison)</div>
-                <div style="font-size: 0.88rem; color: #94a3b8; margin-top: 4px;">בחירה מהירה לפי שלב עסקי (הזנקה / צמיחה / שליטה / Scale) עם השוואה מיידית בטבלה אלגנטית אחת.</div>
-            </div>
-            <div class="concept-info-tags">
-                <span class="tag-pill">השוואה רוחבית</span>
-                <span class="tag-pill">החלטה מהירה</span>
-                <span class="tag-pill">שקיפות ערוצים מלאה</span>
-            </div>
-        </div>
-
-        <div class="c4-container">
-            <div style="text-align: center; margin-bottom: 22px;">
-                <h2 style="font-size: 1.35rem; font-weight: 800; color: #fff; margin-bottom: 4px;">בחר את שלב הצמיחה המבוקש לעסק שלך:</h2>
-                <p style="font-size: 0.9rem; color: #94a3b8; margin: 0;">הקלק על אחד משלבי היעד כדי לראות השוואה בין כל הערוצים:</p>
-            </div>
-
-            <!-- 4 Growth Stage Buttons -->
-            <div class="c4-stages-row">
-                <div class="c4-stage-card" onclick="c4SelectStage(25, this)">
-                    <div class="c4-stage-name">🚀 שלב הזנקה</div>
-                    <div class="c4-stage-leads">25 לידים/חודש</div>
-                </div>
-                <div class="c4-stage-card" onclick="c4SelectStage(50, this)">
-                    <div class="c4-stage-name">📈 צמיחה מואצת</div>
-                    <div class="c4-stage-leads">50 לידים/חודש</div>
-                </div>
-                <div class="c4-stage-card active" onclick="c4SelectStage(100, this)">
-                    <div class="c4-stage-name">👑 שליטה ענפית</div>
-                    <div class="c4-stage-leads">100 לידים/חודש</div>
-                </div>
-                <div class="c4-stage-card" onclick="c4SelectStage(250, this)">
-                    <div class="c4-stage-name">⚡ Scale מסיבי</div>
-                    <div class="c4-stage-leads">250 לידים/חודש</div>
-                </div>
-            </div>
-
-            <!-- Deal Value Slider -->
-            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 16px 20px; margin-bottom: 24px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
-                    <span style="font-size: 0.9rem; font-weight: 700; color: #e2e8f0;">שווי ממוצע לעסקה:</span>
-                    <strong id="c4-deal-disp" style="color: var(--gold); font-size: 1.1rem;">₪6,000</strong>
-                </div>
-                <input type="range" class="c1-range" id="c4-deal-slider" min="1000" max="30000" step="500" value="6000" oninput="c4Calculate()" aria-label="שווי עסקה ממוצע בסימולטור">
-            </div>
-
-            <!-- Comparison Table -->
-            <table class="c4-compare-table">
-                <thead>
-                    <tr>
-                        <th>ערוץ שיווק</th>
-                        <th>תקציב נדרש</th>
-                        <th>צפי עסקאות</th>
-                        <th>מחזור משוער</th>
-                        <th>תשואת ROAS</th>
-                    </tr>
-                </thead>
-                <tbody id="c4-table-body">
-                    <!-- Populated dynamically -->
-                </tbody>
-            </table>
-
-            <div style="text-align: center; margin-top: 24px;">
-                <a href="https://wa.me/972525155598" target="_blank" class="c1-cta-btn" id="c4-cta" rel="noopener noreferrer">
-                    <i class="fab fa-whatsapp"></i> קבל אפיון שיווקי מותאם אישית בוואטסאפ
+                <a id="wa-quote-btn" href="https://wa.me/972525155598" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-warm">
+                    <i class="fab fa-whatsapp" style="font-size:1.2rem;"></i> שלח לי את ההצעה לוואטסאפ
                 </a>
+            </aside>
+        </div>
+    </section>
+
+    <!-- PANEL 2: READY PACKAGES MODE -->
+    <section class="view-panel" id="panel-packages" aria-label="מצב חבילות מוכנות">
+        <div class="visual-explain-strip" style="margin-bottom:12px; border-color:rgba(255,215,0,0.35); background:rgba(255,215,0,0.08);">
+            <div class="visual-explain-text">
+                <i class="fas fa-lightbulb" style="color:var(--gold);"></i>
+                <span><strong>המלצה חמה:</strong> כדאי מאוד לעבור דקה על <button type="button" onclick="switchStudioTab('sun')" style="background:none;border:none;color:var(--cyan);font-weight:800;cursor:pointer;text-decoration:underline;font-family:inherit;padding:0;">שמש המוצרים (הרכבה עצמית)</button> כדי להבין מה קשור למה ואיך להתייעל לפני שיחה עם מומחה שלנו — או לבחור כאן חבילה מוכנה ולסיים מיד.</span>
             </div>
         </div>
-    </div>
 
-    <!-- JavaScript Controller for All 4 Demos -->
-    <script>
-        // Shared Calculation Logic & Benchmarks
-        function getDealMult(deal) {
-            if (deal <= 2000) return 0.70;
-            if (deal <= 4000) return 0.85;
-            if (deal <= 8000) return 1.00;
-            if (deal <= 15000) return 1.30;
-            if (deal <= 30000) return 1.70;
-            return 2.10;
-        }
+        <div class="packages-grid">
+            <article class="pkg-card">
+                <div>
+                    <h3>🛠️ ניהול ותחזוקת אתר</h3>
+                    <div class="pkg-price">₪650 <small>/ חודש</small></div>
+                    <ul class="pkg-ul">
+                        <li><i class="fas fa-check"></i>גיבויים, אבטחה ואחסון</li>
+                        <li><i class="fas fa-check"></i>עדכונים שוטפים בוואטסאפ</li>
+                        <li><i class="fas fa-check"></i>זמינות מלאה לתקלות</li>
+                    </ul>
+                </div>
+                <a class="pkg-pick-btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/972525155598?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%92%D7%95%D7%A8%2C%20%D7%91%D7%97%D7%A8%D7%AA%D7%99%20%D7%91%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%A0%D7%99%D7%94%D7%95%D7%9C%20%D7%95%D7%AA%D7%97%D7%96%D7%95%D7%A7%D7%AA%20%D7%90%D7%AA%D7%A8%20(%E2%82%AA650/%D7%97%D7%95%D7%93%D7%A9)">בחר חבילה וסיים בוואטסאפ</a>
+            </article>
 
-        function getBaseConv(deal) {
-            if (deal <= 2000) return 0.14;
-            if (deal <= 4000) return 0.10;
-            if (deal <= 8000) return 0.075;
-            if (deal <= 15000) return 0.050;
-            if (deal <= 30000) return 0.035;
-            return 0.025;
-        }
+            <article class="pkg-card">
+                <div>
+                    <h3>📍 חבילת GMB (גוגל מפות)</h3>
+                    <div class="pkg-price">₪950 <small>/ חודש</small></div>
+                    <ul class="pkg-ul">
+                        <li><i class="fas fa-check"></i>ניהול פרופיל גוגל מפות</li>
+                        <li><i class="fas fa-check"></i>איסוף וניהול ביקורות</li>
+                        <li><i class="fas fa-check"></i>פוסטים ושיפור דירוג אזורי</li>
+                    </ul>
+                </div>
+                <a class="pkg-pick-btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/972525155598?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%92%D7%95%D7%A8%2C%20%D7%91%D7%97%D7%A8%D7%AA%D7%99%20%D7%91%D7%97%D7%91%D7%99%D7%9C%D7%AA%20GMB%20%D7%92%D7%95%D7%92%D7%9C%20%D7%9E%D7%A4%D7%95%D7%AA%20(%E2%82%AA950/%D7%97%D7%95%D7%93%D7%A9)">בחר חבילה וסיים בוואטסאפ</a>
+            </article>
 
-        const CHANNELS = {
-            omnichannel: { name: 'מערך 360° משולב', baseCpl: 85, convMult: 1.25, aiBoost: 0.35 },
-            google_ads: { name: 'גוגל ממומן (Google Ads)', baseCpl: 110, convMult: 1.35, aiBoost: 0.30 },
-            meta_ads: { name: 'מטא (Facebook & Instagram)', baseCpl: 75, convMult: 0.95, aiBoost: 0.40 },
-            google_seo: { name: 'קידום אורגני (SEO Top Rank)', baseCpl: 65, convMult: 1.20, aiBoost: 0.25 },
-            tiktok_ads: { name: 'טיקטוק ממומן (TikTok Ads)', baseCpl: 55, convMult: 0.85, aiBoost: 0.45 },
-            youtube: { name: 'פרסום וידאו ביוטיוב', baseCpl: 90, convMult: 1.15, aiBoost: 0.35 }
-        };
+            <article class="pkg-card">
+                <div>
+                    <h3>🔍 קידום אורגני (SEO)</h3>
+                    <div class="pkg-price">₪1,800 <small>/ חודש</small></div>
+                    <ul class="pkg-ul">
+                        <li><i class="fas fa-check"></i>מקומות ראשונים בגוגל</li>
+                        <li><i class="fas fa-check"></i>הופעה בהמלצות ChatGPT ו-AI</li>
+                        <li><i class="fas fa-check"></i>תוכן ומאמרים קבועים</li>
+                    </ul>
+                </div>
+                <a class="pkg-pick-btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/972525155598?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%92%D7%95%D7%A8%2C%20%D7%91%D7%97%D7%A8%D7%AA%D7%99%20%D7%91%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%A7%D7%99%D7%93%D7%95%D7%9D%20%D7%90%D7%95%D7%A8%D7%92%D7%A0%D7%99%20SEO%20(%E2%82%AA1%2C800/%D7%97%D7%95%D7%93%D7%A9)">בחר חבילה וסיים בוואטסאפ</a>
+            </article>
 
-        // Navigation Switcher
-        window.switchConcept = function(n) {
-            document.querySelectorAll('.concept-btn').forEach((btn, idx) => {
-                btn.classList.toggle('active', idx === n - 1);
-            });
-            document.querySelectorAll('.concept-view').forEach((view, idx) => {
-                view.classList.toggle('active', idx === n - 1);
-            });
-            if (n === 1) c1Calculate();
-            if (n === 2) c2Calculate();
-            if (n === 3) c3Calculate();
-            if (n === 4) c4Calculate();
-        };
+            <article class="pkg-card featured">
+                <div>
+                    <h3>👑 מעטפת 360° (הכול כלול)</h3>
+                    <div class="pkg-price">₪3,200 <small>/ חודש</small></div>
+                    <ul class="pkg-ul">
+                        <li><i class="fas fa-check"></i>SEO + GMB גוגל מפות</li>
+                        <li><i class="fas fa-check"></i>ניהול ערוץ יוטיוב</li>
+                        <li><i class="fas fa-check"></i>ניהול ותחזוקת האתר</li>
+                    </ul>
+                </div>
+                <a class="pkg-pick-btn gold" target="_blank" rel="noopener noreferrer" href="https://wa.me/972525155598?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%92%D7%95%D7%A8%2C%20%D7%91%D7%97%D7%A8%D7%AA%D7%99%20%D7%91%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%9E%D7%A2%D7%98%D7%A4%D7%AA%20360%20(SEO%2BGMB%2B%D7%99%D7%95%D7%98%D7%99%D7%95%D7%91%2B%D7%A0%D7%99%D7%94%D7%95%D7%9C%20%D7%90%D7%AA%D7%A8)">בחר מעטפת 360° וסיים</a>
+            </article>
 
-        // Concept 1 Logic
-        let c1ActiveChannel = 'omnichannel';
-        window.c1SetChannel = function(ch, btn) {
-            c1ActiveChannel = ch;
-            document.querySelectorAll('.c1-ch-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            c1Calculate();
-        };
+            <article class="pkg-card">
+                <div>
+                    <h3>📣 קמפיינים (בנייה + בחירה)</h3>
+                    <div class="pkg-price">₪1,500 <small>בנייה חד-פעמית</small></div>
+                    <ul class="pkg-ul">
+                        <li><i class="fas fa-check"></i>ניהול שלנו: 20% דמי ניהול</li>
+                        <li><i class="fas fa-check"></i>או שליטה עצמית: הדלקה/כיבוי מתי שתרצה</li>
+                        <li><i class="fas fa-check"></i>אחריות וזמינות מלאה שלנו כשהלידים עולים</li>
+                    </ul>
+                </div>
+                <a class="pkg-pick-btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/972525155598?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%92%D7%95%D7%A8%2C%20%D7%91%D7%97%D7%A8%D7%AA%D7%99%20%D7%91%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%91%D7%A0%D7%99%D7%99%D7%AA%20%D7%A7%D7%9E%D7%A4%D7%99%D7%99%D7%9F%20(%E2%82%AA1%2C500)">בחר קמפיין וסיים בוואטסאפ</a>
+            </article>
+        </div>
+    </section>
 
-        window.c1Calculate = function() {
-            const leads = parseInt(document.getElementById('c1-leads-slider').value, 10);
-            const deal = parseInt(document.getElementById('c1-deal-slider').value, 10);
-            document.getElementById('c1-leads-val').textContent = leads.toLocaleString('he-IL') + ' לידים';
-            document.getElementById('c1-deal-val').textContent = '₪' + deal.toLocaleString('he-IL');
+    <!-- PANEL 3: WEBSITE QUALITY METER (MOCKUP) -->
+    <section class="view-panel" id="panel-quality" aria-label="מדד איכות האתר">
+        <div class="quality-compact-bar" role="tablist">
+            <button type="button" class="q-tab" data-level="1"><span class="q-tab-num">1</span><span class="q-tab-name">תדמית פשוט</span><span class="q-tab-hint">מהיר ונקי</span></button>
+            <button type="button" class="q-tab" data-level="2"><span class="q-tab-num">2</span><span class="q-tab-name">עסקי מלא</span><span class="q-tab-hint">רב-עמודי + SEO</span></button>
+            <button type="button" class="q-tab active" data-level="3"><span class="q-tab-num">3</span><span class="q-tab-name">מותג מעוצב</span><span class="q-tab-hint">גרפיקה ואנימציות</span></button>
+            <button type="button" class="q-tab" data-level="4"><span class="q-tab-num">4</span><span class="q-tab-name">חנות אונליין</span><span class="q-tab-hint">סליקה ומשלוחים</span></button>
+            <button type="button" class="q-tab" data-level="5"><span class="q-tab-num">5</span><span class="q-tab-name">פורטל + AI</span><span class="q-tab-hint">אוטומציה ו-CRM</span></button>
+        </div>
 
-            const ch = CHANNELS[c1ActiveChannel] || CHANNELS.omnichannel;
-            const mult = getDealMult(deal);
-            const effCpl = Math.round(ch.baseCpl * mult * 0.85);
-            const budget = Math.round(leads * effCpl);
-
-            const effConv = getBaseConv(deal) * ch.convMult * (1 + ch.aiBoost);
-            const deals = Math.max(1, Math.round(leads * effConv));
-            const rev = deals * deal;
-            const roas = budget > 0 ? Math.round((rev / budget) * 100) : 0;
-            const profit = Math.max(0, Math.round((rev * 0.50) - budget));
-
-            document.getElementById('c1-res-budget').textContent = '₪' + budget.toLocaleString('he-IL');
-            document.getElementById('c1-res-revenue').textContent = '₪' + rev.toLocaleString('he-IL');
-            document.getElementById('c1-res-profit').textContent = '₪' + profit.toLocaleString('he-IL');
-            document.getElementById('c1-res-roas').textContent = roas.toLocaleString('he-IL') + '% (פי ' + (roas/100).toFixed(1) + ')';
-            document.getElementById('c1-res-deals').textContent = deals + ' עסקאות (' + (effConv*100).toFixed(1) + '%)';
-
-            const msg = 'היי איגור, ביצעתי חישוב במחשבון מנהלים:\n🎯 יעד: ' + leads + ' לידים | שווי עסקה: ₪' + deal.toLocaleString() + '\n🌐 ערוץ: ' + ch.name + '\n💰 תקציב מומלץ: ₪' + budget.toLocaleString() + '\n📈 צפי הכנסות: ₪' + rev.toLocaleString() + ' (ROAS ' + roas + '%)\n💎 תרומה לרווח: ₪' + profit.toLocaleString();
-            document.getElementById('c1-cta').href = 'https://wa.me/972525155598?text=' + encodeURIComponent(msg);
-        };
-
-        // Concept 2 Wizard Logic
-        let c2Leads = 100;
-        let c2Deal = 6000;
-        let c2Channel = 'omnichannel';
-
-        window.c2SelectLeads = function(val, btn) {
-            c2Leads = val;
-            btn.parentElement.querySelectorAll('.c2-chip-btn').forEach(b => b.classList.remove('selected'));
-            btn.classList.add('selected');
-        };
-
-        window.c2SelectDeal = function(val, btn) {
-            c2Deal = val;
-            btn.parentElement.querySelectorAll('.c2-chip-btn').forEach(b => b.classList.remove('selected'));
-            btn.classList.add('selected');
-        };
-
-        window.c2SelectChannel = function(ch, btn) {
-            c2Channel = ch;
-            btn.parentElement.querySelectorAll('.c2-chip-btn').forEach(b => b.classList.remove('selected'));
-            btn.classList.add('selected');
-        };
-
-        window.c2GoToStep = function(step) {
-            for (let i = 1; i <= 4; i++) {
-                const seg = document.getElementById('c2-seg-' + i);
-                if (seg) seg.classList.toggle('done', i <= step);
-                const view = document.getElementById('c2-step-' + i);
-                if (view) view.classList.toggle('active', i === step);
-            }
-            if (step === 4) c2Calculate();
-        };
-
-        window.c2Calculate = function() {
-            const ch = CHANNELS[c2Channel] || CHANNELS.omnichannel;
-            const mult = getDealMult(c2Deal);
-            const effCpl = Math.round(ch.baseCpl * mult * 0.85);
-            const budget = Math.round(c2Leads * effCpl);
-
-            const effConv = getBaseConv(c2Deal) * ch.convMult * (1 + ch.aiBoost);
-            const deals = Math.max(1, Math.round(c2Leads * effConv));
-            const rev = deals * c2Deal;
-            const roas = budget > 0 ? Math.round((rev / budget) * 100) : 0;
-
-            document.getElementById('c2-summary-title').textContent = 'יעד ' + c2Leads + ' לידים ב-' + ch.name;
-            document.getElementById('c2-res-budget').textContent = '₪' + budget.toLocaleString('he-IL');
-            document.getElementById('c2-res-cpl').textContent = 'עלות משוערת: ~₪' + effCpl + ' לליד (' + deals + ' עסקאות סגורות)';
-            document.getElementById('c2-res-deals').textContent = deals + ' עסקאות (' + (effConv*100).toFixed(1) + '%)';
-            document.getElementById('c2-res-rev').textContent = '₪' + rev.toLocaleString('he-IL');
-            document.getElementById('c2-res-roas').textContent = roas.toLocaleString('he-IL') + '% (פי ' + (roas/100).toFixed(1) + ')';
-
-            const msg = 'היי איגור, השלמתי את אשף השיווק באתר:\n🎯 יעד: ' + c2Leads + ' לידים | שווי עסקה: ₪' + c2Deal.toLocaleString() + '\n🌐 ערוץ: ' + ch.name + '\n💰 תקציב מומלץ: ₪' + budget.toLocaleString() + '\n📈 צפי הכנסות: ₪' + rev.toLocaleString();
-            document.getElementById('c2-cta').href = 'https://wa.me/972525155598?text=' + encodeURIComponent(msg);
-        };
-
-        // Concept 3 Bento Logic
-        window.c3Calculate = function() {
-            const chKey = document.getElementById('c3-channel-select').value;
-            const leads = parseInt(document.getElementById('c3-leads-slider').value, 10);
-            const deal = parseInt(document.getElementById('c3-deal-slider').value, 10);
-
-            document.getElementById('c3-leads-disp').textContent = leads.toLocaleString('he-IL');
-            document.getElementById('c3-deal-disp').textContent = '₪' + deal.toLocaleString('he-IL');
-
-            const ch = CHANNELS[chKey] || CHANNELS.omnichannel;
-            const mult = getDealMult(deal);
-            const effCpl = Math.round(ch.baseCpl * mult * 0.85);
-            const budget = Math.round(leads * effCpl);
-
-            const effConv = getBaseConv(deal) * ch.convMult * (1 + ch.aiBoost);
-            const deals = Math.max(1, Math.round(leads * effConv));
-            const rev = deals * deal;
-            const roas = budget > 0 ? Math.round((rev / budget) * 100) : 0;
-            const profit = Math.max(0, Math.round((rev * 0.50) - budget));
-            const timeSaved = Math.round(leads * 0.6 + deals * 1.5);
-
-            document.getElementById('c3-res-budget').textContent = '₪' + budget.toLocaleString('he-IL');
-            document.getElementById('c3-res-cpl').textContent = 'לפי עלות משוערת של ₪' + effCpl + ' לליד בערוץ הנבחר';
-            document.getElementById('c3-res-deals').textContent = deals + ' עסקאות';
-            document.getElementById('c3-res-rev').textContent = '₪' + rev.toLocaleString('he-IL');
-            document.getElementById('c3-res-roas').textContent = 'תשואת ROAS של ' + roas.toLocaleString('he-IL') + '% (פי ' + (roas/100).toFixed(1) + ')';
-            document.getElementById('c3-res-profit').textContent = '₪' + profit.toLocaleString('he-IL');
-            document.getElementById('c3-res-time').textContent = timeSaved + ' שעות/חודש';
-
-            const msg = 'היי איגור, חישבתי תחזית בדשבורד הבנטו:\n🎯 יעד: ' + leads + ' לידים | שווי עסקה: ₪' + deal.toLocaleString() + '\n🌐 ערוץ: ' + ch.name + '\n💰 תקציב מומלץ: ₪' + budget.toLocaleString() + '\n📈 צפי הכנסות: ₪' + rev.toLocaleString() + '\n💎 תרומה לרווח: ₪' + profit.toLocaleString();
-            document.getElementById('c3-cta').href = 'https://wa.me/972525155598?text=' + encodeURIComponent(msg);
-        };
-
-        // Concept 4 Dial & Comparison Logic
-        let c4Leads = 100;
-        window.c4SelectStage = function(leads, card) {
-            c4Leads = leads;
-            document.querySelectorAll('.c4-stage-card').forEach(c => c.classList.remove('active'));
-            card.classList.add('active');
-            c4Calculate();
-        };
-
-        window.c4Calculate = function() {
-            const deal = parseInt(document.getElementById('c4-deal-slider').value, 10);
-            document.getElementById('c4-deal-disp').textContent = '₪' + deal.toLocaleString('he-IL');
-            const mult = getDealMult(deal);
-            const baseConv = getBaseConv(deal);
-
-            const tbody = document.getElementById('c4-table-body');
-            let html = '';
-
-            Object.keys(CHANNELS).forEach((key, idx) => {
-                const ch = CHANNELS[key];
-                const effCpl = Math.round(ch.baseCpl * mult * 0.85);
-                const budget = Math.round(c4Leads * effCpl);
-                const effConv = baseConv * ch.convMult * (1 + ch.aiBoost);
-                const deals = Math.max(1, Math.round(c4Leads * effConv));
-                const rev = deals * deal;
-                const roas = budget > 0 ? Math.round((rev / budget) * 100) : 0;
-                const isBest = key === 'omnichannel';
-
-                html += '<tr class="' + (isBest ? 'best' : '') + '">' +
-                    '<td>' + (isBest ? '<span class="c4-badge-rec">מומלץ 360°</span>' : '') + ch.name + '</td>' +
-                    '<td style="font-weight:700; color:var(--emerald);">₪' + budget.toLocaleString('he-IL') + '</td>' +
-                    '<td>' + deals + ' עסקאות (' + (effConv*100).toFixed(1) + '%)</td>' +
-                    '<td style="font-weight:700;">₪' + rev.toLocaleString('he-IL') + '</td>' +
-                    '<td style="color:var(--gold); font-weight:700;">' + roas.toLocaleString('he-IL') + '% (פי ' + (roas/100).toFixed(1) + ')</td>' +
-                '</tr>';
-            });
-
-            tbody.innerHTML = html;
-
-            const msg = 'היי איגור, השוויתי ערוצי שיווק במחשבון הצמיחה:\n🎯 יעד: ' + c4Leads + ' לידים | שווי עסקה: ₪' + deal.toLocaleString() + '\nאשמח לבחון את המערך המומלץ עבור העסק שלי!';
-            document.getElementById('c4-cta').href = 'https://wa.me/972525155598?text=' + encodeURIComponent(msg);
-        };
-
-        // Initialize on load
-        document.addEventListener('DOMContentLoaded', () => {
-            c1Calculate();
-            c2Calculate();
-            c3Calculate();
-            c4Calculate();
-        });
-    </script>
-
-    <!-- GOR Showcase Footer -->
-    </main>
-<footer style="background: rgba(10,12,16,0.95); border-top: 1px solid rgba(255,255,255,0.08); padding: 50px 20px 30px; margin-top: 60px;">
-        <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px; align-items: center;">
-            <div>
-                <a href="index.html" style="font-weight: 800; font-size: 1.4rem; color: #fff; text-decoration: none;">GOR <span style="color: #6366f1;">MARKETING</span></a>
-                <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 6px;">חברת פרסום, שיווק דיגיטלי 360° ופיתוח SaaS | מייסד ומנכ״ל: איגור גורלקין</p>
-                
-            <!-- GOR All Platforms Ecosystem (Verified 2026) -->
-            <div class="gor-platforms-container" style="margin-top: 15px; margin-bottom: 15px;">
-                <p style="font-size: 0.85rem; color: #a1a1aa; margin-bottom: 8px; font-weight: 600;">רשתות, פלטפורמות ומערכות פעילות:</p>
-                <div class="social-links-ecosystem" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-                    <a href="https://wa.me/972525155598?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%92%D7%95%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%97%D7%97" target="_blank" rel="noopener noreferrer" class="social-icon-btn whatsapp" title="וואטסאפ ישיר לאיגור גורלקין (052-5155598)" aria-label="WhatsApp">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                    </a>
-                    <a href="https://gorcrm.netlify.app/" target="_blank" rel="noopener noreferrer" class="social-icon-btn crm" title="מערכת GOR CRM הרשמית" aria-label="GOR CRM">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-                    </a>
-                    <a href="https://www.linkedin.com/company/gormarketing" target="_blank" rel="noopener noreferrer" class="social-icon-btn linkedin" title="לינקדאין - GOR MARKETING (עמוד חברה)" aria-label="LinkedIn Company">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                    </a>
-                    <a href="https://www.linkedin.com/in/igor-goralkin-9a740713b/" target="_blank" rel="noopener noreferrer" class="social-icon-btn linkedin-personal" title="איגור גורלקין (מייסד ומנכ״ל GOR) בלינקדאין" aria-label="LinkedIn Founder Igor Goralkin">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
-                    </a>
-                    <a href="https://www.instagram.com/gormarketing" target="_blank" rel="noopener noreferrer" class="social-icon-btn instagram" title="אינסטגרם - @gormarketing" aria-label="Instagram">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                    </a>
-                    <a href="https://www.facebook.com/gormarketing" target="_blank" rel="noopener noreferrer" class="social-icon-btn facebook" title="פייסבוק - GOR MARKETING" aria-label="Facebook">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.597 0 9 1.583 9 4.615V8z"/></svg>
-                    </a>
-                    <a href="https://www.youtube.com/@gormarketing" target="_blank" rel="noopener noreferrer" class="social-icon-btn youtube" title="יוטיוב - GOR MARKETING Official" aria-label="YouTube">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                    </a>
-                    <a href="https://github.com/igorgormarketing-cpu" target="_blank" rel="noopener noreferrer" class="social-icon-btn github" title="גיטהאב - GOR MARKETING Code Repositories" aria-label="GitHub">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                    </a>
-                    <a href="https://share.google/imzjTPHLnp3GLtfu0" target="_blank" rel="noopener noreferrer" class="social-icon-btn google-review" title="פרופיל עסקי וביקורות בגוגל - GOR MARKETING" aria-label="Google Business">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
-                    </a>
-                    <a href="mailto:gmarketingsupp@gmail.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn email" title="אימייל ישיר: gmarketingsupp@gmail.com" aria-label="אימייל ישיר">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    </a>
-                    <a href="tel:0525155598" class="social-icon-btn phone" title="שיחה טלפונית: 052-5155598" aria-label="טלפון ישיר">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                    </a>
+        <div class="quality-stage">
+            <div class="browser-frame">
+                <div class="browser-bar">
+                    <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <div class="browser-url" id="mockup-url">www.gormarketing.com/level-3</div>
+                    <div class="device-toggle">
+                        <button type="button" class="device-btn active" id="btn-desktop" onclick="setPreviewDevice('desktop')">מחשב</button>
+                        <button type="button" class="device-btn" id="btn-mobile" onclick="setPreviewDevice('mobile')">נייד</button>
+                    </div>
+                </div>
+                <div class="mockup-viewport">
+                    <div class="mockup-canvas" id="mockup-canvas"></div>
                 </div>
             </div>
 
-            </div>
-            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                <a href="index.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.9rem;">עמוד הבית</a>
-                <a href="seo-services.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.9rem;">קידום אורגני SEO</a>
-                <a href="google-ads-management.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.9rem;">ניהול קמפיינים</a>
-                <a href="articles/index.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.9rem;">מרכז הידע</a>
-                <a href="accessibility.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.9rem;">הצהרת נגישות</a>
+            <div class="level-info-card">
+                <div>
+                    <span class="level-tag" id="level-tag"></span>
+                    <h2 id="level-title"></h2>
+                    <p class="level-desc" id="level-desc"></p>
+                    <ul class="level-bullets" id="level-bullets"></ul>
+                </div>
+                <div>
+                    <div class="level-price-box">
+                        <span style="font-size:0.86rem; color:var(--soft-text);">טווח השקעה משוער להקמה:</span>
+                        <span class="level-price-val" id="level-price"></span>
+                    </div>
+                    <div style="margin-top:10px;">
+                        <button type="button" class="btn-primary-warm" onclick="goToSunWithSite()">
+                            אהבתי את האתר — הוסף לשמש המוצרים <i class="fas fa-arrow-left"></i>
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
-        <div style="text-align: center; margin-top: 30px; font-size: 0.8rem; color: #64748b; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px;">
-            © 2026 GOR MARKETING. כל הזכויות שמורות. מחשבוני העלות מיועדים לאומדן יחסי בלבד.
-        </div>
-    </footer>
-    
-    <script src="assets/gor-pro-hud.js?v=20261220_08" data-base="" defer></script>
+    </section>
+</main>
+
+<script>
+    window.GOR_DISABLE_AUTO_BOT = true;
+    const QUALITY_LEVELS = {
+        1: {
+            name: 'תדמית פשוט',
+            tag: 'מתאים לעצמאיים שרוצים להתחיל מהר',
+            title: 'אתר תדמית פשוט ונקי (עמוד אחד)',
+            desc: 'כרטיס ביקור דיגיטלי נעים ומסודר. הלקוח נכנס, מבין מה אתם עושים ולוחץ לוואטסאפ.',
+            bullets: ['עמוד ראשי ברור עם כפתור יצירת קשר', 'מותאם לגלישה מהנייד', 'טעינה מהירה בלי עומס'],
+            priceRange: '₪2,400 – ₪3,500',
+            estPrice: 2900,
+            url: 'www.gormarketing.com/level-1',
+            mockupHtml: `<div class="mk-wrap" style="background:#f8fafc;color:#0f172a;"><div class="mk-nav" style="background:#fff;border-bottom:1px solid #e2e8f0;"><span style="color:#1e3a8a;">◆ GOR MARKETING</span><span class="mk-btn" style="background:#16a34a;color:#fff;">וואטסאפ</span></div><div class="mk-hero"><h4 style="color:#0f172a;">שירות אישי ואמין עד הבית</h4><p style="color:#475569;">מעל 10 שנות ניסיון. לחצו לשיחה קצרה עוד היום.</p><span class="mk-btn" style="background:#2563eb;color:#fff;">דברו איתנו ←</span></div><div class="mk-grid"><div class="mk-box" style="background:#fff;border:1px solid #e2e8f0;"><strong>⚡ מהיר</strong></div><div class="mk-box" style="background:#fff;border:1px solid #e2e8f0;"><strong>👍 הוגן</strong></div><div class="mk-box" style="background:#fff;border:1px solid #e2e8f0;"><strong>⭐ 5 כוכבים</strong></div></div></div>`
+        },
+        2: {
+            name: 'עסקי מלא',
+            tag: 'מצוין לעסקים שרוצים סדר ואמון',
+            title: 'אתר עסקי מלא עם מספר עמודים',
+            desc: 'אתר מסודר עם תפריט מלא (בית, אודות, שירותים, צור קשר) שבנוי לקידום בגוגל.',
+            bullets: ['עד 5 עמודים מסודרים', 'בנוי נכון ל-SEO מהיום הראשון', 'טופס פניות + אזור המלצות'],
+            priceRange: '₪3,800 – ₪5,200',
+            estPrice: 4500,
+            url: 'www.gormarketing.com/level-2',
+            mockupHtml: `<div class="mk-wrap" style="background:#fff;color:#1e293b;"><div class="mk-nav" style="background:#0f172a;color:#fff;"><span style="color:#ffd700;">◆ GOR MARKETING</span><div class="mk-links"><span>בית</span><span>אודות</span><span>שירותים</span></div><span class="mk-btn" style="background:#f59e0b;color:#090d16;">הצעה</span></div><div class="mk-hero" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);"><h4 style="color:#1e3a8a;">פתרונות מקצועיים לעסקים</h4><p style="color:#334155;">תפריט מסודר, גלריה וביקורות מאומתות.</p><span class="mk-btn" style="background:#1d4ed8;color:#fff;">לכל השירותים</span></div><div class="mk-grid"><div class="mk-box" style="background:#f1f5f9;"><strong>📋 ייעוץ</strong></div><div class="mk-box" style="background:#f1f5f9;"><strong>🛠️ ביצוע</strong></div><div class="mk-box" style="background:#f1f5f9;"><strong>💬 המלצות</strong></div></div></div>`
+        },
+        3: {
+            name: 'מותג מעוצב',
+            tag: 'הבחירה הפופולרית ביותר',
+            title: 'אתר מותג יוקרתי עם גרפיקה ואנימציות',
+            desc: 'עיצוב אישי מרשים, תנועה חלקה וכרטיסים זוהרים שמבדלים אתכם מול המתחרים.',
+            bullets: ['עיצוב מקורי מותאם אישית', 'אנימציות וגרפיקה חדה', 'דפים שממירים יותר פניות'],
+            priceRange: '₪4,900 – ₪7,500',
+            estPrice: 6200,
+            url: 'www.gormarketing.com/level-3',
+            mockupHtml: `<div class="mk-wrap" style="background:linear-gradient(160deg,#0b1120,#172554);color:#fff;"><div class="mk-nav" style="border-bottom:1px solid rgba(255,255,255,0.1);"><span style="color:#ffd700;">◆ GOR MARKETING</span><div class="mk-links"><span>פרויקטים</span><span>לקוחות</span></div><span class="mk-btn" style="background:#ffd700;color:#090d16;">מתחילים</span></div><div class="mk-hero"><h4>עיצוב שגורם ללקוחות לבחור בך</h4><p style="color:#cbd5e1;">חוויית משתמש יוקרתית והנעה חכמה לפעולה.</p><span class="mk-btn" style="background:linear-gradient(135deg,#38bdf8,#6366f1);color:#fff;">צפו בעבודות ←</span></div><div class="mk-grid"><div class="mk-box" style="background:rgba(255,255,255,0.08);"><strong>🎨 עיצוב מקורי</strong></div><div class="mk-box" style="background:rgba(255,255,255,0.08);"><strong>📈 ממיר פניות</strong></div><div class="mk-box" style="background:rgba(255,255,255,0.08);"><strong>🚀 מהירות שיא</strong></div></div></div>`
+        },
+        4: {
+            name: 'חנות אונליין',
+            tag: 'מכירה אונליין 24 שעות ביממה',
+            title: 'חנות אינטרנטית עם סליקה ומשלוחים',
+            desc: 'קטלוג מוצרים נוח מהנייד, עגלת קניות מהירה ותשלום מאובטח באשראי ובביט.',
+            bullets: ['קטלוג עם חיפוש וסינון', 'סל קניות וסליקה באשראי/ביט', 'ניהול מלאי והזמנות'],
+            priceRange: '₪7,500 – ₪12,000',
+            estPrice: 9500,
+            url: 'www.gormarketing.com/level-4',
+            mockupHtml: `<div class="mk-wrap" style="background:#fafafa;color:#18181b;"><div class="mk-nav" style="background:#fff;border-bottom:1px solid #e4e4e7;"><span style="color:#1e3a8a;">🛍️ GOR MARKETING</span><span class="mk-btn" style="background:#18181b;color:#fff;">🛒 סל (2)</span></div><div class="mk-hero" style="background:#fef3c7;"><h4 style="color:#78350f;">חנות אונליין מוכנה למכירות</h4></div><div class="mk-grid"><div class="mk-box" style="background:#fff;border:1px solid #e4e4e7;"><strong>מוצר 1</strong><div style="color:#16a34a;font-weight:800;">₪249</div></div><div class="mk-box" style="background:#fff;border:1px solid #e4e4e7;"><strong>מוצר 2</strong><div style="color:#16a34a;font-weight:800;">₪380</div></div><div class="mk-box" style="background:#fff;border:1px solid #e4e4e7;"><strong>מוצר 3</strong><div style="color:#16a34a;font-weight:800;">₪520</div></div></div></div>`
+        },
+        5: {
+            name: 'פורטל + AI',
+            tag: 'אוטומציה מלאה וניהול לקוחות',
+            title: 'מערכת דגל / פורטל עסקי עם AI ו-CRM',
+            desc: 'גרפיקה ברמת סטודיו, עוזר AI מובנה שעונה ללקוחות, אזור אישי וחיבור ישיר ל-CRM.',
+            bullets: ['עוזר AI חי באתר', 'אזור אישי ללקוחות', 'סנכרון ישיר ל-CRM ולוואטסאפ'],
+            priceRange: '₪12,000 – ₪22,000',
+            estPrice: 15500,
+            url: 'www.gormarketing.com/level-5',
+            mockupHtml: `<div class="mk-wrap" style="background:radial-gradient(circle at top,#1e1b4b,#090d16);color:#fff;"><div class="mk-nav" style="border-bottom:1px solid rgba(255,255,255,0.12);"><span style="color:#38bdf8;">⚡ GOR MARKETING</span><span class="mk-btn" style="background:#10b981;color:#06070a;">כניסת לקוח</span></div><div class="mk-hero"><h4>המערכת שעובדת בשבילך 24/7</h4><p style="color:#bae6fd;">🤖 "שלום! במה אפשר לעזור לך היום?"</p></div><div class="mk-grid"><div class="mk-box" style="background:rgba(255,255,255,0.08);"><strong>📊 CRM חי</strong></div><div class="mk-box" style="background:rgba(255,255,255,0.08);"><strong>🤖 בוט AI</strong></div><div class="mk-box" style="background:rgba(255,255,255,0.08);"><strong>🔐 אזור אישי</strong></div></div></div>`
+        }
+    };
+
+    const CATALOG = {
+        site:      { label: 'בניית אתר', icon: '🌐', oneTime: 6200, monthly: 0, explain: 'הבית הדיגיטלי של העסק לפי הרמה שבחרתם.' },
+        maint:     { label: 'ניהול, אחסון ודומיין', icon: '🛠️', oneTime: 0, monthly: 650, explain: 'שומר על האתר באוויר, מאובטח ומעודכן תמיד.' },
+        gmb:       { label: 'GMB (גוגל מפות)', icon: '📍', oneTime: 0, monthly: 950, explain: 'מביא שיחות מלקוחות שמחפשים אתכם בגוגל מפות.' },
+        seo:       { label: 'קידום אורגני (SEO)', icon: '🔍', oneTime: 0, monthly: 1800, explain: 'מציב אתכם למעלה בגוגל וב-ChatGPT בלי לשלם לקליק.' },
+        ads:       { label: 'קמפיין ממומן', icon: '📣', oneTime: 1500, monthly: 0, explain: 'בנייה ב-₪1,500 + בחירה בין 20% ניהול או הדלקה/כיבוי עצמי.' },
+        meta_page: { label: 'ניהול עמוד FB/IG', icon: '📱', oneTime: 0, monthly: 1100, explain: 'פוסטים, סטוריז ונוכחות פעילה במטא.' },
+        media:     { label: 'צילומים וגרפיקה למטא', icon: '🎨', oneTime: 1900, monthly: 0, explain: 'תמונות וסרטונים שעוצרים גלילה במטא.' },
+        yt_mgr:    { label: 'ניהול ערוץ יוטיוב', icon: '📺', oneTime: 0, monthly: 1200, explain: 'פתיחת ערוץ, העלאות, כותרות, תיאורים וקידום.' },
+        yt_shoot:  { label: 'צילומים בשטח ליוטיוב', icon: '🎥', oneTime: 2200, monthly: 0, explain: 'יום צילום מקצועי אצלכם בעסק.' },
+        yt_edit:   { label: 'עריכת וידאו', icon: '✂️', oneTime: 1400, monthly: 0, explain: 'עריכה קצבית, כתוביות וגרפיקה לסרטונים.' },
+        yt_sound:  { label: 'סאונד והפקה', icon: '🎙️', oneTime: 750, monthly: 0, explain: 'הקלטת קול נקייה, מיקס וסאונד מקצועי.' },
+        bundle360: { label: 'מעטפת 360° (SEO+GMB+יוטיוב+אתר)', icon: '👑', oneTime: 0, monthly: 3200, explain: 'החבילה המשתלמת שכוללת קידום, מפות, יוטיוב ותחזוקה.' },
+        ai_open:   { label: 'בוט AI בוואטסאפ', icon: '🤖', oneTime: 1500, monthly: 0, explain: 'עונה לכל פנייה תוך שניות גם כשאתם עסוקים.' },
+        ai_closed: { label: 'AI סגור ומאובטח', icon: '🔒', oneTime: 3200, monthly: 0, explain: 'עובד רק על המידע והמסמכים של העסק שלכם.' },
+        crm:       { label: 'מערכת CRM אישית', icon: '📊', oneTime: 4800, monthly: 0, explain: 'עושה סדר בכל הלקוחות, המשימות והעסקאות.' },
+        brain:     { label: 'מוח אנליטי', icon: '🧠', oneTime: 0, monthly: 1400, explain: 'מראה איפה הכסף נכנס ומה הכי רווחי.' },
+        twin:      { label: 'רגנרטור לידים (TWIN)', icon: '♻️', oneTime: 0, monthly: 490, explain: 'מחזירים ליד שלא סגרתם למערכת — אם גוף אחר סוגר אותו, אתם מקבלים ₪100 קיזוז נקי!' },
+        office:    { label: 'משרד מרחוק + סוכנים', icon: '🏢', oneTime: 0, monthly: 2900, explain: 'תיאום פגישות ומעקב יומי אחרי סוכני שטח.' }
+    };
+
+    const HUBS = {
+        youtube: { icon: '🎬', title: 'יוטיוב ווידאו', sub: 'ערוץ והפקה מלאה',
+            botExplain: 'ביוטיוב חייבים לשלב בין ניהול ערוץ נכון, צילומים בשטח, עריכה חדה וסאונד נקי — כדי שהסרטון ייראה מקצועי ויביא לקוחות.',
+            sats: [
+                { id: 'yt_mgr', why: 'פתיחה, העלאות וקידום' },
+                { id: 'yt_shoot', why: 'צילום מקצועי בעסק' },
+                { id: 'yt_edit', why: 'קצב, כתוביות וגרפיקה' },
+                { id: 'yt_sound', why: 'סאונד נקי וקריינות' }
+            ]
+        },
+        google:  { icon: '🔍', title: 'גוגל ומפות', sub: 'חיפוש חם',
+            botExplain: 'בגוגל הלקוח כבר מחפש אתכם: מחברים אתר מהיר, GMB למפות, SEO לתוצאות האורגניות או קמפיין ממומן לשיחות מיידיות.',
+            sats: [
+                { id: 'site', why: 'הדף שהגולש מגיע אליו' },
+                { id: 'gmb', why: 'ראשון במפות וביקורות' },
+                { id: 'seo', why: 'תנועה חינמית קבועה' },
+                { id: 'ads', why: 'לידים כבר מהיום' }
+            ]
+        },
+        meta:    { icon: '📱', title: 'מטא (FB/IG)', sub: 'רשתות חברתיות',
+            botExplain: 'במטא עוצרים גלילה עם צילומים וגרפיקה, מריצים קמפיין מדויק, ותופסים את הפנייה מיד עם בוט מענה מהיר.',
+            sats: [
+                { id: 'media', why: 'תמונות שעוצרות גלילה' },
+                { id: 'meta_page', why: 'ניהול עמוד ופוסטים' },
+                { id: 'ads', why: 'קמפיין מביא פניות' },
+                { id: 'ai_open', why: 'מענה מיידי לליד' }
+            ]
+        },
+        site:    { icon: '🌐', title: 'האתר שלך', sub: 'הבסיס ברשת',
+            botExplain: 'אתר טוב צריך כתובת ואחסון מהיר, תחזוקה שוטפת, ובוט חכם שעוזר לגולש להשאיר פרטים.',
+            sats: [
+                { id: 'site', why: 'האתר לפי רמת האיכות' },
+                { id: 'maint', why: 'אחסון, דומיין ואבטחה' },
+                { id: 'seo', why: 'שימצאו אותך בגוגל' },
+                { id: 'ai_open', why: 'תופס פניות 24/7' }
+            ]
+        },
+        ai:      { icon: '🤖', title: 'AI, CRM ורגנרטור', sub: 'אוטומציה ו-TWIN',
+            botExplain: 'כדי שהלידים לא ילכו לאיבוד, מחברים CRM, מערכת AI סגורה ואת רגנרטור הלידים (Win) שמחזיר לכם ₪100 קיזוז על ליד שנסגר אצל אחר.',
+            sats: [
+                { id: 'crm', why: 'סדר בלקוחות ועסקאות' },
+                { id: 'twin', why: '₪100 קיזוז על ליד מוחזר' },
+                { id: 'ai_closed', why: 'מערכת פרטית לעסק' },
+                { id: 'office', why: 'משרד מרחוק וסוכנים' }
+            ]
+        }
+    };
+
+    let currentLevel = 3;
+    let activeHub = 'youtube';
+    let campaignMode = 'managed';
+    const selected = new Set(['yt_mgr']);
+
+    function pickTopPlatform(hubKey) {
+        switchStudioTab('sun');
+        selectHub(hubKey);
+    }
+
+    function switchStudioTab(tab) {
+        ['quality', 'sun', 'packages'].forEach(t => {
+            document.getElementById('panel-' + t).classList.toggle('active', tab === t);
+            document.getElementById('tab-btn-' + t).classList.toggle('active', tab === t);
+        });
+    }
+
+    let tourRunning = false;
+    let tourTimer = null;
+    let activeUtterance = null;
+
+    function clearBotSpotlights() {
+        document.querySelectorAll('.bot-spotlight').forEach(el => el.classList.remove('bot-spotlight'));
+    }
+
+    function stopGuideTour() {
+        tourRunning = false;
+        activeUtterance = null;
+        if (tourTimer) { clearTimeout(tourTimer); tourTimer = null; }
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        clearBotSpotlights();
+        const btn = document.getElementById('guide-voice-btn');
+        if (btn) btn.textContent = '🔊 הפעל הסבר (ללא טוקנים)';
+    }
+
+    function muteGuideBot() {
+        stopGuideTour();
+        const box = document.getElementById('guide-speech-box');
+        if (box) {
+            box.innerHTML = '<strong>🔇 הבוט הושתק:</strong> אפשר להפעיל מחדש בכל רגע בלחיצה על ״הפעל הסבר״.';
+        }
+    }
+
+    function toggleGuide(show) {
+        document.getElementById('guide-banner').classList.toggle('hidden', !show);
+        if (!show) stopGuideTour();
+    }
+
+    const TOUR_STEPS = [
+        {
+            text: 'אממ, איזו בחירה מעניינת! זו פלטפורמת ה-ROI שפיתחנו עבורכם ב-GOR MARKETING כדי שתראו מראש מה העלות ומה זה מחזיר. למעלה בוחרים פלטפורמה — למשל יוטיוב — ורואים רק את המוצרים שמתאימים לה.',
+            speech: 'אממ, איזו בחירה מעניינת. זו פלטפורמת החזר ההשקעה שפיתחנו עבורכם בגור מרקטינג, כדי שתראו מראש מה העלות, ומה זה מחזיר לעסק. למעלה בוחרים פלטפורמה, למשל יוטיוב, ומיד רואים רק את המוצרים שמתאימים לה.',
+            run: () => {
+                switchStudioTab('sun');
+                selectHub('youtube');
+                document.querySelector('.pt-icon-btn[data-hub="youtube"]').classList.add('bot-spotlight');
+            }
+        },
+        {
+            text: 'כאן בשמש המוצרים מרכיבים לבד ורואים את היתרונות: ניהול ערוץ, צילומים בשטח, עריכה וסאונד. לחיצה על כל עיגול מוסיפה אותו להצעה.',
+            speech: 'כאן בשמש המוצרים, אתם מרכיבים לבד ורואים את היתרונות של כל חלק: ניהול ערוץ, צילומים בשטח, עריכה וסאונד. לחיצה על כל עיגול, מוסיפה אותו להצעה שלכם.',
+            run: () => {
+                document.querySelectorAll('#sun-planets .planet-node').forEach(n => n.classList.add('bot-spotlight'));
+            }
+        },
+        {
+            text: 'בנוסף, יש אצלנו רגנרטור לידים ייחודי שפיתחנו ב-GOR Marketing (אפליקציית Win). אם קיבלתם ליד ולא סגרתם, מחזירים אותו למערכת. אם אף אחד לא סוגר — אין תמורה, ואם גוף אחר סוגר אותו — אתם מקבלים מאה שקלים נקיים כקיזוז!',
+            speech: 'בנוסף, יש אצלנו רגנרטור לידים ייחודי שפיתחנו בגור מרקטינג, אפליקציית ווין. אם קיבלתם ליד ולא סגרתם אותו, אתם מחזירים אותו למערכת. אם הליד לא איכותי ואף אחד לא סוגר אותו, אף אחד לא מקבל תמורה. ואם גוף אחר סוגר אותו, אתם מקבלים מאה שקלים נקיים כקיזוז.',
+            run: () => {
+                selectHub('ai');
+                document.querySelector('.pt-icon-btn[data-hub="ai"]').classList.add('bot-spotlight');
+                setTimeout(() => {
+                    const twinBtn = document.querySelector('#sun-planets .planet-node[onclick*="twin"]');
+                    if (twinBtn) twinBtn.classList.add('bot-spotlight');
+                }, 50);
+            }
+        },
+        {
+            text: 'אפשר גם לעבור לחבילות מוכנות אם רוצים פתרון סגור ומהיר, או לראות בעיניים 5 רמות של אתרים באיכות האתר.',
+            speech: 'אפשר גם לעבור לחבילות מוכנות, אם אתם מעדיפים פתרון סגור ומהיר, או לראות בעיניים חמש רמות של אתרים בלשונית איכות האתר.',
+            run: () => {
+                switchStudioTab('packages');
+                document.getElementById('tab-btn-packages').classList.add('bot-spotlight');
+            }
+        },
+        {
+            text: 'אתם מוזמנים להרכיב מה שמרגיש לכם טוב והייתם רוצים לקבל לעסק, ולאחר מכן ללחוץ כאן כדי לדבר עם המומחה שלנו, לאשר שזה הדבר הנכון ולהתאים תקציבים.',
+            speech: 'אתם מוזמנים להרכיב מה שמרגיש לכם טוב, והייתם רוצים לקבל לעסק. ולאחר מכן, ללחוץ כאן למטה כדי לדבר עם המומחה של גור מרקטינג, לאשר שזה הדבר הנכון ולהתאים תקציבים.',
+            run: () => {
+                switchStudioTab('sun');
+                document.getElementById('wa-quote-btn').classList.add('bot-spotlight');
+            }
+        }
+    ];
+
+    function runTourStep(index) {
+        if (!tourRunning || index >= TOUR_STEPS.length) {
+            stopGuideTour();
+            return;
+        }
+        const step = TOUR_STEPS[index];
+        clearBotSpotlights();
+        step.run();
+        document.getElementById('guide-speech-box').innerHTML =
+            `<strong>🤖 שלב ${index + 1} מתוך ${TOUR_STEPS.length}:</strong> ${step.text}`;
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            activeUtterance = new SpeechSynthesisUtterance(step.speech || step.text);
+            activeUtterance.lang = 'he-IL';
+            activeUtterance.rate = 0.88;
+            let advanced = false;
+            const next = () => {
+                if (advanced || !tourRunning) return;
+                advanced = true;
+                if (tourTimer) { clearTimeout(tourTimer); tourTimer = null; }
+                tourTimer = setTimeout(() => runTourStep(index + 1), 1800);
+            };
+            activeUtterance.onend = next;
+            activeUtterance.onerror = next;
+            window.speechSynthesis.speak(activeUtterance);
+            // Safe long fallback only if browser TTS is muted/unavailable (won't cut off speech)
+            tourTimer = setTimeout(next, 18000);
+        } else {
+            tourTimer = setTimeout(() => runTourStep(index + 1), 6500);
+        }
+    }
+
+    function openKowalskiOnDemand() {
+        stopGuideTour();
+        if (document.getElementById('gor-ai-fab')) {
+            document.getElementById('gor-ai-fab').click();
+            return;
+        }
+        const s = document.createElement('script');
+        s.src = 'assets/gor-bot.js?v=20261220_04';
+        s.onload = () => {
+            setTimeout(() => {
+                const fab = document.getElementById('gor-ai-fab');
+                if (fab) fab.click();
+            }, 200);
+        };
+        document.body.appendChild(s);
+    }
+
+    function speakPreRecordedGuide() {
+        if (tourRunning) {
+            stopGuideTour();
+            return;
+        }
+        tourRunning = true;
+        document.getElementById('guide-voice-btn').textContent = '⏹️ עצור סיור מודרך';
+        runTourStep(0);
+    }
+
+    function renderQualityLevel(level) {
+        currentLevel = Number(level);
+        const data = QUALITY_LEVELS[currentLevel];
+        CATALOG.site.oneTime = data.estPrice;
+        CATALOG.site.label = `אתר רמה ${currentLevel} (${data.name})`;
+
+        document.getElementById('mockup-url').textContent = data.url;
+        document.getElementById('mockup-canvas').innerHTML = data.mockupHtml;
+        document.getElementById('level-tag').textContent = data.tag;
+        document.getElementById('level-title').textContent = data.title;
+        document.getElementById('level-desc').textContent = data.desc;
+        document.getElementById('level-price').textContent = data.priceRange;
+        document.getElementById('level-bullets').innerHTML = data.bullets
+            .map(b => `<li><i class="fas fa-check-circle"></i><span>${b}</span></li>`).join('');
+
+        document.querySelectorAll('.q-tab').forEach(btn => {
+            btn.classList.toggle('active', Number(btn.dataset.level) === currentLevel);
+        });
+        recalcQuote();
+    }
+
+    function setPreviewDevice(mode) {
+        document.getElementById('mockup-canvas').classList.toggle('mobile-view', mode === 'mobile');
+        document.getElementById('btn-desktop').classList.toggle('active', mode === 'desktop');
+        document.getElementById('btn-mobile').classList.toggle('active', mode === 'mobile');
+    }
+
+    function goToSunWithSite() {
+        selected.add('site');
+        switchStudioTab('sun');
+        recalcQuote();
+    }
+
+    function selectHub(hubKey) {
+        activeHub = hubKey;
+        document.querySelectorAll('.pt-icon-btn').forEach(b => b.classList.toggle('active', b.dataset.hub === hubKey));
+        const hub = HUBS[activeHub];
+        if (hub && hub.botExplain) {
+            document.getElementById('visual-explain-text').innerHTML =
+                `<span style="font-size:1.15rem;">🤖</span> <span>${hub.botExplain}</span>`;
+        }
+        renderSun();
+    }
+
+    function renderSun() {
+        const hub = HUBS[activeHub];
+        document.getElementById('sun-core').innerHTML =
+            `<div class="sun-core-icon">${hub.icon}</div><div class="sun-core-title">${hub.title}</div><div class="sun-core-sub">${hub.sub}</div>`;
+
+        document.getElementById('sun-planets').innerHTML = hub.sats.map((sat, idx) => {
+            const item = CATALOG[sat.id];
+            const isAdded = selected.has(sat.id);
+            const priceText = item.oneTime > 0 ? `₪${item.oneTime.toLocaleString('he-IL')}` : `₪${item.monthly.toLocaleString('he-IL')}/ח׳`;
+            return `
+                <button type="button" class="planet-node p-pos-${idx} ${isAdded ? 'added' : ''}"
+                        onmouseenter="showExplain('${sat.id}')"
+                        onclick="toggleItem('${sat.id}')">
+                    <span class="planet-badge-icon">${item.icon}</span>
+                    <span>
+                        <span class="planet-title">${item.label}</span>
+                        <span class="planet-why">↳ ${sat.why}</span>
+                        <span class="planet-price">${priceText}</span>
+                    </span>
+                    <span class="planet-check">${isAdded ? '✓' : '+'}</span>
+                </button>`;
+        }).join('');
+    }
+
+    function showExplain(id) {
+        const item = CATALOG[id];
+        if (!item) return;
+        document.getElementById('visual-explain-text').innerHTML =
+            `<span style="font-size:1.1rem;">${item.icon}</span> <span><strong>${item.label}:</strong> ${item.explain}</span>`;
+    }
+
+    function toggleItem(id) {
+        if (selected.has(id)) selected.delete(id);
+        else selected.add(id);
+        showExplain(id);
+        recalcQuote();
+    }
+
+    function setCampaignMode(mode) {
+        campaignMode = mode;
+        document.getElementById('cm-managed').classList.toggle('active', mode === 'managed');
+        document.getElementById('cm-self').classList.toggle('active', mode === 'self');
+        recalcQuote();
+    }
+
+    function applyPromoBundle() {
+        selected.delete('gmb');
+        selected.delete('seo');
+        selected.delete('maint');
+        selected.add('bundle360');
+        recalcQuote();
+    }
+
+    function recalcQuote() {
+        let oneTime = 0;
+        let monthly = 0;
+        const tagsHtml = [];
+        const waNames = [];
+
+        selected.forEach(id => {
+            const item = CATALOG[id];
+            if (!item) return;
+            oneTime += item.oneTime;
+            monthly += item.monthly;
+            let label = item.label;
+            if (id === 'ads') {
+                label += campaignMode === 'managed' ? ' (20% ניהול)' : ' (הדלקה/כיבוי עצמי)';
+            }
+            waNames.push(label);
+            tagsHtml.push(`<span class="chosen-tag">${item.icon} ${label} <button type="button" aria-label="הסר" onclick="toggleItem('${id}')">×</button></span>`);
+        });
+
+        document.getElementById('chosen-tags-wrap').innerHTML = tagsHtml.length
+            ? tagsHtml.join('')
+            : '<span style="font-size:0.82rem;color:var(--muted-text);">לחצו על העיגולים בשמש כדי להוסיף מוצרים</span>';
+
+        document.getElementById('campaign-mini-switch').style.display = selected.has('ads') ? 'inline-flex' : 'none';
+
+        const showPromo = !selected.has('bundle360') &&
+            ((selected.has('gmb') && selected.has('seo')) || (selected.has('seo') && selected.has('maint')) || (selected.has('gmb') && selected.has('maint')));
+        document.getElementById('promo-nudge-box').classList.toggle('show', showPromo);
+
+        const clients = parseInt(document.getElementById('goal-clients').value, 10);
+        const val = parseInt(document.getElementById('goal-value').value, 10);
+        document.getElementById('goal-clients-val').textContent = `${clients} לקוחות`;
+        document.getElementById('goal-value-val').textContent = `₪${val.toLocaleString('he-IL')}`;
+
+        document.getElementById('sum-onetime').textContent = `₪${oneTime.toLocaleString('he-IL')}`;
+        document.getElementById('sum-monthly').textContent = monthly > 0
+            ? `₪${monthly.toLocaleString('he-IL')}/ח׳` + (selected.has('ads') && campaignMode === 'managed' ? ' + 20%' : '')
+            : (selected.has('ads') && campaignMode === 'managed' ? '20% דמי ניהול' : '₪0');
+        document.getElementById('sum-revenue').textContent = `₪${(clients * val).toLocaleString('he-IL')}`;
+
+        const msg = `היי איגור, הרכבתי הצעה בשמש המוצרים באתר:\n✨ ${waNames.join(' | ') || 'שיחת ייעוץ'}\n🎯 יעד חודשי: ${clients} לקוחות (שווי ממוצע ₪${val.toLocaleString('he-IL')})\nאשמח שנדבר!`;
+        document.getElementById('wa-quote-btn').href = 'https://wa.me/972525155598?text=' + encodeURIComponent(msg);
+
+        renderSun();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.q-tab').forEach(btn => {
+            btn.addEventListener('click', () => renderQualityLevel(btn.dataset.level));
+        });
+        renderQualityLevel(3);
+        selectHub('youtube');
+    });
+</script>
+
+<script src="assets/gor-pro-hud.js?v=20261220_08" data-base="" defer></script>
 </body>
 </html>

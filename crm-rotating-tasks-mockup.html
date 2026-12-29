@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOR CRM — מוקאפ ווידג'ט מסתובב למשימות ולידים לחזרה (מחשב + סלולר)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Heebo', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 18% 14%, rgba(56, 189, 248, 0.22), transparent 44%),
+        radial-gradient(circle at 82% 82%, rgba(251, 191, 36, 0.14), transparent 44%),
+        linear-gradient(160deg, #060d22 0%, #0f2254 55%, #071029 100%);
+      color: #fff; min-height: 100vh; padding: 24px 18px 60px; line-height: 1.5;
+    }
+    .wrap { max-width: 1320px; margin: 0 auto; }
+
+    .top {
+      background: rgba(12, 26, 66, 0.76); border: 1px solid rgba(125,211,252,0.28);
+      backdrop-filter: blur(18px); border-radius: 20px; padding: 16px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .top h1 { font-size: clamp(1.2rem, 2.4vw, 1.65rem); font-weight: 900; }
+    .top h1 span { color: #38bdf8; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab {
+      padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(125,211,252,0.34);
+      background: rgba(255,255,255,0.06); color: #e2e8f0; font-family: inherit;
+      font-size: 0.82rem; font-weight: 800; cursor: pointer; transition: 0.18s ease;
+    }
+    .tab.on { background: #fff; color: #091433; border-color: #fff; box-shadow: 0 6px 20px rgba(56,189,248,0.28); }
+
+    /* Side-by-Side Stage: Desktop + Mobile */
+    .stage {
+      display: grid; grid-template-columns: 1.35fr 390px; gap: 24px; align-items: start;
+    }
+    .vp-label {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px; font-size: 0.88rem; font-weight: 800; color: #7dd3fc; padding: 0 6px;
+    }
+    .desktop-frame {
+      background: rgba(9, 19, 46, 0.86); border: 1.5px solid rgba(125,211,252,0.3);
+      border-radius: 24px; padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.48);
+      min-height: 540px;
+    }
+    .phone-frame {
+      background: #060b1c; border: 3px solid rgba(148,163,184,0.38);
+      border-radius: 38px; padding: 14px; box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+      position: sticky; top: 20px;
+    }
+    .notch { width: 110px; height: 18px; background: #000; border-radius: 999px; margin: 0 auto 12px; }
+    .phone-screen {
+      background: linear-gradient(165deg, #0c1c48, #081230);
+      border-radius: 26px; padding: 14px; min-height: 560px; overflow: hidden;
+    }
+
+    /* Common Live Card Styles */
+    .hud-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 14px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800;
+    }
+    .p-hot { background: rgba(251,113,133,0.22); color: #fecdd3; border: 1px solid rgba(251,113,133,0.45); }
+    .p-warn { background: rgba(251,191,36,0.2); color: #fde68a; border: 1px solid rgba(251,191,36,0.42); }
+    .p-cyan { background: rgba(56,189,248,0.2); color: #bae6fd; border: 1px solid rgba(56,189,248,0.42); }
+    .p-ok { background: rgba(52,211,153,0.2); color: #a7f3d0; border: 1px solid rgba(52,211,153,0.42); }
+
+    .act-btn {
+      padding: 7px 12px; border-radius: 999px; border: none; font-family: inherit;
+      font-size: 0.76rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-call { background: #fff; color: #091433; }
+    .btn-wa { background: #10b981; color: #fff; }
+    .btn-done { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+
+    /* Option 1: 3D Rotating Carousel Drum */
+    .drum-stage {
+      perspective: 1100px; height: 270px; position: relative;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .drum-card {
+      position: absolute; width: 320px; border-radius: 20px; padding: 16px;
+      background: linear-gradient(155deg, rgba(22, 48, 114, 0.94), rgba(10, 22, 58, 0.96));
+      border: 1.5px solid rgba(125,211,252,0.4);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+    .drum-card h3 { font-size: 1.08rem; font-weight: 900; margin: 8px 0 4px; }
+    .drum-card p { font-size: 0.82rem; color: #cbd5e1; margin-bottom: 12px; }
+
+    /* Option 2: Rotating AI Radar Wheel */
+    .radar-grid { display: grid; grid-template-columns: 230px 1fr; gap: 20px; align-items: center; }
+    .radar-wheel {
+      width: 215px; height: 215px; border-radius: 50%; margin: 0 auto; position: relative;
+      background: radial-gradient(circle, rgba(56,189,248,0.18), rgba(10,22,58,0.9));
+      border: 2px solid rgba(56,189,248,0.45);
+      display: flex; align-items: center; justify-content: center; text-align: center;
+    }
+    .radar-ring {
+      position: absolute; inset: 8px; border-radius: 50%;
+      border: 2px dashed rgba(251, 191, 36, 0.55);
+      animation: spinSlow 14s linear infinite;
+    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+    /* Option 3: 3D Flip Deck */
+    .flip-stage { perspective: 1000px; min-height: 245px; display: flex; align-items: center; justify-content: center; }
+    .flip-card {
+      width: 100%; max-width: 480px; border-radius: 22px; padding: 20px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(12,26,66,0.8));
+      border: 1.5px solid rgba(251,191,36,0.45);
+      transition: transform 0.55s ease;
+    }
+    .flip-card.turning { transform: rotateY(18deg) scale(0.97); }
+
+    /* Mini Queue List Below */
+    .q-list { display: grid; gap: 8px; margin-top: 16px; }
+    .q-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px; padding: 9px 12px; font-size: 0.82rem; cursor: pointer;
+    }
+    .q-row.on { border-color: #38bdf8; background: rgba(56,189,248,0.14); }
+
+    @media (max-width: 1020px) {
+      .stage { grid-template-columns: 1fr; }
+      .phone-frame { position: static; max-width: 390px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>מוקאפ: <span>רדאר משימות ולידים מסתובב</span> ל-GOR CRM</h1>
+        <small style="color:#cbd5e1">תצוגת מחשב + סלולר זה לצד זה · בחר את הסגנון שהכי מדליק אותך</small>
+      </div>
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-m="1">1. תוף 3D מסתובב (קרוסלה חיה)</button>
+        <button class="tab" data-m="2">2. מכ"ם AI מסתובב (עדיפויות)</button>
+        <button class="tab" data-m="3">3. חפיסת כרטיסים מתהפכת 3D</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <!-- DESKTOP VIEW -->
+      <div>
+        <div class="vp-label">
+          <span>💻 תצוגת מחשב (Desktop — GOR CRM)</span>
+          <span style="color:#fde68a;font-size:0.78rem">מסתובב אוטומטית כל 3.5 שניות</span>
+        </div>
+        <div class="desktop-frame" id="desktopView"></div>
+      </div>
+
+      <!-- MOBILE VIEW -->
+      <div>
+        <div class="vp-label">
+          <span>📱 תצוגת סלולר (Mobile)</span>
+          <span style="color:#34d399;font-size:0.76rem">מותאם לאצבע 100%</span>
+        </div>
+        <div class="phone-frame">
+          <div class="notch"></div>
+          <div class="phone-screen" id="mobileView"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TASKS = [
+      { id:1, kind:'ליד חם לחזרה', cls:'p-hot', title:'קו איכות – שיפוצים (050-9840407)', desc:'ביקש הצעת מחיר לקידום אורגני • חזרה דחופה תוך 15 דק׳', who:'מתן / מוקד', time:'עכשיו 🔥' },
+      { id:2, kind:'משימה דחופה', cls:'p-warn', title:'אישור סרטון Reels ללקוח RMS', desc:'אבישי העלה גרסה סופית מ-Clips revolution • ממתין לאישור', who:'אבישי + מתן', time:'היום 16:00' },
+      { id:3, kind:'חוסר מענה #2', cls:'p-cyan', title:'פלס שיפוצים – גרגורי (055-4538425)', desc:'לא ענה בבוקר • שלח לוואטסאפ תזכורת אוטומטית', who:'נציג מכירות', time:'עוד 20 דק׳' },
+      { id:4, kind:'משימת פיתוח', cls:'p-ok', title:'חיבור פיקסל + CRM ללקוח חדש', desc:'בילי סיימה דף נחיתה • נשאר לבדוק אירוע Lead ב-Meta', who:'בילי דבוש', time:'מחר 10:00' }
+    ];
+
+    let mode = 1, curIdx = 0;
+
+    function renderAll() {
+      renderDesktop();
+      renderMobile();
+    }
+
+    function renderDesktop() {
+      const box = document.getElementById('desktopView');
+      const cur = TASKS[curIdx];
+      let mainHtml = '';
+
+      if (mode === 1) {
+        mainHtml = `
+          <div class="drum-stage">
+            ${TASKS.map((t, i) => {
+              let diff = i - curIdx;
+              if (diff > 2) diff -= TASKS.length;
+              if (diff < -2) diff += TASKS.length;
+              const x = diff * 220;
+              const z = -Math.abs(diff) * 140;
+              const rot = Math.max(-28, Math.min(28, diff * -18));
+              const op = diff === 0 ? 1 : Math.abs(diff) === 1 ? 0.65 : 0;
+              const sc = diff === 0 ? 1.04 : 0.84;
+              return `
+                <div class="drum-card" style="transform:translate3d(${x}px, 0, ${z}px) scale(${sc}) rotateY(${rot}deg);opacity:${op};z-index:${10-Math.abs(diff)}">
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <span class="pill ${t.cls}">${t.kind}</span>
+                    <small style="color:#94a3b8;font-weight:700">${t.time}</small>
+                  </div>
+                  <h3>${t.title}</h3>
+                  <p>${t.desc}</p>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <button class="act-btn btn-call" onclick="nextTask()">📞 חייג עכשיו</button>
+                    <button class="act-btn btn-wa" onclick="nextTask()">💬 וואטסאפ</button>
+                    <button class="act-btn btn-done" onclick="nextTask()">✓ טופל</button>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>`;
+      } else if (mode === 2) {
+        mainHtml = `
+          <div class="radar-grid">
+            <div class="radar-wheel">
+              <div class="radar-ring"></div>
+              <div>
+                <div style="font-size:0.75rem;color:#7dd3fc;font-weight:800">מיקוד AI חי</div>
+                <div style="font-size:2.1rem;font-weight:900;color:#fff">${curIdx + 1}/${TASKS.length}</div>
+                <div style="font-size:0.78rem;color:#fde68a;font-weight:700">${cur.time}</div>
+              </div>
+            </div>
+            <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(125,211,252,0.3);border-radius:20px;padding:18px">
+              <span class="pill ${cur.cls}">${cur.kind}</span>
+              <h3 style="font-size:1.25rem;margin:10px 0 6px">${cur.title}</h3>
+              <p style="color:#cbd5e1;font-size:0.88rem;margin-bottom:14px">${cur.desc}</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="act-btn btn-call" onclick="nextTask()">📞 פתח לטיפול</button>
+                <button class="act-btn btn-wa" onclick="nextTask()">💬 שלח הודעה</button>
+                <button class="act-btn btn-done" onclick="nextTask()">↻ הבא בתור</button>
+              </div>
+            </div>
+          </div>`;
+      } else {
+        mainHtml = `
+          <div class="flip-stage">
+            <div class="flip-card" id="flipDesk">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="pill ${cur.cls}">${cur.kind}</span>
+                <span style="font-size:0.78rem;color:#fde68a;font-weight:800">אחראי: ${cur.who}</span>
+              </div>
+              <h3 style="font-size:1.3rem;margin:12px 0 6px">${cur.title}</h3>
+              <p style="color:#cbd5e1;font-size:0.9rem;margin-bottom:16px">${cur.desc}</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="act-btn btn-call" onclick="nextTask()">📞 חייג עכשיו</button>
+                <button class="act-btn btn-wa" onclick="nextTask()">💬 וואטסאפ מהיר</button>
+                <button class="act-btn btn-done" onclick="nextTask()">↻ סובב למשימה הבאה</button>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      box.innerHTML = `
+        <div class="hud-bar">
+          <div><b style="font-size:1rem">מוקד פעולה חי · משימות ולידים לחזרה</b><div style="font-size:0.78rem;color:#94a3b8">מסתובב אוטומטית או בלחיצה</div></div>
+          <div style="display:flex;gap:6px">
+            <button class="act-btn btn-done" onclick="prevTask()">→</button>
+            <button class="act-btn btn-done" onclick="nextTask()">←</button>
+          </div>
+        </div>
+        ${mainHtml}
+        <div class="q-list">
+          ${TASKS.map((t, i) => `
+            <div class="q-row${i===curIdx?' on':''}" onclick="setTask(${i})">
+              <div style="display:flex;align-items:center;gap:8px"><span class="pill ${t.cls}">${t.kind}</span><b>${t.title}</b></div>
+              <span style="color:#94a3b8;font-size:0.76rem">${t.time}</span>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    function renderMobile() {
+      const box = document.getElementById('mobileView');
+      const cur = TASKS[curIdx];
+      box.innerHTML = `
+        <div class="hud-bar" style="margin-bottom:10px">
+          <b style="font-size:0.9rem">GOR AI · תור חי (${curIdx+1}/${TASKS.length})</b>
+          <span class="pill ${cur.cls}">${cur.time}</span>
+        </div>
+        ${mode === 2 ? `
+          <div class="radar-wheel" style="width:130px;height:130px;margin-bottom:12px">
+            <div class="radar-ring"></div>
+            <div><b style="font-size:1.35rem">${curIdx+1}/${TASKS.length}</b><div style="font-size:0.68rem;color:#7dd3fc">מכ"ם פעיל</div></div>
+          </div>` : ''}
+        <div style="background:linear-gradient(155deg,rgba(24,52,124,0.92),rgba(10,22,58,0.95));border:1.5px solid rgba(56,189,248,0.45);border-radius:18px;padding:14px;margin-bottom:12px">
+          <span class="pill ${cur.cls}">${cur.kind}</span>
+          <h4 style="font-size:1rem;font-weight:900;margin:8px 0 4px">${cur.title}</h4>
+          <p style="font-size:0.78rem;color:#cbd5e1;margin-bottom:12px">${cur.desc}</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <button class="act-btn btn-call" style="justify-content:center" onclick="nextTask()">📞 חייג</button>
+            <button class="act-btn btn-wa" style="justify-content:center" onclick="nextTask()">💬 וואטסאפ</button>
+          </div>
+          <button class="act-btn btn-done" style="width:100%;justify-content:center;margin-top:8px" onclick="nextTask()">↻ סובב למשימה הבאה</button>
+        </div>
+        <div class="q-list" style="margin-top:8px">
+          ${TASKS.map((t, i) => `
+            <div class="q-row${i===curIdx?' on':''}" style="padding:7px 10px;font-size:0.75rem" onclick="setTask(${i})">
+              <b style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.title}</b>
+              <span style="color:#7dd3fc;flex-shrink:0">${t.time}</span>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    window.nextTask = function() { curIdx = (curIdx + 1) % TASKS.length; renderAll(); };
+    window.prevTask = function() { curIdx = (curIdx - 1 + TASKS.length) % TASKS.length; renderAll(); };
+    window.setTask = function(i) { curIdx = i; renderAll(); };
+
+    document.querySelectorAll('#tabs .tab').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#tabs .tab').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      mode = +b.dataset.m;
+      renderAll();
+    }));
+
+    renderAll();
+    setInterval(() => { curIdx = (curIdx + 1) % TASKS.length; renderAll(); }, 3500);
+  </script>
+</body>
+</html>

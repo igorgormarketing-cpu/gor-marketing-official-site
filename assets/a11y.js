@@ -54,13 +54,18 @@
         const close = document.getElementById('gorA11yCloseBtn');
 
         function togglePanel(open) {
-            const isVisible = open !== undefined ? open : panel.style.display !== 'none';
-            panel.style.display = isVisible ? 'none' : 'block';
-            trigger.setAttribute('aria-expanded', !isVisible);
+            const shouldOpen = typeof open === 'boolean' ? open : panel.style.display === 'none';
+            panel.style.display = shouldOpen ? 'block' : 'none';
+            trigger.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
         }
 
         trigger.onclick = () => togglePanel();
         close.onclick = () => togglePanel(false);
+        document.addEventListener('click', (e) => {
+            if (panel.style.display === 'block' && !widgetContainer.contains(e.target)) {
+                togglePanel(false);
+            }
+        });
 
         // Keyboard Shortcut Alt+A
         document.addEventListener('keydown', (e) => {

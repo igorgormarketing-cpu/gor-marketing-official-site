@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A/B Testing Mockup — וריאציות בקווים דקים למחשבון ה-ROI | GOR Marketing</title>
+    <link rel="stylesheet" href="styles.min.css?v=135_bento_fix">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            background: radial-gradient(circle at 50% 0%, #141c30 0%, #06080f 75%) !important;
+            color: #fff;
+            font-family: 'Heebo', sans-serif;
+            margin: 0;
+            padding: 24px 16px 50px;
+            line-height: 1.55;
+        }
+        .wrap { max-width: 1100px; margin: 0 auto; }
+        .head { text-align: center; margin-bottom: 26px; }
+        .head h1 {
+            margin: 0 0 8px;
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 800;
+            color: #fff;
+        }
+        .head p { margin: 0; color: #94a3b8; font-size: 0.95rem; }
+        .var-card {
+            background: rgba(13, 18, 32, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 22px;
+        }
+        .var-label {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 999px;
+            padding: 3px 12px;
+            margin-bottom: 12px;
+        }
+        /* Variation A: Ultra-thin minimal strip */
+        .v-a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 16px 20px;
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .v-a-btn {
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 215, 0, 0.55);
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        /* Variation B: Thin Glass Split + Mini Visual Sun */
+        .v-b {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 16px;
+            align-items: center;
+            padding: 18px 20px;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 16px;
+            background: rgba(16, 23, 42, 0.55);
+        }
+        .v-b-sun {
+            border: 1px dashed rgba(56, 189, 248, 0.35);
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: #bae6fd;
+        }
+        /* Variation C: 15s Idle Modal Preview */
+        .v-c-box {
+            max-width: 440px;
+            margin: 0 auto;
+            border: 1px solid rgba(16, 185, 129, 0.38);
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            background: rgba(12, 18, 32, 0.9);
+        }
+        @media (max-width: 720px) { .v-b { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="head">
+        <h1>A/B Testing Mockup — שילוב מחשבון ה-ROI בקווים דקים</h1>
+        <p>כל הווריאציות בנויות עם מסגרות <code>1px</code> דקיקות ואווריריות כדי לא להכביד על הגרפיקה הקיימת בדף הבית.</p>
+    </div>
+
+    <div class="var-card">
+        <span class="var-label">וריאציה A (מותקנת כברירת מחדל מתחת לצוות) — פס אוורירי דקיק</span>
+        <div class="v-a">
+            <div>
+                <strong style="font-size:1.1rem; display:block; margin-bottom:4px;">עכשיו שראיתם את הצוות — בדקו מה מתאים לעסק שלכם בפלטפורמת ה-ROI</strong>
+                <span style="font-size:0.84rem; color:#94a3b8;">👁️ 5 רמות אתרים • ☀️ שמש המוצרים • ♻️ רגנרטור לידים (₪100 קיזוז)</span>
+            </div>
+            <a href="calculator-showcase.html" class="v-a-btn">לפלטפורמת ה-ROI ←</a>
+        </div>
+    </div>
+
+    <div class="var-card">
+        <span class="var-label">וריאציה B — פס דק עם הצצה ויזואלית לשמש המוצרים</span>
+        <div class="v-b">
+            <div>
+                <strong style="font-size:1.12rem; display:block; margin-bottom:6px;">רוצים לדעת מראש כמה העסק יכול להרוויח?</strong>
+                <p style="margin:0 0 12px; font-size:0.88rem; color:#cbd5e1;">הרכיבו לבד בשמש המוצרים, השוו 5 רמות אתרים וראו הערכת החזר השקעה תוך 30 שניות.</p>
+                <a href="calculator-showcase.html" class="v-a-btn" style="border-color:rgba(56,189,248,0.6); color:#7dd3fc; background:rgba(56,189,248,0.1);">פתח מחשבון ROI ←</a>
+            </div>
+            <div class="v-b-sun">
+                <div style="font-size:1.5rem; margin-bottom:4px;">☀️</div>
+                <strong>שמש המוצרים</strong><br>
+                אתר • גוגל • מטא • יוטיוב • TWIN
+            </div>
+        </div>
+    </div>
+
+    <div class="var-card">
+        <span class="var-label">וריאציה C — חלון קופץ חכם אחרי 15 שניות ללא פעולה (מותקן ב-index.html)</span>
+        <div class="v-c-box">
+            <div style="font-size:1.5rem; margin-bottom:6px;">☀️</div>
+            <strong style="font-size:1.1rem; display:block; margin-bottom:6px;">אממ, מחפשים כיוון ברור לעסק?</strong>
+            <p style="margin:0 0 14px; font-size:0.88rem; color:#cbd5e1;">בנינו עבורכם את פלטפורמת ה-ROI של GOR Marketing — רואים בעיניים מה מתאים וכמה זה מחזיר.</p>
+            <a href="calculator-showcase.html" class="v-a-btn" style="display:block; background:linear-gradient(135deg,#ffd700,#f59e0b); color:#090d16; border:none;">בואו נבדוק תוך דקה ←</a>
+        </div>
+    </div>
+
+    <div style="text-align:center; margin-top:16px;">
+        <a href="index.html" style="color:#7dd3fc; text-decoration:none; font-weight:700; margin-left:18px;">← צפה בדף הבית (גרסה A)</a>
+        <a href="index.html?ab=B" style="color:#ffd700; text-decoration:none; font-weight:700;">← צפה בדף הבית (גרסה B)</a>
+    </div>
+</div>
+</body>
+</html>

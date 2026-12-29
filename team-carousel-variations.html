@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOR MARKETING — וריאציות לקרוסלת עובדים עדינה + עיצוב כרטיס עובד</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Heebo', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.2), transparent 44%),
+        radial-gradient(circle at 80% 80%, rgba(251, 191, 36, 0.12), transparent 44%),
+        linear-gradient(160deg, #060d22 0%, #0f2254 55%, #071029 100%);
+      color: #fff; min-height: 100vh; padding: 26px 18px 70px; line-height: 1.5;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .head {
+      text-align: center; margin-bottom: 26px;
+      background: rgba(12, 26, 66, 0.7); border: 1px solid rgba(125,211,252,0.26);
+      border-radius: 20px; padding: 18px 22px; backdrop-filter: blur(16px);
+    }
+    .head h1 { font-size: clamp(1.35rem, 2.8vw, 1.95rem); font-weight: 900; margin-bottom: 6px; }
+    .head h1 span { color: #38bdf8; }
+    .head p { color: #cbd5e1; font-size: 0.92rem; }
+
+    .sec-title {
+      font-size: 1.15rem; font-weight: 900; margin: 28px 0 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .badge {
+      padding: 3px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+      background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.38); color: #bae6fd;
+    }
+    .badge.gold { background: rgba(251,191,36,0.18); border-color: rgba(251,191,36,0.42); color: #fde68a; }
+
+    .var-box {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 22px; padding: 18px 20px; margin-bottom: 20px;
+    }
+    .var-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .var-top b { font-size: 0.98rem; }
+
+    .tray {
+      display: flex; gap: 14px; overflow-x: auto; padding: 8px 6px 12px;
+      perspective: 1000px; scrollbar-width: none; justify-content: center; flex-wrap: wrap;
+    }
+
+    /* Variation 1: Compact Studio Capsule */
+    .v1-card {
+      width: 215px; border-radius: 20px; padding: 14px 12px; text-align: center;
+      background: linear-gradient(170deg, rgba(255,255,255,0.06), rgba(12,26,66,0.5));
+      border: 1px solid rgba(125,211,252,0.22); transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .v1-card:hover { transform: translateY(-4px) rotateY(-4deg); border-color: #38bdf8; }
+    .v1-pic {
+      width: 92px; height: 92px; border-radius: 50%; margin: 0 auto 10px; overflow: hidden;
+      border: 2px solid rgba(56,189,248,0.55); box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    }
+    .v1-pic img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .v1-card h4 { font-size: 0.96rem; font-weight: 900; margin-bottom: 2px; }
+    .v1-card small { display: block; color: #7dd3fc; font-size: 0.72rem; font-weight: 700; margin-bottom: 6px; }
+    .v1-card p { font-size: 0.76rem; color: #cbd5e1; margin-bottom: 10px; min-height: 36px; }
+    .btn-sm {
+      padding: 6px 13px; border-radius: 999px; border: none; background: rgba(255,255,255,0.12);
+      color: #fff; font-family: inherit; font-size: 0.75rem; font-weight: 800; cursor: pointer;
+    }
+    .btn-sm:hover { background: #38bdf8; color: #091433; }
+
+    /* Variation 2: Slim Glass Face Card */
+    .v2-card {
+      width: 220px; border-radius: 18px; overflow: hidden;
+      background: rgba(15,32,78,0.45); border: 1px solid rgba(255,255,255,0.14);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .v2-card:hover { transform: translateY(-4px); border-color: #fbbf24; }
+    .v2-pic { width: 100%; height: 145px; overflow: hidden; position: relative; }
+    .v2-pic img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .v2-body { padding: 11px 12px; }
+    .v2-body h4 { font-size: 0.94rem; font-weight: 900; }
+    .v2-body small { display: block; color: #fde68a; font-size: 0.71rem; font-weight: 700; margin-bottom: 5px; }
+    .v2-body p { font-size: 0.75rem; color: #cbd5e1; margin-bottom: 8px; }
+
+    /* Variation 3: Minimal Floating Circle & 2 Lines */
+    .v3-card {
+      width: 190px; padding: 10px; text-align: center; background: transparent;
+      transition: transform 0.22s ease;
+    }
+    .v3-card:hover { transform: translateY(-4px) scale(1.03); }
+    .v3-pic {
+      width: 106px; height: 106px; border-radius: 26px; margin: 0 auto 8px; overflow: hidden;
+      box-shadow: 0 14px 32px rgba(56,189,248,0.22);
+    }
+    .v3-pic img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .v3-card h4 { font-size: 0.95rem; font-weight: 900; }
+    .v3-card p { font-size: 0.75rem; color: #94a3b8; margin: 3px 0 8px; }
+
+    /* Part 2: Employee Card Modal Variations */
+    .card-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .c-tab {
+      padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(125,211,252,0.3);
+      background: rgba(255,255,255,0.06); color: #e2e8f0; font-family: inherit;
+      font-size: 0.82rem; font-weight: 800; cursor: pointer;
+    }
+    .c-tab.on { background: #fff; color: #091433; border-color: #fff; }
+    .emp-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .e-pill {
+      padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2);
+      background: transparent; color: #bae6fd; font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .e-pill.on { background: #38bdf8; color: #091433; border-color: #38bdf8; }
+
+    .card-preview {
+      background: linear-gradient(155deg, rgba(16, 36, 92, 0.92), rgba(9, 19, 46, 0.96));
+      border: 1.5px solid rgba(125, 211, 252, 0.34); border-radius: 24px; padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .cp-a-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 16px; }
+    .cp-a-head img { width: 96px; height: 96px; border-radius: 22px; object-fit: cover; object-position: top; border: 2px solid rgba(56,189,248,0.5); }
+    .cp-works { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    .cp-w { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 12px; }
+    .cp-b-grid { display: grid; grid-template-columns: 240px 1fr; gap: 22px; align-items: center; }
+    .cp-b-grid img { width: 100%; height: 290px; border-radius: 20px; object-fit: cover; object-position: top; }
+    @media (max-width: 780px) {
+      .cp-works, .cp-b-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <h1>אפשרויות לקרוסלת עובדים עדינה + <span>עיצוב כרטיס העובד</span></h1>
+      <p>הקטנתי את הקרוסלה לקו האתר (פנים + 2–3 שורות + כניסה לכרטיס), ולמטה תוכל לבחור איך ייראה הכרטיס של כל עובד</p>
+    </div>
+
+    <!-- PART 1: CAROUSEL VARIATIONS -->
+    <div class="sec-title">חלק 1 · בחר וריאציה לקרוסלה באתר (קטנה, עדינה, פנים + 2–3 שורות)</div>
+
+    <div class="var-box">
+      <div class="var-top">
+        <b>וריאציה 1 (מומלצת): קפסולות פנים עגולות + 2 שורות נקיות</b>
+        <span class="badge gold">משתלב בול בקו האתר · גובה קומפקטי</span>
+      </div>
+      <div class="tray" id="tray1"></div>
+    </div>
+
+    <div class="var-box">
+      <div class="var-top">
+        <b>וריאציה 2: כרטיסי זכוכית דקים (פורטרט פנים `145px` + 2 שורות)</b>
+        <span class="badge">נראה כמו כרטיס עסקי מסודר</span>
+      </div>
+      <div class="tray" id="tray2"></div>
+    </div>
+
+    <div class="var-box">
+      <div class="var-top">
+        <b>וריאציה 3: פורטרטים מרחפים ללא מסגרת + 2 שורות</b>
+        <span class="badge">הכי אוורירי ומינימליסטי</span>
+      </div>
+      <div class="tray" id="tray3"></div>
+    </div>
+
+    <!-- PART 2: EMPLOYEE CARD DESIGN MOCKUPS -->
+    <div class="sec-title">חלק 2 · בחר איך ייראה הכרטיס האישי שנפתח לכל עובד</div>
+    <div class="card-tabs" id="cardTabs">
+      <button class="c-tab on" data-ct="a">סגנון א': כרטיס Aero Glass מרכזי (מודאל)</button>
+      <button class="c-tab" data-ct="b">סגנון ב': כרטיס מסך מפוצל (תמונה גדולה + פורטפוליו)</button>
+      <button class="c-tab" data-ct="c">סגנון ג': פרופיל מורחב + כפתור פנייה ישירה</button>
+    </div>
+    <div class="emp-pills" id="empPills"></div>
+    <div class="card-preview" id="cardPreview"></div>
+  </div>
+
+  <script>
+    const EMP = [
+      { id:'matan', name:'מתן', role:'מנהל תיקי לקוחות ו-AI', short:'חיבור אישי מהיר, פתרון לכל בעיה והטמעת כלי AI.', photo:'assets/team/matan-office.jpg?v=2',
+        cv:['מתחבר לאנשים בקלות עם תשוקה לעבודה אישית וליווי צמוד.','מוצא פתרון יצירתי ומהיר לכל בעיה ואתגר עסקי.','מתמחה בשילוב כלי AI לקידום וייעול תהליכים ללקוח.'],
+        works:[{t:'ליווי לקוחות צמוד',d:'התאמת פתרון מדויק לכל עסק.'},{t:'הטמעת AI',d:'אוטומציה ותוכן חכם ללקוחות.'},{t:'שימור ותוצאות',d:'מעקב יומיומי ושקיפות מלאה.'}] },
+      { id:'billy', name:'בילי דבוש', role:'מתכנתת Full-Stack', short:'בניית אתרים מהירים, מערכות CRM וחיבורי API.', photo:'assets/team/billy-dev.jpg?v=2',
+        cv:['בונה אתרים מהירים, דפי נחיתה ומערכות CRM בקוד נקי.','אינטגרציות API, בסיסי נתונים (Supabase) ובוטים חכמים.','אבטחת מידע קפדנית וציון מהירות 95–100 בגוגל.'],
+        works:[{t:'מערכות CRM',d:'פיתוח ממשקים חכמים לענן.'},{t:'אתרים מהירים',d:'קוד נקי ורספונסיבי ב-100%.'},{t:'אוטומציות API',d:'חיבורי לידים בזמן אמת.'}] },
+      { id:'avishay', name:'אבישי סלאמה', role:'גרפיקה וסאונד · Clips revolution', short:'הפקות וידאו, פרסומות וקליפים שהופכים רעיון למכירה.', photo:'assets/team/avishay-studio.jpg?v=2',
+        cv:['מוביל הפקות תוכן דיגיטלי, פרסומות וקליפים שמניעים תוצאות.','תחת המותג Clips revolution מספק מעטפת הפקה ממוקדת מטרה.','חיבור בין גרפיקה, וידאו וסאונד לכלי מכירה אפקטיבי.'],
+        works:[{t:'Clips revolution',d:'הפקות פרסומות וקליפים.'},{t:'עיצוב סאונד',d:'פסקול ועריכה ברמת אולפן.'},{t:'קריאייטיב',d:'מודעות בעלות נוכחות חזקה.'}] },
+      { id:'mintz', name:'אוגל מינץ', role:'שירות חיצוני · אבטחה ותשתיות', short:'אבטחת מידע, סייבר ותשתיות (מינץ תקשורת חדרה).', photo:'assets/team/ogel-mintz.jpg?v=2',
+        cv:['שותף חיצוני מטעם מינץ מערכות תקשורת (חדרה).','הקמת רשתות ארגוניות, ארונות תקשורת וגיבויים.','הגנת סייבר ואבטחת מידע לעסקים של GOR.'],
+        works:[{t:'תשתיות תקשורת',d:'רשתות יציבות לעסקים.'},{t:'אבטחת מידע',d:'הגנת סייבר והקשחה.'},{t:'שירות חיצוני',d:'מעטפת טכנולוגית צמודה.'}] }
+    ];
+
+    document.getElementById('tray1').innerHTML = EMP.map(e => `
+      <div class="v1-card">
+        <div class="v1-pic"><img src="${e.photo}" alt="${e.name}"></div>
+        <h4>${e.name}</h4>
+        <small>${e.role}</small>
+        <p>${e.short}</p>
+        <button class="btn-sm" onclick="selectEmp('${e.id}')">לכרטיס ←</button>
+      </div>`).join('');
+
+    document.getElementById('tray2').innerHTML = EMP.map(e => `
+      <div class="v2-card">
+        <div class="v2-pic"><img src="${e.photo}" alt="${e.name}"></div>
+        <div class="v2-body">
+          <h4>${e.name}</h4>
+          <small>${e.role}</small>
+          <p>${e.short}</p>
+          <button class="btn-sm" onclick="selectEmp('${e.id}')">לכרטיס המלא ←</button>
+        </div>
+      </div>`).join('');
+
+    document.getElementById('tray3').innerHTML = EMP.map(e => `
+      <div class="v3-card">
+        <div class="v3-pic"><img src="${e.photo}" alt="${e.name}"></div>
+        <h4>${e.name}</h4>
+        <p>${e.role}</p>
+        <button class="btn-sm" onclick="selectEmp('${e.id}')">פתח כרטיס ←</button>
+      </div>`).join('');
+
+    let curStyle = 'a', curEmp = 'matan';
+    function renderCardPreview() {
+      const e = EMP.find(x => x.id === curEmp) || EMP[0];
+      document.getElementById('empPills').innerHTML = EMP.map(x => `<button class="e-pill${x.id===curEmp?' on':''}" onclick="selectEmp('${x.id}')">${x.name}</button>`).join('');
+      const box = document.getElementById('cardPreview');
+      if (curStyle === 'a') {
+        box.innerHTML = `
+          <div class="cp-a-head">
+            <img src="${e.photo}" alt="${e.name}">
+            <div><span class="badge" style="margin-bottom:6px;display:inline-block">${e.role}</span><h3 style="font-size:1.4rem;font-weight:900">${e.name}</h3></div>
+          </div>
+          <ul style="list-style:none;display:grid;gap:6px;margin-bottom:14px;color:#e2e8f0;font-size:0.88rem">${e.cv.map(l=>`<li>• ${l}</li>`).join('')}</ul>
+          <b style="font-size:0.9rem">פרויקטים נבחרים:</b>
+          <div class="cp-works">${e.works.map(w=>`<div class="cp-w"><b style="color:#7dd3fc;display:block;font-size:0.84rem">${w.t}</b><span style="font-size:0.78rem;color:#cbd5e1">${w.d}</span></div>`).join('')}</div>`;
+      } else if (curStyle === 'b') {
+        box.innerHTML = `
+          <div class="cp-b-grid">
+            <img src="${e.photo}" alt="${e.name}">
+            <div>
+              <span class="badge gold" style="margin-bottom:8px;display:inline-block">${e.role}</span>
+              <h3 style="font-size:1.5rem;font-weight:900;margin-bottom:8px">${e.name}</h3>
+              <ul style="list-style:none;display:grid;gap:6px;margin-bottom:14px;color:#e2e8f0;font-size:0.88rem">${e.cv.map(l=>`<li>• ${l}</li>`).join('')}</ul>
+              <div class="cp-works">${e.works.map(w=>`<div class="cp-w"><b style="color:#fde68a;display:block;font-size:0.82rem">${w.t}</b><span style="font-size:0.76rem;color:#cbd5e1">${w.d}</span></div>`).join('')}</div>
+            </div>
+          </div>`;
+      } else {
+        box.innerHTML = `
+          <div class="cp-a-head" style="justify-content:space-between">
+            <div style="display:flex;align-items:center;gap:14px">
+              <img src="${e.photo}" alt="${e.name}">
+              <div><h3 style="font-size:1.4rem;font-weight:900">${e.name}</h3><span class="badge">${e.role}</span></div>
+            </div>
+            <button class="btn-sm" style="background:#10b981;color:#fff;padding:10px 18px;font-size:0.84rem">💬 דבר עם ${e.name} בוואטסאפ</button>
+          </div>
+          <p style="color:#cbd5e1;font-size:0.9rem;margin-bottom:12px">${e.cv.join(' ')}</p>
+          <div class="cp-works">${e.works.map(w=>`<div class="cp-w"><b style="color:#7dd3fc;display:block;font-size:0.84rem">${w.t}</b><span style="font-size:0.78rem;color:#cbd5e1">${w.d}</span></div>`).join('')}</div>`;
+      }
+    }
+    window.selectEmp = function(id) { curEmp = id; renderCardPreview(); };
+    document.querySelectorAll('#cardTabs .c-tab').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#cardTabs .c-tab').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      curStyle = b.dataset.ct;
+      renderCardPreview();
+    }));
+    renderCardPreview();
+  </script>
+</body>
+</html>

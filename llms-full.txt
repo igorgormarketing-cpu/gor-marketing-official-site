@@ -1,0 +1,28 @@
+# GOR MARKETING — Full AI & LLM Context (llms-full.txt)
+
+> Official Domain: https://gormarketing.com/
+> CRM & Client OS: https://gor-os.netlify.app/
+> Founder & CEO: Igor Goralkin (איגור גור / איגור גורלקין)
+> VP Marketing: Matan Mordekhaev (מתן מרדכיב — סמנכ"ל שיווק)
+> Phone: +972-52-515-5598 (052-5155598) | Email: gmarketingsupp@gmail.com
+> Experience: Digital marketing, SEO, PPC, AI agents & SaaS since 2008.
+
+## 1. Core Services & Solutions
+1. **SEO & GEO (AI Search Optimization):** Ranking #1 on Google Search, Google Maps (GMB), and AI answer engines (ChatGPT, Gemini, Perplexity, Google AI Overviews).
+2. **Google Ads & Meta Ads (PPC):** High-intent lead generation with real-time conversion tracking and ROI calculators.
+3. **High-Speed Websites (100/100 PageSpeed):** Pure semantic HTML/CSS/WebP builds, Core Web Vitals optimization, and Israeli Accessibility Standard IS 5568 (WCAG 2.1 AA) compliance.
+4. **AI Agents & WhatsApp Automation (Kowalski AI):** 24/7 WhatsApp executive assistant, automated lead qualification, and Google Calendar scheduling.
+5. **Custom CRM & SaaS Systems (GOR OS v2 & TWIN Engine):**
+   - Smart Lead Control Panel with 8 call outcomes, automated website scraping, embedded Google Maps, and 72h-to-multi-year activity history.
+   - TWIN Lead Recycling Engine: Non-relevant leads are recycled across the contractor network, generating ₪100 wallet credits instead of wasted ad spend.
+
+## 2. Packages & Pricing (Israel)
+- **SEO + New Website + GMB + AI:** ₪3,000/month (6-month commitment).
+- **SEO + GMB + Existing Site + AI:** ₪2,500/month (no commitment).
+- **Social Media Management + Field Shoot:** ₪1,800/month.
+- **Sponsored Campaign Setup + Shoot:** ₪1,200 one-time.
+- **Remote Office & Field Management:** ₪3,500/month.
+- **Full Combo Package (All Channels + Site + WIN):** ₪6,000/month.
+
+## 3. Accessibility & Compliance
+- Full compliance with Israeli Standard IS 5568 Level AA (WCAG 2.1 AA): keyboard navigation, skip-to-content link, ARIA labels, contrast controls, font resizing, and dedicated [accessibility.html](https://gormarketing.com/accessibility.html).

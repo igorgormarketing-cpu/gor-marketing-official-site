@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מוקאפ — חוות דעת 5★ בספירלה + אפקט עשן וחשמל עדין | GOR MARKETING</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Heebo', system-ui, sans-serif;
+      background: #0b1d48;
+      color: #f8fafc;
+      direction: rtl;
+      overflow-x: hidden;
+    }
+    .top-bar {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 1000;
+      background: rgba(8, 12, 28, 0.9); border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 999px; padding: 8px 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      backdrop-filter: blur(12px); font-size: 13px;
+    }
+    .top-bar label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700; }
+    .spiral-universe {
+      position: relative; height: 420vh;
+      background:
+        radial-gradient(950px circle at 15% 20%, rgba(56, 189, 248, 0.42), transparent 56%),
+        radial-gradient(900px circle at 85% 25%, rgba(236, 72, 153, 0.34), transparent 56%),
+        radial-gradient(850px circle at 50% 80%, rgba(139, 92, 246, 0.38), transparent 58%),
+        linear-gradient(145deg, #0b1d48 0%, #172554 45%, #2e1065 100%);
+    }
+    .spiral-viewport {
+      position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #hurricaneFx {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: 2; pointer-events: none; mix-blend-mode: screen; opacity: 0.72;
+    }
+    .spiral-stage {
+      position: relative; z-index: 5; width: 100%; height: 100%;
+      perspective: 1750px; transform-style: preserve-3d;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .spiral-window {
+      position: absolute; width: min(90vw, 680px);
+      background: linear-gradient(155deg, rgba(10, 16, 38, 0.94), rgba(7, 11, 26, 0.96));
+      border: 1.5px solid rgba(56, 189, 248, 0.55); border-radius: 28px; padding: 30px 34px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+      will-change: transform, opacity; pointer-events: none;
+    }
+    .spiral-window h2 { font-size: 26px; font-weight: 900; margin-bottom: 10px; }
+    .spiral-window p { color: #cbd5e1; font-size: 15.5px; line-height: 1.6; }
+
+    /* MINI 5-STAR REVIEW ORB IN SPIRAL */
+    .review-orb {
+      position: absolute;
+      width: 225px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(30, 27, 75, 0.94));
+      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 0 16px rgba(251, 191, 36, 0.22);
+      display: flex; align-items: center; gap: 10px;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+    .review-avatar {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      border: 2px solid #fbbf24; object-fit: cover;
+      background: linear-gradient(135deg, #0284c7, #7e22ce);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 15px; color: #fff;
+    }
+    .review-info { min-width: 0; }
+    .review-stars { color: #fbbf24; font-size: 11px; letter-spacing: 1px; line-height: 1; margin-bottom: 3px; }
+    .review-name { font-size: 12.5px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .review-quote { font-size: 11px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <strong style="color:#fbbf24;">מוקאפ ספירלה GOR:</strong>
+    <label><input type="checkbox" id="chkReviews" checked> חלונות חוות דעת 5★</label>
+    <label><input type="checkbox" id="chkSmoke" checked> עשן הוריקן עדין</label>
+    <label><input type="checkbox" id="chkElec" checked> חשמל עדין במרכז</label>
+    <span style="color:#7dd3fc;">גלול למטה כדי לראות בתנועה ↓</span>
+  </div>
+
+  <main class="spiral-universe">
+    <div class="spiral-viewport">
+      <canvas id="hurricaneFx"></canvas>
+      <div class="spiral-stage" id="stage">
+        <article class="spiral-window" data-idx="0">
+          <h2>חלון 1 — ספירלת GOR MARKETING</h2>
+          <p>גלול למטה ושים לב: סביב החלונות מסתובבים כרטיסי חוות הדעת הקטנים (תמונה, שם, 5 כוכבים ומשפט קצר), ובמרכז ההוריקן יש עשן וחשמל עדין שלא משתלט על הטקסט.</p>
+        </article>
+        <article class="spiral-window" data-idx="1">
+          <h2>חלון 2 — אפקט עומק עם הוכחה חברתית</h2>
+          <p>בזמן שהגולש עובר בין השירותים שלך, הוא רואה לקוחות אמיתיים ממליצים עם 5 כוכבים בתוך תנועת הספירלה.</p>
+        </article>
+        <article class="spiral-window" data-idx="2">
+          <h2>חלון 3 — ביצועים חלקים 90–120 FPS</h2>
+          <p>האפקטים של העשן והחשמל מצוירים על Canvas קליל ברקע ומסתנכרנים עם מנגנון הספירלה הקיים.</p>
+        </article>
+        <div id="reviewsLayer" style="position:absolute;inset:0;transform-style:preserve-3d;display:flex;align-items:center;justify-content:center;pointer-events:none;"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // 1. Mini 5-Star Review Orbs
+    const reviewsData = [
+      { name: 'אבי כהן', quote: 'הכפיל לנו את הלידים תוך חודש!', initials: 'אכ', color: '#0284c7' },
+      { name: 'דנה לוי', quote: 'אתר מהיר וציון 100 בגוגל', initials: 'דל', color: '#be185d' },
+      { name: 'יוסי מזרחי', quote: 'בוט AI שעונה תוך שניות', initials: 'ימ', color: '#7e22ce' },
+      { name: 'מיכל אברהם', quote: 'שירות אישי ותוצאות בשטח', initials: 'מא', color: '#059669' },
+      { name: 'רועי שפירא', quote: 'קידום אורגני למקום ראשון!', initials: 'רש', color: '#d97706' },
+      { name: 'שירה פרץ', quote: 'מקצוענים אמיתיים, מומלץ!', initials: 'שפ', color: '#0369a1' }
+    ];
+    const layer = document.getElementById('reviewsLayer');
+    const windows = Array.from(document.querySelectorAll('.spiral-window'));
+    const orbs = [];
+    reviewsData.forEach((rv, i) => {
+      const el = document.createElement('div');
+      el.className = 'review-orb';
+      el.innerHTML = `<div class="review-avatar" style="background:${rv.color}">${rv.initials}</div>
+        <div class="review-info">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-name">${rv.name}</div>
+          <div class="review-quote">"${rv.quote}"</div>
+        </div>`;
+      layer.appendChild(el);
+      orbs.push({ el, slot: (i * 0.42) + 0.35, side: i % 2 === 0 ? 1 : -1, rowY: ((i % 3) - 1) * 165, phase: i * 0.9 });
+    });
+
+    let targetIdx = 0, currentIdx = 0;
+    window.addEventListener('scroll', () => {
+      const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      targetIdx = (window.scrollY / maxS) * (windows.length - 1);
+    }, { passive: true });
+
+    // 2. Subtle Hurricane Smoke + Micro-Electric Canvas
+    const cvs = document.getElementById('hurricaneFx');
+    const ctx = cvs.getContext('2d');
+    function resizeCvs() { cvs.width = window.innerWidth; cvs.height = window.innerHeight; }
+    resizeCvs();
+    window.addEventListener('resize', resizeCvs, { passive: true });
+
+    const wisps = Array.from({ length: 18 }, (_, i) => ({
+      angle: (i / 18) * Math.PI * 2,
+      radius: 40 + (i % 6) * 34,
+      speed: 0.004 + (i % 4) * 0.0015,
+      size: 65 + (i % 5) * 28,
+      hue: i % 2 === 0 ? '56, 189, 248' : '192, 132, 252'
+    }));
+
+    function drawBolt(cx, cy) {
+      const ang = Math.random() * Math.PI * 2;
+      let x = cx + Math.cos(ang) * 22;
+      let y = cy + Math.sin(ang) * 22;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      const steps = 6;
+      for (let s = 1; s <= steps; s++) {
+        const r = 22 + s * 22;
+        const jitter = (Math.random() - 0.5) * 24;
+        x = cx + Math.cos(ang) * r + jitter;
+        y = cy + Math.sin(ang) * r + jitter;
+        ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = Math.random() > 0.4 ? 'rgba(125, 211, 252, 0.55)' : 'rgba(244, 114, 182, 0.45)';
+      ctx.lineWidth = 1.3;
+      ctx.shadowColor = '#38bdf8';
+      ctx.shadowBlur = 10;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+    }
+
+    const chkReviews = document.getElementById('chkReviews');
+    const chkSmoke = document.getElementById('chkSmoke');
+    const chkElec = document.getElementById('chkElec');
+
+    function frame(now) {
+      requestAnimationFrame(frame);
+      currentIdx += (targetIdx - currentIdx) * 0.08;
+      const t = now * 0.0007;
+
+      windows.forEach((w, i) => {
+        const d = i - currentIdx;
+        const x = Math.sin(d * 0.98) * 420;
+        const y = d * 360;
+        const z = -Math.abs(d) * 850;
+        const op = Math.max(0.05, 1 - Math.abs(d) * 0.55);
+        w.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) scale(${Math.max(0.45, 1 - Math.abs(d)*0.22)})`;
+        w.style.opacity = op.toFixed(2);
+        w.style.zIndex = Math.round(100 - Math.abs(d) * 10);
+      });
+
+      layer.style.display = chkReviews.checked ? 'flex' : 'none';
+      if (chkReviews.checked) {
+        orbs.forEach(o => {
+          const d = o.slot - currentIdx;
+          const sw = d * 2.2 + o.phase + t * 0.4;
+          const ox = Math.sin(sw) * (Math.min(460, window.innerWidth * 0.4)) * o.side;
+          const oy = d * 360 + o.rowY + Math.cos(sw) * 24;
+          const oz = -Math.abs(d) * 620 + Math.cos(sw) * 140;
+          const op = Math.max(0.05, 1 - Math.abs(d) * 0.48);
+          o.el.style.transform = `translate3d(${ox.toFixed(1)}px,${oy.toFixed(1)}px,${oz.toFixed(1)}px) scale(${Math.max(0.48, 1 - Math.abs(d)*0.2)})`;
+          o.el.style.opacity = op.toFixed(2);
+          o.el.style.zIndex = Math.round(90 - Math.abs(d) * 10);
+        });
+      }
+
+      // Draw subtle smoke & electric hurricane core
+      ctx.clearRect(0, 0, cvs.width, cvs.height);
+      const cx = cvs.width / 2, cy = cvs.height / 2;
+      if (chkSmoke.checked) {
+        wisps.forEach(w => {
+          w.angle += w.speed;
+          const wx = cx + Math.cos(w.angle) * w.radius;
+          const wy = cy + Math.sin(w.angle) * (w.radius * 0.65);
+          const grad = ctx.createRadialGradient(wx, wy, 4, wx, wy, w.size);
+          grad.addColorStop(0, `rgba(${w.hue}, 0.085)`);
+          grad.addColorStop(1, `rgba(${w.hue}, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(wx, wy, w.size, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+      if (chkElec.checked && Math.random() < 0.22) {
+        drawBolt(cx, cy);
+      }
+    }
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>
