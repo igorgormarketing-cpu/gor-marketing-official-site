@@ -3,6 +3,7 @@
   'use strict';
   var SB_URL = 'https://flddxrssxeuahcvmnnbx.supabase.co/rest/v1/rpc/submit_yanai_lead';
   var SB_KEY = 'sb_publishable_pRNQtycrZ5YHQcfVQ4TU-w_svKNlIYY';
+  var MAIL_URL = '/send-lead.php';
 
   // 1. Intercept ALL Elementor/static forms -> submit cleanly to Alon's GOR CRM (fixes 404 wp-admin/admin-ajax.php)
   function wireForms() {
@@ -43,8 +44,16 @@
         e.stopImmediatePropagation();
 
         var nameEl = form.querySelector('input[name*="name"], input[placeholder*="שם"], input[type="text"]');
-        var phoneEl = form.querySelector('input[type="tel"], input[name*="phone"], input[name*="tel"], input[placeholder*="טלפון"], input[placeholder*="נייד"]');
-        var emailEl = form.querySelector('input[type="email"], input[name*="email"], input[placeholder*="מייל"]');
+        var phoneEl = form.querySelector('input[type="tel"], input[placeholder*="טלפון"], input[placeholder*="נייד"], input[name*="phone"], input[name*="tel"]');
+        // In legacy Elementor forms, phone input was named form_fields[email] — exclude phoneEl when locating real email field
+        var emailEl = null;
+        var emailCandidates = form.querySelectorAll('input[type="email"], input[placeholder*="דוא"], input[placeholder*="מייל"], input[name*="email"]');
+        for (var ei = 0; ei < emailCandidates.length; ei++) {
+          if (emailCandidates[ei] !== phoneEl && emailCandidates[ei] !== nameEl) {
+            emailEl = emailCandidates[ei];
+            break;
+          }
+        }
         var msgEl = form.querySelector('textarea, input[name*="message"], input[name*="note"]');
 
         var name = nameEl ? nameEl.value.trim() : '';
@@ -85,21 +94,43 @@
         statusEl.textContent = 'שולח את הפרטים לאלון חן — ינאי סוכנות לביטוח...';
 
         try {
-          var res = await fetch(SB_URL, {
+          var pagePath = location.pathname.replace(/^\//, '') || 'index.html';
+          var notesText = extras.join(' | ');
+
+          // Dual delivery in parallel: immediate email to Alon (Hostinger PHP) + GOR CRM (Supabase RPC)
+          var mailPromise = fetch(MAIL_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: name,
+              phone: phone,
+              email: email,
+              notes: notesText,
+              page: pagePath
+            })
+          }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); });
+
+          var crmPromise = fetch(SB_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY },
             body: JSON.stringify({
               p_name: name,
               p_phone: phone,
               p_email: email,
-              p_notes: extras.join(' | '),
-              p_page: location.pathname.replace(/^\//, '') || 'index.html'
+              p_notes: notesText,
+              p_page: pagePath
             })
-          });
-          var data = await res.json();
-          if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || 'שגיאת שרת');
+          }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); });
 
-          if (window.dataLayer) window.dataLayer.push({ event: 'yanai_form_submit_success', lead_id: data.lead_id });
+          var results = await Promise.allSettled([mailPromise, crmPromise]);
+          var mailRes = results[0].status === 'fulfilled' ? results[0].value : null;
+          var crmRes = results[1].status === 'fulfilled' ? results[1].value : null;
+          var mailOk = !!(mailRes && mailRes.ok);
+          var crmOk = !!(crmRes && crmRes.ok);
+
+          if (!mailOk && !crmOk) throw new Error((crmRes && crmRes.error) || (mailRes && mailRes.error) || 'שגיאת שרת');
+
+          if (window.dataLayer) window.dataLayer.push({ event: 'yanai_form_submit_success', lead_id: (crmRes && crmRes.lead_id) || '', mail_sent: mailOk });
           statusEl.style.background = '#ecfdf5';
           statusEl.style.color = '#065f46';
           statusEl.style.border = '1px solid #6ee7b7';

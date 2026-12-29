@@ -1,0 +1,155 @@
+<?php
+/**
+ * GOR MARKETING — Secure Lead Email Delivery for yanai-ins.co.il
+ * Sends immediate formatted email to Alon Chen (alon@yanai-ins.co.il)
+ * in the exact Elementor lead format, with strict Origin/Referer validation
+ * and header-injection protection.
+ */
+declare(strict_types=1);
+
+header('Content-Type: application/json; charset=UTF-8');
+
+// 1. Strict Origin / Referer validation (prevents Open Relay abuse)
+$allowedHosts = ['yanai-ins.co.il', 'www.yanai-ins.co.il'];
+$origin  = $_SERVER['HTTP_ORIGIN']  ?? '';
+$referer = $_SERVER['HTTP_REFERER'] ?? '';
+
+$originHost  = $origin  ? strtolower((string) parse_url($origin,  PHP_URL_HOST)) : '';
+$refererHost = $referer ? strtolower((string) parse_url($referer, PHP_URL_HOST)) : '';
+
+$isAllowed = in_array($originHost, $allowedHosts, true) || in_array($refererHost, $allowedHosts, true);
+
+if ($originHost && in_array($originHost, $allowedHosts, true)) {
+    header('Access-Control-Allow-Origin: https://' . $originHost);
+    header('Vary: Origin');
+}
+header('Access-Control-Allow-Methods: POST, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type');
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    http_response_code(405);
+    echo json_encode(['ok' => false, 'error' => 'Method not allowed'], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+if (!$isAllowed) {
+    http_response_code(403);
+    echo json_encode(['ok' => false, 'error' => 'Forbidden origin'], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+// 2. Parse & sanitize JSON payload
+$raw = file_get_contents('php://input');
+if ($raw === false || strlen($raw) > 15000) {
+    http_response_code(400);
+    echo json_encode(['ok' => false, 'error' => 'Invalid payload'], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+$data = json_decode($raw, true);
+if (!is_array($data)) {
+    http_response_code(400);
+    echo json_encode(['ok' => false, 'error' => 'Bad JSON'], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+// Optional honeypot check
+if (!empty($data['website_hp'])) {
+    echo json_encode(['ok' => true, 'mail_sent' => false], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+$cleanLine = static function ($val, int $max): string {
+    $s = is_string($val) ? $val : '';
+    $s = preg_replace('/[\r\n\x00-\x1F\x7F]+/u', ' ', $s) ?? '';
+    return mb_substr(trim($s), 0, $max, 'UTF-8');
+};
+
+$cleanText = static function ($val, int $max): string {
+    $s = is_string($val) ? $val : '';
+    $s = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]+/u', ' ', $s) ?? '';
+    return mb_substr(trim($s), 0, $max, 'UTF-8');
+};
+
+$name  = $cleanLine($data['name']  ?? '', 120);
+$phone = $cleanLine($data['phone'] ?? '', 40);
+$email = $cleanLine($data['email'] ?? '', 160);
+$notes = $cleanText($data['notes'] ?? '', 2000);
+$page  = $cleanLine($data['page']  ?? 'index.html', 180);
+
+$digits = preg_replace('/[^0-9]/', '', $phone) ?? '';
+if (mb_strlen($name, 'UTF-8') < 2 || strlen($digits) < 9) {
+    http_response_code(422);
+    echo json_encode(['ok' => false, 'error' => 'נא להזין שם מלא ומספר טלפון תקין'], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+// 3. Hardcoded server-side destination (NEVER accepted from client)
+$TO_EMAIL = 'alon@yanai-ins.co.il';
+$CC_EMAILS = []; // Add Alon's Gmail here when provided
+
+date_default_timezone_set('Asia/Jerusalem');
+$dateStr = date('d/m/Y');
+$timeStr = date('H:i');
+$pageUrl = 'https://yanai-ins.co.il/' . ltrim($page, '/');
+$ip      = $cleanLine($_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '', 80);
+$ua      = $cleanLine($_SERVER['HTTP_USER_AGENT'] ?? '', 250);
+
+// 4. Build exact Elementor-style RTL HTML email
+$esc = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+
+$subjectText = 'פנייה חדשה מהאתר - ינאי סוכנות לביטוח (' . $name . ')';
+$encodedSubject = '=?UTF-8?B?' . base64_encode($subjectText) . '?=';
+$encodedFromName = '=?UTF-8?B?' . base64_encode('ינאי סוכנות לביטוח') . '?=';
+
+$phoneHref = preg_replace('/[^0-9+]/', '', $phone) ?? $phone;
+$emailRow  = $email !== ''
+    ? '<p style="margin:6px 0;"><strong>דוא&quot;ל:</strong> <a href="mailto:' . $esc($email) . '">' . $esc($email) . '</a></p>'
+    : '<p style="margin:6px 0;"><strong>דוא&quot;ל:</strong> לא הוזן</p>';
+$notesRow  = $notes !== ''
+    ? '<p style="margin:6px 0;"><strong>תוכן הפנייה:</strong><br>' . nl2br($esc($notes)) . '</p>'
+    : '';
+
+$bodyHtml = '<!DOCTYPE html><html dir="rtl" lang="he"><head><meta charset="UTF-8"></head>'
+    . '<body dir="rtl" style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.7;color:#111827;direction:rtl;text-align:right;margin:0;padding:16px;background:#f8fafc;">'
+    . '<div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:20px 24px;">'
+    . '<h2 style="margin:0 0 14px;font-size:18px;color:#0f172a;border-bottom:2px solid #6b46c1;padding-bottom:8px;">פנייה חדשה מאתר ינאי סוכנות לביטוח</h2>'
+    . '<p style="margin:6px 0;"><strong>שם:</strong> ' . $esc($name) . '</p>'
+    . '<p style="margin:6px 0;"><strong>טלפון:</strong> <a href="tel:' . $esc($phoneHref) . '" dir="ltr" style="unicode-bidi:embed;">' . $esc($phone) . '</a></p>'
+    . $emailRow
+    . $notesRow
+    . '<hr style="border:none;border-top:1px solid #e2e8f0;margin:16px 0;">'
+    . '<p style="margin:4px 0;font-size:13px;color:#475569;"><strong>תאריך:</strong> ' . $esc($dateStr) . '</p>'
+    . '<p style="margin:4px 0;font-size:13px;color:#475569;"><strong>שעה:</strong> ' . $esc($timeStr) . '</p>'
+    . '<p style="margin:4px 0;font-size:13px;color:#475569;"><strong>קישור לעמוד:</strong> <a href="' . $esc($pageUrl) . '">' . $esc($pageUrl) . '</a></p>'
+    . '<p style="margin:4px 0;font-size:12px;color:#64748b;"><strong>IP השולח:</strong> ' . $esc($ip) . '</p>'
+    . '<p style="margin:4px 0;font-size:12px;color:#64748b;"><strong>פרטי משתמש:</strong> ' . $esc($ua) . '</p>'
+    . '</div></body></html>';
+
+$headers = [
+    'MIME-Version: 1.0',
+    'Content-Type: text/html; charset=UTF-8',
+    'From: ' . $encodedFromName . ' <noreply@yanai-ins.co.il>',
+    'X-Mailer: GOR-MARKETING-LeadMailer/1.0',
+];
+
+if (!empty($CC_EMAILS)) {
+    $headers[] = 'Cc: ' . implode(', ', $CC_EMAILS);
+}
+
+if ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $headers[] = 'Reply-To: ' . $email;
+}
+
+$sent = @mail($TO_EMAIL, $encodedSubject, $bodyHtml, implode("\r\n", $headers), '-fnoreply@yanai-ins.co.il');
+
+echo json_encode([
+    'ok'        => $sent,
+    'mail_sent' => $sent,
+    'date'      => $dateStr . ' ' . $timeStr,
+], JSON_UNESCAPED_UNICODE);
