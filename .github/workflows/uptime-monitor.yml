@@ -1,0 +1,39 @@
+name: GOR 360° Uptime & Health Watchdog
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health_check:
+    name: Check All GOR Production Sites & Endpoints
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe All Production Properties
+        run: |
+          failed=0
+          for url in \
+            "https://www.gormarketing.com/" \
+            "https://yanai-ins.co.il/" \
+            "https://crm.gormarketing.com/" \
+            "https://twin.gormarketing.com/" \
+            "https://radar.gormarketing.com/"; do
+            code=$(curl -sSL -o /dev/null -w "%{http_code}" --max-time 15 "$url" || echo "000")
+            echo "$url -> HTTP $code"
+            if [ "$code" -lt 200 ] || [ "$code" -ge 400 ]; then
+              echo "::error::DOWN: $url returned HTTP $code"
+              failed=1
+            fi
+          done
+          # Verify Yanai lead endpoint responds 403 to unauthorized origin (alive + secured)
+          yanai_sec=$(curl -sS -o /dev/null -w "%{http_code}" -X POST "https://yanai-ins.co.il/send-lead.php" -H "Origin: https://invalid.test" -d '{}' || echo "000")
+          echo "yanai send-lead.php security probe -> HTTP $yanai_sec"
+          if [ "$yanai_sec" -ne 403 ]; then
+            echo "::error::Yanai send-lead.php unexpected status: $yanai_sec"
+            failed=1
+          fi
+          exit $failed

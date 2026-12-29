@@ -1,48 +1,77 @@
-name: Deploy GOR MARKETING to Hostinger
+name: Deploy GOR MARKETING & Yanai to Hostinger (SSH)
 
 on:
   push:
     branches:
+      - master
       - main
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: hostinger-ssh-deploy
+  cancel-in-progress: true
+
 jobs:
   deploy:
-    name: Deploy via FTPS to Hostinger
+    name: Zero-Touch SSH Sync to Hostinger
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check if Hostinger FTP secrets are configured
-        id: check_secrets
+      - name: Verify SSH secret
+        id: check_key
         env:
-          FTP_SRV: ${{ secrets.FTP_SERVER }}
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
         run: |
-          if [ -n "$FTP_SRV" ]; then
-            echo "ready=true" >> $GITHUB_OUTPUT
+          if [ -n "$SSH_KEY" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
           else
-            echo "ready=false" >> $GITHUB_OUTPUT
-            echo "Hostinger FTP secrets (FTP_SERVER, FTP_USERNAME, FTP_PASSWORD) are not set yet. Skipping FTPS upload."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "HOSTINGER_SSH_KEY secret is not configured."
+            exit 1
           fi
 
-      - name: Sync files to Hostinger public_html
-        if: steps.check_secrets.outputs.ready == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          server-dir: ./
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/.github/**
-            **/.env*
-            **/*.key
-            **/*.zip
+      - name: Configure SSH
+        if: steps.check_key.outputs.ready == 'true'
+        env:
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/hostinger_gor
+          chmod 600 ~/.ssh/hostinger_gor
+          ssh-keyscan -p 65002 -H de-fra-web1973.main-hosting.eu >> ~/.ssh/known_hosts
+
+      - name: Sync gormarketing.com to Hostinger
+        if: steps.check_key.outputs.ready == 'true'
+        run: |
+          rsync -avz --checksum -e "ssh -p 65002 -i ~/.ssh/hostinger_gor -o StrictHostKeyChecking=no" \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='yanai/' \
+            --exclude='.env*' \
+            --exclude='*.key' \
+            --exclude='*.pem' \
+            --exclude='*.zip' \
+            --exclude='node_modules/' \
+            ./ u865668451@de-fra-web1973.main-hosting.eu:/home/u865668451/domains/gormarketing.com/public_html/
+
+      - name: Sync yanai-ins.co.il to Hostinger
+        if: steps.check_key.outputs.ready == 'true'
+        run: |
+          rsync -avz --checksum -e "ssh -p 65002 -i ~/.ssh/hostinger_gor -o StrictHostKeyChecking=no" \
+            --exclude='.env*' \
+            --exclude='*.key' \
+            --exclude='*.zip' \
+            ./yanai/ u865668451@de-fra-web1973.main-hosting.eu:/home/u865668451/domains/yanai-ins.co.il/public_html/
+
+      - name: Post-Deploy Live HTTP 200 Verification
+        run: |
+          for url in "https://www.gormarketing.com/" "https://yanai-ins.co.il/"; do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" "$url")
+            echo "$url -> HTTP $code"
+            test "$code" -eq 200
+          done
