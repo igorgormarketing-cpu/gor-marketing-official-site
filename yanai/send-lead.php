@@ -1,9 +1,10 @@
 <?php
 /**
- * GOR MARKETING — Secure Lead Email Delivery for yanai-ins.co.il
- * Sends immediate formatted email to Alon Chen (alon@yanai-ins.co.il)
- * in the exact Elementor lead format, with strict Origin/Referer validation
- * and header-injection protection.
+ * GOR MARKETING — Guaranteed 3-Channel Lead Delivery for yanai-ins.co.il (v2.0)
+ * 1) SPF-verified email (From: leads@gormarketing.com -> alon@yanai-ins.co.il + BCC gmarketingsupp@gmail.com)
+ *    Avoids Microsoft 365 self-domain SPF rejection & Hostinger local-mail routing trap!
+ * 2) Direct server-side sync to GOR CRM Supabase (submit-lead -> leads + notifications + bot_events)
+ * 3) Fail-safe server-side backup log outside public_html (zero lost leads ever).
  */
 declare(strict_types=1);
 
@@ -58,7 +59,7 @@ if (!is_array($data)) {
     exit;
 }
 
-// Optional honeypot check
+// Honeypot check
 if (!empty($data['website_hp'])) {
     echo json_encode(['ok' => true, 'mail_sent' => false], JSON_UNESCAPED_UNICODE);
     exit;
@@ -89,9 +90,10 @@ if (mb_strlen($name, 'UTF-8') < 2 || strlen($digits) < 9) {
     exit;
 }
 
-// 3. Hardcoded server-side destination (NEVER accepted from client)
-$TO_EMAIL = 'alon@yanai-ins.co.il';
-$CC_EMAILS = []; // Add Alon's Gmail here when provided
+// 3. Hardcoded server-side destination + SPF-aligned From address (gormarketing.com on Hostinger)
+$TO_EMAIL   = 'alon@yanai-ins.co.il';
+$BCC_EMAIL  = 'gmarketingsupp@gmail.com';
+$FROM_EMAIL = 'leads@gormarketing.com';
 
 date_default_timezone_set('Asia/Jerusalem');
 $dateStr = date('d/m/Y');
@@ -100,12 +102,29 @@ $pageUrl = 'https://yanai-ins.co.il/' . ltrim($page, '/');
 $ip      = $cleanLine($_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '', 80);
 $ua      = $cleanLine($_SERVER['HTTP_USER_AGENT'] ?? '', 250);
 
-// 4. Build exact Elementor-style RTL HTML email
+// 4. Fail-safe server-side backup log (outside public_html)
+try {
+    $logFile = dirname(__DIR__) . '/yanai_leads_backup.jsonl';
+    $logRow = json_encode([
+        'ts'    => date('c'),
+        'name'  => $name,
+        'phone' => $phone,
+        'email' => $email,
+        'notes' => $notes,
+        'page'  => $pageUrl,
+        'ip'    => $ip,
+    ], JSON_UNESCAPED_UNICODE);
+    if ($logRow !== false) {
+        @file_put_contents($logFile, $logRow . "\n", FILE_APPEND | LOCK_EX);
+    }
+} catch (\Throwable $e) {}
+
+// 5. Build exact Elementor-style RTL HTML email
 $esc = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 
-$subjectText = 'פנייה חדשה מהאתר - ינאי סוכנות לביטוח (' . $name . ')';
-$encodedSubject = '=?UTF-8?B?' . base64_encode($subjectText) . '?=';
-$encodedFromName = '=?UTF-8?B?' . base64_encode('ינאי סוכנות לביטוח') . '?=';
+$subjectText     = 'פנייה חדשה מהאתר - ינאי סוכנות לביטוח (' . $name . ')';
+$encodedSubject  = '=?UTF-8?B?' . base64_encode($subjectText) . '?=';
+$encodedFromName = '=?UTF-8?B?' . base64_encode('ינאי סוכנות לביטוח - ליד חדש') . '?=';
 
 $phoneHref = preg_replace('/[^0-9+]/', '', $phone) ?? $phone;
 $emailRow  = $email !== ''
@@ -134,22 +153,55 @@ $bodyHtml = '<!DOCTYPE html><html dir="rtl" lang="he"><head><meta charset="UTF-8
 $headers = [
     'MIME-Version: 1.0',
     'Content-Type: text/html; charset=UTF-8',
-    'From: ' . $encodedFromName . ' <noreply@yanai-ins.co.il>',
-    'X-Mailer: GOR-MARKETING-LeadMailer/1.0',
+    'From: ' . $encodedFromName . ' <' . $FROM_EMAIL . '>',
+    'Bcc: ' . $BCC_EMAIL,
+    'X-Mailer: GOR-MARKETING-LeadMailer/2.0',
 ];
-
-if (!empty($CC_EMAILS)) {
-    $headers[] = 'Cc: ' . implode(', ', $CC_EMAILS);
-}
 
 if ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $headers[] = 'Reply-To: ' . $email;
+} else {
+    $headers[] = 'Reply-To: ' . $TO_EMAIL;
 }
 
-$sent = @mail($TO_EMAIL, $encodedSubject, $bodyHtml, implode("\r\n", $headers), '-fnoreply@yanai-ins.co.il');
+// Send via Hostinger SPF-verified envelope sender (-fleads@gormarketing.com)
+$sent = @mail($TO_EMAIL, $encodedSubject, $bodyHtml, implode("\r\n", $headers), '-f' . $FROM_EMAIL);
+
+// 6. Server-side sync to GOR CRM Supabase (submit-lead -> leads + notifications + bot_events)
+$crmSaved = false;
+try {
+    $crmPayload = json_encode([
+        'name'    => $name,
+        'phone'   => $phone,
+        'email'   => $email,
+        'company' => 'ליד מאתר ינאי סוכנות לביטוח',
+        'service' => 'ינאי סוכנות לביטוח',
+        'message' => ($notes !== '' ? $notes . "\n" : '') . 'עמוד: ' . $pageUrl,
+        'source'  => 'yanai-ins.co.il (' . $page . ')',
+    ], JSON_UNESCAPED_UNICODE);
+
+    if ($crmPayload !== false && function_exists('curl_init')) {
+        $ch = curl_init('https://flddxrssxeuahcvmnnbx.supabase.co/functions/v1/submit-lead');
+        curl_setopt_array($ch, [
+            CURLOPT_POST           => true,
+            CURLOPT_POSTFIELDS     => $crmPayload,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT        => 6,
+            CURLOPT_HTTPHEADER     => [
+                'Content-Type: application/json',
+                'Origin: https://yanai-ins.co.il',
+            ],
+        ]);
+        $crmResp = curl_exec($ch);
+        $crmCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        $crmSaved = ($crmCode >= 200 && $crmCode < 300);
+    }
+} catch (\Throwable $e) {}
 
 echo json_encode([
-    'ok'        => $sent,
+    'ok'        => ($sent || $crmSaved),
     'mail_sent' => $sent,
+    'crm_saved' => $crmSaved,
     'date'      => $dateStr . ' ' . $timeStr,
 ], JSON_UNESCAPED_UNICODE);
